@@ -1,69 +1,195 @@
 # Research outputs shown on /outputs/ (and on programme pages via `programme`).
-# Add only verified, public items. Newest first is not required — the page sorts by year.
+# Add only verified, public items, in any order: the page sorts them by date and
+# visitors can re-sort (newest/oldest first) and search titles, authors, venues
+# and themes.
 #
 # type:   publication | preprint | software | dataset
 # origin: aimeb       = produced as AIMEB work
 #         prior       = members' earlier work, shown for context
+# date:   ALWAYS in quotes: "YYYY-MM-DD" (first published / posted), "YYYY-MM" if
+#         only the month is known, or "YYYY" if only the year is known. Partial
+#         dates sort at the start of their month or year.
+# themes: short lowercase key terms; each becomes a clickable tag and is searchable.
+#
 # Template:
-# - type: publication
+# - type: preprint
 #   title: Title of the paper
-#   authors: A. Author, B. Author
-#   venue: Journal name
+#   authors: A. Author, B. Author, M. Asgari
+#   venue: ChemRxiv
+#   date: "2026-11-22"
 #   year: 2026
 #   origin: aimeb
+#   themes: [adsorption, machine learning]
 #   programme: mcfd           # optional, file name from _programmes/
-#   doi: 10.xxxx/xxxxx        # or `url:` for software/datasets
+#   doi: 10.xxxx/xxxxx        # or `url:` if there is no DOI
 #   url: ""
+#   code: ""                  # optional link to code/data repository
 #   licence: ""               # software / datasets
-#   note: ""                  # e.g. "Code and data on Zenodo"
+#   note: ""                  # e.g. "Version 2, 26 Nov 2026"
 
-# Members' published work before AIMEB (from the descriptor-physics review's
-# reference list). TODO: check each entry against the publisher record before launch.
+# ---------------------------------------------------------------------------
+# Peer-reviewed publications (members' work before AIMEB).
+# TODO before launch: check each entry against the publisher record, and add
+# the exact first-published date where only the year is given.
+# ---------------------------------------------------------------------------
 
 - type: publication
   title: "Mapping trust in MOF adsorption predictions: chemically auditable descriptor atlases for machine-learning screening"
   authors: S. Abaei, F. Masoudi, H. Alimardani, M. Asgari
-  venue: Journal of Materials Chemistry A
+  venue: Journal of Materials Chemistry A, 14, 41247
+  date: "2026-09"
   year: 2026
   origin: prior
+  themes: [adsorption, machine learning, trust and uncertainty, descriptors, screening]
   doi: 10.1039/D6TA05505B
+  code: https://github.com/Asgari-research/interpretable-mof-failure-maps
 
 - type: publication
   title: "Benchmark maturity in MOF adsorption machine learning: when do conclusions become scientifically reliable?"
   authors: S. Abaei, H. Alimardani, M. Fakhroleslam, F. Eslami, M. Asgari
   venue: Digital Discovery
+  date: "2026-09"
   year: 2026
   origin: prior
+  themes: [adsorption, machine learning, benchmarking, reproducibility]
   doi: 10.1039/D6DD00351F
 
 - type: publication
   title: "How far can simple descriptors go? A chemistry-led benchmark for MOF water and activation stability"
   authors: S. Abaei, H. Alimardani, M. Asgari
   venue: Journal of Materials Chemistry A, 14, 35131–35143
+  date: "2026"
   year: 2026
   origin: prior
+  themes: [stability, water stability, descriptors, benchmarking, machine learning]
   doi: 10.1039/D6TA03496A
 
 - type: publication
   title: When does framework topology matter beyond pore metrics in MOF adsorption prediction?
   authors: S. Abaei, H. Alimardani, F. Masoudi, M. Aidi, M. Asgari
   venue: Separation and Purification Technology, 414, 139617
+  date: "2026"
   year: 2026
   origin: prior
+  themes: [adsorption, topology, descriptors, machine learning]
   doi: 10.1016/j.seppur.2026.139617
 
 - type: publication
   title: "Decoding the unseen: unsupervised anomaly detection in metal–organic frameworks for discovery beyond the norm"
   authors: H. Alimardani, S. Abaei, M. Asgari
   venue: Chemical Science, 17, 7967–7985
+  date: "2026-02-24"
   year: 2026
   origin: prior
+  themes: [anomaly detection, unsupervised learning, discovery, databases]
   doi: 10.1039/D5SC06431G
 
 - type: publication
   title: The structuring of porous reticular materials for energy applications at industrial scales
   authors: M. Asgari, P. Albacete, D. Menon, Y. Lyu, X. Chen, D. Fairen-Jimenez
   venue: Chemical Society Reviews, 54, 4701–4744
+  date: "2025"
   year: 2025
   origin: prior
+  themes: [shaping and structuring, industrial scale-up, energy, review]
   doi: 10.1039/D5CS00166H
+
+# ---------------------------------------------------------------------------
+# Preprints (ChemRxiv, not peer reviewed) with M. Asgari as an author, 2026.
+# Preprints that have since appeared as journal papers above are not repeated.
+# `date` is the posting date of the version linked.
+# TODO: replace `url` with the DOI where only the ChemRxiv daily listing is linked.
+# ---------------------------------------------------------------------------
+
+- type: preprint
+  title: "How much control is enough? Feed-composition operability and minimum process intervention in CALF-20 CO₂/N₂ separation"
+  authors: U. Abdullah, Z. D. Sezen, M. Asgari
+  venue: ChemRxiv
+  date: "2026-11-22"
+  year: 2026
+  origin: prior
+  themes: [carbon capture, CO₂/N₂ separation, CALF-20, process control, operability]
+  doi: 10.26434/chemrxiv.15012580/v1
+
+- type: preprint
+  title: Matched metal–organic frameworks reveal how chemistry and pore structure shape gas adsorption
+  authors: H. Alimardani, A. Di Bella, S. Abaei, A. Hadji-Thomas, A. Fletcher, M. Asgari
+  venue: ChemRxiv
+  date: "2026-11-16"
+  year: 2026
+  origin: prior
+  themes: [adsorption, linkers and metals, pore structure, simulation databases, matched comparison]
+  doi: 10.26434/chemrxiv.15012262/v1
+
+- type: preprint
+  title: "Operating conditions redefine MOF design: interpretable windows expose cross-process conflict and pressure-driven rank reversal"
+  authors: H. Alimardani, M. Asgari
+  venue: ChemRxiv
+  date: "2026-11-26"
+  year: 2026
+  origin: prior
+  themes: [operating conditions, screening, descriptors, interpretability, process]
+  doi: 10.26434/chemrxiv.15006212/v2
+  note: Version 2 (version 1 posted 17 July 2026)
+
+- type: preprint
+  title: "Explainable machine learning for low-emission methane tri-reforming: carbon formation, hydrogen production, and operating-window optimization"
+  authors: Z. Yaghoubi, M. Mansouri, H. Alimardani, A. Fazeli, M. Asgari
+  venue: ChemRxiv
+  date: "2026-11-26"
+  year: 2026
+  origin: prior
+  themes: [methane reforming, hydrogen, catalysis, explainable machine learning]
+  doi: 10.26434/chemrxiv.15003009/v3
+  note: Version 3
+
+- type: preprint
+  title: Directional prediction errors reveal systematic underprediction of low-pressure carbon dioxide adsorption in compact metal–organic frameworks
+  authors: M. S. Salimian Rizi, A. Di Bella, S. Abaei, N. L. Papadantonaki, M. Asgari
+  venue: ChemRxiv
+  date: "2026-10-12"
+  year: 2026
+  origin: prior
+  themes: [carbon capture, CO₂ adsorption, prediction error, isotherms, machine learning]
+  doi: 10.26434/chemrxiv.15010251/v1
+
+- type: preprint
+  title: Adsorption regime changes the information needed for data-driven metal–organic framework screening
+  authors: N. L. Papadantonaki, A. Di Bella, S. Abaei, M. Asgari
+  venue: ChemRxiv
+  date: "2026-10-12"
+  year: 2026
+  origin: prior
+  themes: [adsorption, screening, data requirements, descriptors, CO₂/CH₄]
+  url: https://chemrxiv.org/toc/chemrxiv/2026/1012
+
+- type: preprint
+  title: "Beyond materials rankings: when adsorption or membranes win for CO₂/CH₄ separation"
+  authors: M. Asgari, M. S. Salimian Rizi, S. Abaei, Z. D. Sezen
+  venue: ChemRxiv
+  date: "2026-10-11"
+  year: 2026
+  origin: prior
+  themes: [CO₂/CH₄ separation, membranes, adsorption, process comparison]
+  url: https://chemrxiv.org/toc/chemrxiv/2026/1011
+
+- type: preprint
+  title: "Stable models, unstable candidates: target transferability in MOF machine learning for gas uptake prediction"
+  authors: F. Masoudi, S. Abaei, H. Alimardani, M. Fakhroleslam, F. Eslami, M. Asgari
+  venue: ChemRxiv
+  date: "2026-08-21"
+  year: 2026
+  origin: prior
+  themes: [transfer learning, adsorption, carbon capture, methane storage, descriptors]
+  doi: 10.26434/chemrxiv.15007729/v1
+
+- type: preprint
+  title: When are simple descriptors enough in MOF adsorption machine learning?
+  authors: H. Alimardani, S. Abaei, M. Asgari
+  venue: ChemRxiv
+  date: "2026-04-20"
+  year: 2026
+  origin: prior
+  themes: [descriptors, adsorption, topology, benchmarking, machine learning]
+  url: https://chemrxiv.org/toc/chemrxiv/2026/0420
+  code: https://github.com/alimardani76/MOF_enough
