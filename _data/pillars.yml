@@ -1,0 +1,70 @@
+# The eight research pillars (blueprint page 2).
+# `problems`, `methods` and `scales` drive the filters on /research/.
+# The tags below are a first proposal by the web team — please check them.
+#   problems: materials | energy | climate | health | industry
+#   methods:  simulation | ml | maths | data | process-modelling
+#   scales:   molecule | material | device | process | system
+
+- id: "01"
+  title: Materials discovery
+  keywords: [MOFs, stability, design]
+  summary: Finding and designing porous and functional materials, with stability and synthesisability considered from the start.
+  problems: [materials, energy, climate]
+  methods: [ml, simulation, data]
+  scales: [molecule, material]
+
+- id: "02"
+  title: Molecular & quantum
+  keywords: [Simulation, charges, DFT]
+  summary: First-principles and molecular simulation that supply trustworthy descriptors, charges and energies to the rest of the pipeline.
+  problems: [materials, energy]
+  methods: [simulation, ml]
+  scales: [molecule]
+
+- id: "03"
+  title: Biosciences & biotechnology
+  keywords: [Biomolecules, bioprocesses]
+  summary: Learning from biomolecules and biological processes, and bringing the same modelling rigour to bioprocess design.
+  problems: [health, industry]
+  methods: [ml, simulation, data]
+  scales: [molecule, process, system]
+
+- id: "04"
+  title: Energy & environment
+  keywords: [CO₂ capture, hydrogen]
+  summary: Carbon capture, hydrogen and clean-energy separations, judged by their performance in realistic operating conditions.
+  problems: [energy, climate]
+  methods: [simulation, process-modelling, ml]
+  scales: [material, process, system]
+
+- id: "05"
+  title: Chemical & process
+  keywords: [PSA, CFD, membranes]
+  summary: Adsorption cycles, computational fluid dynamics and membrane processes that turn material properties into engineering decisions.
+  problems: [energy, industry, climate]
+  methods: [process-modelling, simulation, maths]
+  scales: [device, process]
+
+- id: "06"
+  title: Scientific AI & ML
+  keywords: [Reliable, interpretable learning]
+  summary: Machine learning that respects physics, reports its uncertainty and can be inspected — built for science rather than benchmarks.
+  problems: [materials, energy, health]
+  methods: [ml, data, maths]
+  scales: [molecule, material, process, system]
+
+- id: "07"
+  title: Applied mathematics
+  keywords: [Inverse problems, uncertainty]
+  summary: Inverse problems, uncertainty quantification and optimisation that make models honest about what they can and cannot tell us.
+  problems: [materials, energy, health, industry]
+  methods: [maths]
+  scales: [material, process, system]
+
+- id: "08"
+  title: Multiscale engineering
+  keywords: [Molecule to process]
+  summary: Linking scales so that a decision at the molecular level can be traced through to its effect on a full process or system.
+  problems: [materials, energy, climate, industry]
+  methods: [simulation, process-modelling, ml]
+  scales: [molecule, material, device, process, system]

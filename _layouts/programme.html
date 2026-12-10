@@ -1,0 +1,98 @@
+---
+layout: default
+---
+{% assign p = page %}
+<section class="page-head">
+  <div class="wrap">
+    <p class="eyebrow"><a href="{{ '/research/' | relative_url }}">Research</a> / Flagship programme / {{ p.acronym }}</p>
+    <h1>{{ p.title }}</h1>
+    <p class="lede">{{ p.summary }}</p>
+    <p class="status-line"><span class="badge badge-{{ p.status }}">{{ site.data.labels.status[p.status] }}</span> {{ p.status_note }}</p>
+  </div>
+</section>
+
+<nav class="wrap prog-steps" aria-label="On this page">
+  <ol>
+    <li><a href="#question">Question</a></li>
+    <li><a href="#approach">Approach</a></li>
+    <li><a href="#evidence">Evidence</a></li>
+    <li><a href="#people">People</a></li>
+    <li><a href="#outputs">Outputs</a></li>
+  </ol>
+</nav>
+
+<div class="wrap prog-grid">
+  <div class="prog-main">
+    <section id="question" class="prog-block">
+      <p class="eyebrow">Scientific question</p>
+      {% if p.question != "" %}
+        <h2>{{ p.question }}</h2>
+        <p>{{ p.why }}</p>
+      {% else %}
+        <p class="pending">To be confirmed.</p>
+      {% endif %}
+    </section>
+
+    <section id="approach" class="prog-block">
+      <p class="eyebrow">Approach — what is distinctive</p>
+      {% if p.approach != "" %}<p>{{ p.approach }}</p>{% else %}<p class="pending">To be confirmed.</p>{% endif %}
+    </section>
+
+    <section id="evidence" class="prog-block">
+      <p class="eyebrow">Evidence — what can be verified</p>
+      {% if p.evidence != "" %}<p>{{ p.evidence }}</p>{% else %}<p class="pending">To be confirmed.</p>{% endif %}
+    </section>
+
+    <section id="people" class="prog-block">
+      <p class="eyebrow">People — who contributes</p>
+      {% assign prog_name = p.slug | default: p.name %}
+      <ul class="chips">
+      {% for person in site.data.people %}
+        {% if person.programmes contains prog_name %}
+        <li><a class="chip" href="{{ '/people/' | relative_url }}#{{ person.initials | downcase }}">{{ person.name }} · {{ person.role }}</a></li>
+        {% endif %}
+      {% endfor %}
+      </ul>
+    </section>
+
+    <section id="outputs" class="prog-block">
+      <p class="eyebrow">Outputs — where to find them</p>
+      {% assign found = 0 %}
+      <ul class="output-list">
+      {% for o in site.data.outputs %}
+        {% if o.programme == prog_name %}
+        {% assign found = found | plus: 1 %}
+        <li><span class="badge">{{ site.data.labels.output_type[o.type] }}</span> {{ o.title }} {% if o.doi and o.doi != "" %}<a href="https://doi.org/{{ o.doi }}">DOI</a>{% elsif o.url and o.url != "" %}<a href="{{ o.url }}">Link</a>{% endif %}</li>
+        {% endif %}
+      {% endfor %}
+      </ul>
+      {% if found == 0 %}<p class="pending">Approved papers, code and data will appear here. <a href="{{ '/outputs/' | relative_url }}">Browse all outputs →</a></p>{% endif %}
+    </section>
+  </div>
+
+  <aside class="prog-side">
+    {% if p.pathway.size > 0 %}
+    <div class="pathway">
+      <p class="eyebrow eyebrow-light">Scientific pathway</p>
+      <ol>
+        {% for step in p.pathway %}<li>{{ step }}</li>{% endfor %}
+      </ol>
+      <p class="small">Concept diagram, not research data.</p>
+    </div>
+    {% endif %}
+    <div class="side-card">
+      <p class="eyebrow">Research pillars</p>
+      <ul class="plain">
+      {% for pid in p.pillars %}
+        {% for pl in site.data.pillars %}{% if pl.id == pid %}<li><span class="num">{{ pl.id }}</span> {{ pl.title }}</li>{% endif %}{% endfor %}
+      {% endfor %}
+      </ul>
+    </div>
+    <div class="side-card">
+      <p class="eyebrow">Work with us</p>
+      <p>Have data, a method or a question that fits this programme?</p>
+      <a class="btn" href="{{ '/collaborations/' | relative_url }}#propose">Propose a collaboration</a>
+    </div>
+  </aside>
+</div>
+{{ content }}

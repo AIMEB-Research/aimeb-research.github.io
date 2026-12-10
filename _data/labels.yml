@@ -1,0 +1,21 @@
+# Display labels used across the site.
+status:
+  concept: Concept
+  in-preparation: In preparation
+  active: Active
+  example: Example theme
+  exploring: Exploring
+output_type:
+  publication: Publication
+  preprint: Preprint
+  software: Software
+  dataset: Dataset
+news_kind:
+  story: Research story
+  note: Scientific note
+  event: Event
+  announcement: Announcement
+group:
+  leadership: Leadership
+  member: Research member
+  external: External collaborator
