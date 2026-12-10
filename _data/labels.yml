@@ -3,6 +3,8 @@ status:
   concept: Concept
   in-preparation: In preparation
   active: Active
+  under-review: Under review
+  published: Published
   example: Example theme
   exploring: Exploring
 output_type:

@@ -1,0 +1,50 @@
+# Current research projects shown on /research/#projects and on the home page.
+#
+# PUBLIC REPOSITORY: describe each project at a high level only. Don't add
+# unpublished results, numbers, figures, reviewer correspondence, target
+# journals or co-author names until the work is public and the co-authors agree.
+#
+# status: in-preparation | under-review | published   (keep it honest)
+# type:   Research article | Analysis | Review
+# pillars: ids from _data/pillars.yml
+# Add `url:` (preprint/DOI) and `code:` (public repository) once public.
+
+- id: database-provenance
+  title: Database provenance and the reliability of materials machine learning
+  type: Analysis
+  status: under-review
+  pillars: ["06", "07", "01"]
+  question: "When does the history of a materials database (its sources, corrections and identities) change the decisions a machine-learning screen makes?"
+  summary: "A cross-database analysis of how data provenance affects what machine-learning models learn and which candidate materials they rank highly. It is paired with an independent rerun to check reproducibility."
+  url: ""
+  code: ""
+
+- id: claim-ready-mof
+  title: "From computation-ready to claim-ready: evidence-aware data for MOF machine learning"
+  type: Research article
+  status: under-review
+  pillars: ["01", "06"]
+  question: "What claims can the evidence held in public MOF databases actually support?"
+  summary: "It profiles digital metal–organic framework resources: how much chemical and experimental evidence they retain, how identifiers join across them, and how stress-tested models behave. It comes with a reproducibility package that regenerates the published figures."
+  url: ""
+  code: ""
+
+- id: descriptor-physics-review
+  title: Descriptor physics in MOF machine learning
+  type: Review
+  status: in-preparation
+  pillars: ["01", "02", "05", "06", "08"]
+  question: "What physical information do MOF descriptors carry, and when does a benchmark justify a discovery claim?"
+  summary: "A review linking representations, data fidelity and benchmark design to process-level decisions, with a practical reporting protocol for adsorption and stability studies."
+  url: ""
+  code: ""
+
+- id: mof-autonomy-atlas
+  title: MOF Autonomy Atlas
+  type: Review
+  status: in-preparation
+  pillars: ["01", "06", "08"]
+  question: "How autonomous are self-driving laboratories for metal–organic frameworks, and what would it take to trust their decisions?"
+  summary: "A multi-author review of autonomous and AI-guided MOF research. It proposes a six-level autonomy scale, discusses the role of humans in the loop, safety and system bottlenecks, and gives a reporting checklist for autonomous campaigns."
+  url: ""
+  code: ""

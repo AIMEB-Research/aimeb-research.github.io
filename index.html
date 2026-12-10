@@ -65,6 +65,19 @@ body_class: home
 
 <section class="section">
   <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Current projects</p>
+        <h2>Work in progress.</h2>
+      </div>
+      <a class="more" href="{{ '/research/' | relative_url }}#projects">All projects →</a>
+    </div>
+    {% include project-list.html %}
+  </div>
+</section>
+
+<section class="section section-tint">
+  <div class="wrap">
     <p class="eyebrow">How we work</p>
     <h2>Intelligence that respects the science.</h2>
     <div class="principles">
@@ -76,7 +89,7 @@ body_class: home
   </div>
 </section>
 
-<section class="section section-tint">
+<section class="section">
   <div class="wrap">
     <div class="section-head">
       <div>
@@ -99,7 +112,7 @@ body_class: home
   </div>
 </section>
 
-<section class="section">
+<section class="section section-tint">
   <div class="wrap split">
     <div>
       <p class="eyebrow">Latest</p>

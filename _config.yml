@@ -67,4 +67,6 @@ exclude:
   - CONTRIBUTING.md
   - Gemfile
   - Gemfile.lock
+  - Makefile
+  - scripts
   - vendor

@@ -101,6 +101,8 @@ img, svg { max-width: 100%; }
 .badge-active { background: var(--accent); color: var(--accent-ink); }
 .badge-concept, .badge-example { background: #fff3d6; color: #5c4300; }
 .badge-in-preparation { background: #e9e6f5; color: #3a2f6b; }
+.badge-under-review { background: #dfeefb; color: #1d3f63; }
+.badge-published { background: var(--accent); color: var(--accent-ink); }
 .badge-muted { background: var(--tint); color: var(--ink-2); }
 .num {
   display: inline-block;
@@ -291,6 +293,18 @@ img, svg { max-width: 100%; }
 .pillar[hidden] { display: none; }
 .empty-state { padding: 1.5rem; border: 1px dashed var(--line); border-radius: var(--radius); color: var(--ink-2); text-align: center; }
 .empty-big { padding: 2.5rem; max-width: 720px; margin-inline: auto; background: var(--surface); }
+
+/* ---------- Projects ---------- */
+.project-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 1rem; }
+@media (max-width: 520px) { .project-list { grid-template-columns: 1fr; } }
+.project { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: var(--radius); padding: 1.3rem 1.4rem; scroll-margin-top: 90px; }
+.project-meta { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; margin-bottom: .7rem; }
+.project-type { font: 600 .72rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+.project h3 { margin-bottom: .5rem; }
+.project .question { font-weight: 600; color: var(--ink); font-size: .97rem; }
+.project p { color: var(--ink-2); font-size: .95rem; }
+.project-foot { display: flex; flex-wrap: wrap; gap: .4rem 1rem; align-items: center; font-size: .88rem; margin: 0; }
+.project-foot .num { margin-right: .1rem; }
 
 /* ---------- Programme page ---------- */
 .prog-steps ol { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; margin: 0 0 2rem; counter-reset: s; }
