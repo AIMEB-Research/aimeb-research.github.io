@@ -34,14 +34,9 @@ assets/js/main.js    filters + mobile menu (the site still works without JS)
 index.html, research/, people/, outputs/, collaborations/, news/, contact/
 ```
 
-## Two design directions
+## Design
 
-The blueprint asks for two visual directions, so both are built into the same stylesheet:
-
-- **A, "Deep field"** (default): dark teal, following the blueprint.
-- **B, "Lab notebook"**: warm paper, ink and copper, with serif headings.
-
-To preview B, add `?look=b` to any URL (for example `https://aimeb.org/?look=b`). Use `?look=a` to switch back. Once the team picks one, we can make it the only look and remove the switch from `_layouts/default.html`.
+The site follows the dark teal design from the AIMEB visual blueprint (v2.0). All colours, fonts and spacing are set as tokens at the top of `assets/css/main.css`, so changing the palette means editing one place.
 
 ## Previewing locally (optional)
 
