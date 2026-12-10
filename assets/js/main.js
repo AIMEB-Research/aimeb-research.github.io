@@ -8,54 +8,84 @@
     else document.addEventListener('DOMContentLoaded', fn);
   }
 
-  /* Justify only where it doesn't spread the text.
+  /* Justify with the smallest possible gaps between words.
      CSS justifies longer passages on wide screens. Here each of those
-     paragraphs is measured with left alignment: if any line except the last
-     would need its word gaps widened by more than MAX_EXTRA (in em) to reach
-     the right edge, that paragraph stays left-aligned instead. Re-checked
-     when fonts load and when the window is resized. */
-  var MAX_EXTRA = 0.3;
+     paragraphs is measured (lines laid out as if left-aligned):
+     1. If no line except the last needs its word gaps widened by more than
+        GOOD (in em), the paragraph is justified as it is.
+     2. Otherwise a tiny letter-spacing (at most MAX_LS em) is added, so part
+        of the slack is taken up between letters instead of only between
+        words, which keeps the word gaps small.
+     3. Only if a line would still need more than MAX_GAP em per word gap
+        (e.g. a line of two or three long words) does that paragraph stay
+        left-aligned.
+     Re-checked when fonts load and when the window is resized. */
+  var GOOD = 0.3, MAX_LS = 0.03, MAX_GAP = 0.75;
+
+  function measureLines(el, fs) {
+    var cs = getComputedStyle(el);
+    var box = el.getBoundingClientRect();
+    var right = box.right - parseFloat(cs.paddingRight) - parseFloat(cs.borderRightWidth);
+    var lines = [];
+    var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    var range = document.createRange();
+    var node, m, re;
+    while ((node = walker.nextNode())) {
+      re = /\S+/g;
+      while ((m = re.exec(node.data))) {
+        range.setStart(node, m.index);
+        range.setEnd(node, m.index + m[0].length);
+        var rects = range.getClientRects();
+        for (var i = 0; i < rects.length; i++) {
+          var r = rects[i];
+          if (!r.width) continue;
+          var line = null;
+          for (var j = 0; j < lines.length; j++) {
+            if (Math.abs(lines[j].top - r.top) < fs * 0.6) { line = lines[j]; break; }
+          }
+          if (!line) { line = { top: r.top, right: r.right, words: 0, chars: 0 }; lines.push(line); }
+          line.right = Math.max(line.right, r.right);
+          line.words++;
+          line.chars += m[0].length / rects.length;
+        }
+      }
+    }
+    lines.sort(function (a, b) { return a.top - b.top; });
+    var worst = { gap: 0, slack: 0, gaps: 1, chars: 1 };
+    for (var k = 0; k < lines.length - 1; k++) {
+      var L = lines[k];
+      var gaps = L.words - 1;
+      var slack = right - L.right;
+      var gap = gaps > 0 ? slack / gaps : Infinity;
+      if (gap > worst.gap) worst = { gap: gap, slack: slack, gaps: gaps, chars: L.chars };
+    }
+    return worst;
+  }
+
   function fitJustify() {
     var els = document.querySelectorAll('main p, main li');
-    els.forEach(function (el) { el.classList.remove('unjustify'); });
+    els.forEach(function (el) {
+      el.classList.remove('unjustify');
+      el.style.letterSpacing = '';
+    });
     els.forEach(function (el) {
       var cs = getComputedStyle(el);
       if (cs.textAlign !== 'justify') return;
-      el.classList.add('measuring');
       var fs = parseFloat(cs.fontSize);
-      var box = el.getBoundingClientRect();
-      var right = box.right - parseFloat(cs.paddingRight) - parseFloat(cs.borderRightWidth);
-      var lines = [];
-      var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
-      var range = document.createRange();
-      var node, m, re;
-      while ((node = walker.nextNode())) {
-        re = /\S+/g;
-        while ((m = re.exec(node.data))) {
-          range.setStart(node, m.index);
-          range.setEnd(node, m.index + m[0].length);
-          var rects = range.getClientRects();
-          for (var i = 0; i < rects.length; i++) {
-            var r = rects[i];
-            if (!r.width) continue;
-            var line = null;
-            for (var j = 0; j < lines.length; j++) {
-              if (Math.abs(lines[j].top - r.top) < fs * 0.6) { line = lines[j]; break; }
-            }
-            if (!line) { line = { top: r.top, right: r.right, words: 0 }; lines.push(line); }
-            line.right = Math.max(line.right, r.right);
-            line.words++;
-          }
+      el.classList.add('measuring');
+      var w = measureLines(el, fs);
+      if (w.gap > fs * GOOD && isFinite(w.gap)) {
+        var ls = (w.slack - fs * GOOD * w.gaps) / Math.max(w.chars, 1);
+        ls = Math.min(ls, fs * MAX_LS);
+        el.style.letterSpacing = ls.toFixed(2) + 'px';
+        var w2 = measureLines(el, fs);
+        if (w2.gap > fs * MAX_GAP) {
+          el.style.letterSpacing = '';
+          w2 = measureLines(el, fs);
+          if (w2.gap > fs * MAX_GAP) el.classList.add('unjustify');
         }
       }
       el.classList.remove('measuring');
-      lines.sort(function (a, b) { return a.top - b.top; });
-      for (var k = 0; k < lines.length - 1; k++) {
-        var L = lines[k];
-        var gaps = L.words - 1;
-        var extra = gaps > 0 ? (right - L.right) / gaps : Infinity;
-        if (extra > fs * MAX_EXTRA) { el.classList.add('unjustify'); break; }
-      }
     });
   }
 
@@ -145,7 +175,8 @@
         var v = b.dataset[attr];
         var shown = 0;
         items.forEach(function (it) {
-          var ok = v === 'all' || it.dataset[attr] === v;
+          var have = (it.dataset[attr] || it.dataset[attr + 's'] || '').split(' ');
+          var ok = v === 'all' || have.indexOf(v) !== -1;
           it.hidden = !ok;
           if (ok) shown++;
         });

@@ -2,18 +2,22 @@
 # Only add someone after they have agreed to the profile text (blueprint page 3:
 # "consented profiles, genuine roles and actual institutional affiliations").
 #
-# group:   leadership | member | external   (external = collaborator, not member)
+# groups:  one or more of  leadership | member | external
+#          (external = collaborator, not a member; the filter buttons on the
+#          People page use these)
+# role:    optional; if empty, the group names are shown instead
 # photo:   optional, path under /assets/img/people/ (square, ≥ 400 px)
-# Fields left empty are simply not shown.
+# Fields left empty are simply not shown. Affiliations and ORCID iDs below are
+# as given on the members' published papers – each person should confirm theirs.
 #
-# Template — copy, remove the leading "# " and fill in:
-# - name: Dr Firstname Lastname
+# Template – copy, remove the leading "# " and fill in:
+# - name: Firstname Lastname
 #   initials: FL
-#   group: member
-#   role: Research member
+#   groups: [member]
+#   role: ""
 #   affiliation: Department, University, Country
 #   location: City, Country
-#   expertise: [Topic one, Topic two]
+#   expertise: [Topic One, Topic Two]
 #   orcid: 0000-0000-0000-0000
 #   website: https://...
 #   programmes: [mcfd]        # file names from _programmes/
@@ -21,12 +25,56 @@
 
 - name: Dr Mehrdad Asgari
   initials: MA
-  group: leadership
+  groups: [leadership, member]
   role: Founder & Scientific Lead
-  affiliation: ""          # TODO: confirm affiliation for public display
+  affiliation: Lucy Cavendish College, University of Cambridge
   location: Cambridge, UK
-  # TODO: confirm — drafted by the web team from the research pillars
-  expertise: [Materials discovery, Molecular simulation, Scientific machine learning, Process modelling]
-  orcid: ""                # TODO
+  # TODO: confirm – drafted by the web team from the research pillars
+  expertise: [Materials Discovery, Molecular Simulation, Scientific Machine Learning, Process Modelling]
+  orcid: 0000-0002-5427-1610
   website: ""
   programmes: [mcfd, carbon-intel, qmat]
+
+- name: Shayan Abaei
+  initials: SA
+  groups: [leadership, member]
+  role: ""
+  affiliation: School of Chemical Engineering, University of Tehran
+  location: Tehran, Iran
+  expertise: []
+  orcid: 0009-0001-5794-0314
+  website: ""
+  programmes: []
+
+- name: Uzair Abdullah
+  initials: UA
+  groups: [member]
+  role: ""
+  affiliation: Lucy Cavendish College, University of Cambridge
+  location: Cambridge, UK
+  expertise: []
+  orcid: ""
+  website: ""
+  programmes: []
+
+- name: Angelo Di Bella
+  initials: AD
+  groups: [member]
+  role: ""
+  affiliation: Lucy Cavendish College, University of Cambridge
+  location: Cambridge, UK
+  expertise: []
+  orcid: 0000-0002-7552-4242
+  website: ""
+  programmes: []
+
+- name: Zeynep Defne Sezen
+  initials: ZS
+  groups: [member]
+  role: ""
+  affiliation: ""
+  location: ""
+  expertise: []
+  orcid: ""
+  website: ""
+  programmes: []

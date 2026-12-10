@@ -34,17 +34,17 @@ layout: default
     </section>
 
     <section id="approach" class="prog-block">
-      <p class="eyebrow">Approach — what is distinctive</p>
+      <p class="eyebrow">Approach – what is distinctive</p>
       {% if p.approach != "" %}<p>{{ p.approach }}</p>{% else %}<p class="pending">To be confirmed.</p>{% endif %}
     </section>
 
     <section id="evidence" class="prog-block">
-      <p class="eyebrow">Evidence — what can be verified</p>
+      <p class="eyebrow">Evidence – what can be verified</p>
       {% if p.evidence != "" %}<p>{{ p.evidence }}</p>{% else %}<p class="pending">To be confirmed.</p>{% endif %}
     </section>
 
     <section id="people" class="prog-block">
-      <p class="eyebrow">People — who contributes</p>
+      <p class="eyebrow">People – who contributes</p>
       {% assign prog_name = p.slug | default: p.name %}
       <ul class="chips">
       {% for person in site.data.people %}
@@ -56,7 +56,7 @@ layout: default
     </section>
 
     <section id="outputs" class="prog-block">
-      <p class="eyebrow">Outputs — where to find them</p>
+      <p class="eyebrow">Outputs – where to find them</p>
       {% assign found = 0 %}
       <ul class="output-list">
       {% for o in site.data.outputs %}
