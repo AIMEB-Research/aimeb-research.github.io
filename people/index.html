@@ -1,6 +1,6 @@
 ---
 title: People
-description: The researchers behind AIMEB – members, leadership, and external collaborators.
+description: The researchers behind AIMEB – members, leadership, and external collaborators.
 eyebrow: People & network
 heading: Science without borders.
 lede: Discover expertise, scientific roles, and connections across disciplines. Every profile is published with the person's consent; external collaborators are shown separately from members.
@@ -27,9 +27,9 @@ body_class: people
           <h2 class="h3">{{ person.name }}</h2>
           {% capture group_names %}{% for g in person.groups %}{{ site.data.labels.group[g] }}{% unless forloop.last %} · {% endunless %}{% endfor %}{% endcapture %}
           <p class="role">{% if person.role and person.role != "" %}{{ person.role }}{% else %}{{ group_names | strip }}{% endif %}{% if person.groups contains 'external' %} <span class="badge">External</span>{% endif %}</p>
-          {% if person.affiliation and person.affiliation != "" %}<p class="small">{{ person.affiliation }}</p>{% endif %}
+          {% if person.affiliations.size > 0 %}<p class="small affiliations">{% for a in person.affiliations %}<span>{{ a }}</span>{% endfor %}</p>{% endif %}
           {% if person.location and person.location != "" %}<p class="small muted">{{ person.location }}</p>{% endif %}
-          {% if person.expertise.size > 0 %}<p class="keywords">{{ person.expertise | join: ' · ' }}</p>{% endif %}
+          {% if person.expertise.size > 0 %}<p class="keywords expertise">{% for e in person.expertise %}<span>{{ e }}</span>{% unless forloop.last %} · {% endunless %}{% endfor %}</p>{% endif %}
           <p class="person-links">
             {% if person.orcid and person.orcid != "" %}<a href="https://orcid.org/{{ person.orcid }}">ORCID</a>{% endif %}
             {% if person.website and person.website != "" %}<a href="{{ person.website }}">Website</a>{% endif %}

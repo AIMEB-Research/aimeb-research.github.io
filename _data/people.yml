@@ -8,14 +8,16 @@
 # role:    optional; if empty, the group names are shown instead
 # photo:   optional, path under /assets/img/people/ (square, ≥ 400 px)
 # Fields left empty are simply not shown. Affiliations and ORCID iDs below are
-# as given on the members' published papers – each person should confirm theirs.
+# as given on the members' published papers – each person should confirm theirs.
 #
-# Template – copy, remove the leading "# " and fill in:
+# Template – copy, remove the leading "# " and fill in:
 # - name: Firstname Lastname
 #   initials: FL
 #   groups: [member]
 #   role: ""
-#   affiliation: Department, University, Country
+#   affiliations:             # one line each, shown in this order
+#     - Department, University
+#     - College, University
 #   location: City, Country
 #   expertise: [Topic One, Topic Two]
 #   orcid: 0000-0000-0000-0000
@@ -27,9 +29,10 @@
   initials: MA
   groups: [leadership, member]
   role: Founder & Scientific Lead
-  affiliation: Lucy Cavendish College, University of Cambridge
+  affiliations:
+    - Department of Chemical Engineering and Biotechnology, University of Cambridge
+    - Lucy Cavendish College, University of Cambridge
   location: Cambridge, UK
-  # TODO: confirm – drafted by the web team from the research pillars
   expertise: [Materials Discovery, Molecular Simulation, Scientific Machine Learning, Process Modelling]
   orcid: 0000-0002-5427-1610
   website: ""
@@ -39,9 +42,11 @@
   initials: SA
   groups: [leadership, member]
   role: ""
-  affiliation: School of Chemical Engineering, University of Tehran
+  affiliations:
+    - School of Chemical Engineering, University of Tehran
   location: Tehran, Iran
-  expertise: []
+  # TODO: confirm – drafted from Shayan's published papers
+  expertise: [MOF Machine Learning, Descriptor Benchmarking, Adsorption, Materials Stability]
   orcid: 0009-0001-5794-0314
   website: ""
   programmes: []
@@ -50,31 +55,38 @@
   initials: UA
   groups: [member]
   role: ""
-  affiliation: Lucy Cavendish College, University of Cambridge
+  affiliations:
+    - Centre for Scientific Computing, Department of Physics, University of Cambridge
+    - Lucy Cavendish College, University of Cambridge
   location: Cambridge, UK
-  expertise: []
-  orcid: ""
+  expertise: [Nuclear Fusion, Computational Fluid Dynamics, Plasma Physics, Scientific Computing, Artificial Intelligence]
+  orcid: 0009-0000-1417-6638
   website: ""
   programmes: []
 
 - name: Angelo Di Bella
-  initials: AD
+  initials: ADB
   groups: [member]
   role: ""
-  affiliation: Lucy Cavendish College, University of Cambridge
+  affiliations:
+    - Qubitera
+    - Centre for Scientific Computing, Department of Physics, University of Cambridge
+    - Lucy Cavendish College, University of Cambridge
   location: Cambridge, UK
-  expertise: []
-  orcid: 0000-0002-7552-4242
+  expertise: [Majorana Physics, Quantum Computing, Scientific Computing, Artificial Intelligence]
+  orcid: 0009-0005-5593-2993
   website: ""
   programmes: []
 
 - name: Zeynep Defne Sezen
-  initials: ZS
+  initials: ZDS
   groups: [member]
   role: ""
-  affiliation: ""
-  location: ""
-  expertise: []
-  orcid: ""
+  affiliations:
+    - Department of Engineering, University of Cambridge
+    - Lucy Cavendish College, University of Cambridge
+  location: Cambridge, UK
+  expertise: [Artificial Intelligence, Materials, Engineering, Energy Technologies]
+  orcid: 0009-0003-3724-2775
   website: ""
   programmes: []
