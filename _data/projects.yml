@@ -14,7 +14,7 @@
   type: Analysis
   status: under-review
   pillars: ["06", "07", "01"]
-  question: "When does the history of a materials database (its sources, corrections and identities) change the decisions a machine-learning screen makes?"
+  question: "When does the history of a materials database (its sources, corrections, and identities) change the decisions a machine-learning screen makes?"
   summary: "A cross-database analysis of how data provenance affects what machine-learning models learn and which candidate materials they rank highly. It is paired with an independent rerun to check reproducibility."
   url: ""
   code: ""
@@ -35,7 +35,7 @@
   status: in-preparation
   pillars: ["01", "02", "05", "06", "08"]
   question: "What physical information do MOF descriptors carry, and when does a benchmark justify a discovery claim?"
-  summary: "A review linking representations, data fidelity and benchmark design to process-level decisions, with a practical reporting protocol for adsorption and stability studies."
+  summary: "A review linking representations, data fidelity, and benchmark design to process-level decisions, with a practical reporting protocol for adsorption and stability studies."
   url: ""
   code: ""
 
@@ -45,6 +45,6 @@
   status: in-preparation
   pillars: ["01", "06", "08"]
   question: "How autonomous are self-driving laboratories for metal–organic frameworks, and what would it take to trust their decisions?"
-  summary: "A multi-author review of autonomous and AI-guided MOF research. It proposes a six-level autonomy scale, discusses the role of humans in the loop, safety and system bottlenecks, and gives a reporting checklist for autonomous campaigns."
+  summary: "A multi-author review of autonomous and AI-guided MOF research. It proposes a six-level autonomy scale; discusses humans in the loop, safety, and system bottlenecks; and gives a reporting checklist for autonomous campaigns."
   url: ""
   code: ""

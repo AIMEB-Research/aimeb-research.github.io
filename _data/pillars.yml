@@ -16,7 +16,7 @@
 - id: "02"
   title: Molecular & quantum
   keywords: [Simulation, charges, DFT]
-  summary: First-principles and molecular simulation that supply trustworthy descriptors, charges and energies to the rest of the pipeline.
+  summary: First-principles and molecular simulation that supply trustworthy descriptors, charges, and energies to the rest of the pipeline.
   problems: [materials, energy]
   methods: [simulation, ml]
   scales: [molecule]
@@ -32,7 +32,7 @@
 - id: "04"
   title: Energy & environment
   keywords: [CO₂ capture, hydrogen]
-  summary: Carbon capture, hydrogen and clean-energy separations, judged by their performance in realistic operating conditions.
+  summary: Carbon capture, hydrogen, and clean-energy separations, judged by their performance in realistic operating conditions.
   problems: [energy, climate]
   methods: [simulation, process-modelling, ml]
   scales: [material, process, system]
@@ -40,7 +40,7 @@
 - id: "05"
   title: Chemical & process
   keywords: [PSA, CFD, membranes]
-  summary: Adsorption cycles, computational fluid dynamics and membrane processes that turn material properties into engineering decisions.
+  summary: Adsorption cycles, computational fluid dynamics, and membrane processes that turn material properties into engineering decisions.
   problems: [energy, industry, climate]
   methods: [process-modelling, simulation, maths]
   scales: [device, process]
@@ -48,7 +48,7 @@
 - id: "06"
   title: Scientific AI & ML
   keywords: [Reliable, interpretable learning]
-  summary: Machine learning that respects physics, reports its uncertainty and can be inspected — built for science rather than benchmarks.
+  summary: Machine learning that respects physics, reports its uncertainty, and can be inspected — built for science rather than benchmarks.
   problems: [materials, energy, health]
   methods: [ml, data, maths]
   scales: [molecule, material, process, system]
@@ -56,7 +56,7 @@
 - id: "07"
   title: Applied mathematics
   keywords: [Inverse problems, uncertainty]
-  summary: Inverse problems, uncertainty quantification and optimisation that make models honest about what they can and cannot tell us.
+  summary: Inverse problems, uncertainty quantification, and optimisation that make models honest about what they can and cannot tell us.
   problems: [materials, energy, health, industry]
   methods: [maths]
   scales: [material, process, system]

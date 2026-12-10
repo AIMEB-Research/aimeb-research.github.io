@@ -4,7 +4,7 @@
 themes:
   - title: Digital humanities
     status: example
-    text: NLP, semantic change and historical evidence — the same care for uncertainty and provenance we apply to scientific data.
+    text: NLP, semantic change, and historical evidence — the same care for uncertainty and provenance we apply to scientific data.
   - title: Climate & environment
     status: example
     text: Reliable predictions and uncertainty-aware models for environmental systems, from sensors to policy-relevant scenarios.
@@ -18,10 +18,10 @@ steps:
     text: Find complementary expertise — yours and ours.
   - n: "02"
     title: Scope
-    text: Agree the question, the data and what would count as success.
+    text: Agree the question, the data, and what would count as success.
   - n: "03"
     title: Pilot
     text: A small, rigorous joint study to test feasibility.
   - n: "04"
     title: Develop
-    text: Validate, publish openly and pursue joint funding and outputs.
+    text: Validate, publish openly, and pursue joint funding and outputs.

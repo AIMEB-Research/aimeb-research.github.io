@@ -386,6 +386,28 @@ mark { background: #fff3b0; color: inherit; padding: 0 .1em; border-radius: 2px;
 .prose h3 { margin-top: 2rem; scroll-margin-top: 90px; }
 .prose p { color: var(--ink-2); }
 
+/* ---------- Justified text ----------
+   Longer passages are justified, with British-English hyphenation (the page
+   language is en-GB) so that word spacing stays even. Short labels, titles,
+   metadata, lists of links, and text in narrow cards (pillars, short
+   blurbs) stay left-aligned. On phone-width screens the
+   column is too narrow for even spacing, so text stays left-aligned there. */
+@media (min-width: 641px) {
+  main :is(
+    .lede, .hero-lede,
+    .prose p, .prog-block p, .empty-big p,
+    .project > p:not(.question):not(.project-foot),
+    .news-list p, .news-item p, .cta-panel p,
+    .checklist li, .split > div > p
+  ) {
+    text-align: justify;
+    -webkit-hyphens: auto;
+    hyphens: auto;
+    hyphenate-limit-chars: 7 3 3;
+    text-wrap: pretty;
+  }
+}
+
 /* ---------- Footer ---------- */
 .site-footer { background: #0b2029; color: #c7d9db; padding-top: 3rem; font-size: .95rem; }
 .site-footer a { color: #fff; text-decoration: none; }

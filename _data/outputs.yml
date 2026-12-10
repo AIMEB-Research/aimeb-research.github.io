@@ -29,15 +29,15 @@
 
 # ---------------------------------------------------------------------------
 # Peer-reviewed publications (members' work before AIMEB).
-# TODO before launch: check each entry against the publisher record, and add
-# the exact first-published date where only the year is given.
+# Titles are written exactly as on the publisher's page. Dates are the
+# first-published dates (month only where the publisher page gave no day).
 # ---------------------------------------------------------------------------
 
 - type: publication
   title: "Mapping trust in MOF adsorption predictions: chemically auditable descriptor atlases for machine-learning screening"
   authors: S. Abaei, F. Masoudi, H. Alimardani, M. Asgari
-  venue: Journal of Materials Chemistry A, 14, 41247
-  date: "2026-09"
+  venue: Journal of Materials Chemistry A, 14, 41247–41262
+  date: "2026-09-03"
   year: 2026
   origin: prior
   themes: [adsorption, machine learning, trust and uncertainty, descriptors, screening]
@@ -58,7 +58,7 @@
   title: "How far can simple descriptors go? A chemistry-led benchmark for MOF water and activation stability"
   authors: S. Abaei, H. Alimardani, M. Asgari
   venue: Journal of Materials Chemistry A, 14, 35131–35143
-  date: "2026"
+  date: "2026-07"
   year: 2026
   origin: prior
   themes: [stability, water stability, descriptors, benchmarking, machine learning]
@@ -68,7 +68,7 @@
   title: When does framework topology matter beyond pore metrics in MOF adsorption prediction?
   authors: S. Abaei, H. Alimardani, F. Masoudi, M. Aidi, M. Asgari
   venue: Separation and Purification Technology, 414, 139617
-  date: "2026"
+  date: "2026-08"
   year: 2026
   origin: prior
   themes: [adsorption, topology, descriptors, machine learning]
@@ -88,7 +88,7 @@
   title: The structuring of porous reticular materials for energy applications at industrial scales
   authors: M. Asgari, P. Albacete, D. Menon, Y. Lyu, X. Chen, D. Fairen-Jimenez
   venue: Chemical Society Reviews, 54, 4701–4744
-  date: "2025"
+  date: "2025-04-08"
   year: 2025
   origin: prior
   themes: [shaping and structuring, industrial scale-up, energy, review]
@@ -97,8 +97,9 @@
 # ---------------------------------------------------------------------------
 # Preprints (ChemRxiv, not peer reviewed) with M. Asgari as an author, 2026.
 # Preprints that have since appeared as journal papers above are not repeated.
+# Titles are written exactly as on ChemRxiv (capitalisation included).
 # `date` is the posting date of the version linked.
-# TODO: replace `url` with the DOI where only the ChemRxiv daily listing is linked.
+# Two entries still link to ChemRxiv's daily listing because no DOI was found.
 # ---------------------------------------------------------------------------
 
 - type: preprint
@@ -112,7 +113,7 @@
   doi: 10.26434/chemrxiv.15012580/v1
 
 - type: preprint
-  title: Matched metal–organic frameworks reveal how chemistry and pore structure shape gas adsorption
+  title: Matched Metal–Organic Frameworks Reveal How Chemistry and Pore Structure Shape Gas Adsorption
   authors: H. Alimardani, A. Di Bella, S. Abaei, A. Hadji-Thomas, A. Fletcher, M. Asgari
   venue: ChemRxiv
   date: "2026-11-16"
@@ -122,7 +123,7 @@
   doi: 10.26434/chemrxiv.15012262/v1
 
 - type: preprint
-  title: "Operating conditions redefine MOF design: interpretable windows expose cross-process conflict and pressure-driven rank reversal"
+  title: "Operating Conditions Redefine MOF Design: Interpretable Windows Expose Cross-Process Conflict and Pressure-Driven Rank Reversal"
   authors: H. Alimardani, M. Asgari
   venue: ChemRxiv
   date: "2026-11-26"
@@ -133,7 +134,7 @@
   note: Version 2 (version 1 posted 17 July 2026)
 
 - type: preprint
-  title: "Explainable machine learning for low-emission methane tri-reforming: carbon formation, hydrogen production, and operating-window optimization"
+  title: "Explainable Machine Learning for Low-Emission Methane Tri-Reforming: Carbon Formation, Hydrogen Production, and Operating-Window Optimization"
   authors: Z. Yaghoubi, M. Mansouri, H. Alimardani, A. Fazeli, M. Asgari
   venue: ChemRxiv
   date: "2026-11-26"
@@ -144,7 +145,7 @@
   note: Version 3
 
 - type: preprint
-  title: Directional prediction errors reveal systematic underprediction of low-pressure carbon dioxide adsorption in compact metal–organic frameworks
+  title: Directional Prediction Errors Reveal Systematic Underprediction of Low-Pressure Carbon Dioxide Adsorption in Compact Metal–Organic Frameworks
   authors: M. S. Salimian Rizi, A. Di Bella, S. Abaei, N. L. Papadantonaki, M. Asgari
   venue: ChemRxiv
   date: "2026-10-12"
@@ -164,17 +165,17 @@
   url: https://chemrxiv.org/toc/chemrxiv/2026/1012
 
 - type: preprint
-  title: "Beyond materials rankings: when adsorption or membranes win for CO₂/CH₄ separation"
+  title: "Beyond Materials Rankings: When Adsorption or Membranes Win for CO₂/CH₄ Separation"
   authors: M. Asgari, M. S. Salimian Rizi, S. Abaei, Z. D. Sezen
   venue: ChemRxiv
   date: "2026-10-11"
   year: 2026
   origin: prior
   themes: [CO₂/CH₄ separation, membranes, adsorption, process comparison]
-  url: https://chemrxiv.org/toc/chemrxiv/2026/1011
+  doi: 10.26434/chemrxiv.15010238/v1
 
 - type: preprint
-  title: "Stable models, unstable candidates: target transferability in MOF machine learning for gas uptake prediction"
+  title: "Stable Models, Unstable Candidates: Target Transferability in MOF Machine Learning for Gas Uptake Prediction"
   authors: F. Masoudi, S. Abaei, H. Alimardani, M. Fakhroleslam, F. Eslami, M. Asgari
   venue: ChemRxiv
   date: "2026-08-21"
@@ -184,7 +185,7 @@
   doi: 10.26434/chemrxiv.15007729/v1
 
 - type: preprint
-  title: When are simple descriptors enough in MOF adsorption machine learning?
+  title: When Are Simple Descriptors Enough in MOF Adsorption Machine Learning?
   authors: H. Alimardani, S. Abaei, M. Asgari
   venue: ChemRxiv
   date: "2026-04-20"
