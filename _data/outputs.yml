@@ -1,0 +1,69 @@
+# Research outputs shown on /outputs/ (and on programme pages via `programme`).
+# Add only verified, public items. Newest first is not required — the page sorts by year.
+#
+# type:   publication | preprint | software | dataset
+# origin: aimeb       = produced as AIMEB work
+#         prior       = members' earlier work, shown for context
+# Template:
+# - type: publication
+#   title: Title of the paper
+#   authors: A. Author, B. Author
+#   venue: Journal name
+#   year: 2026
+#   origin: aimeb
+#   programme: mcfd           # optional, file name from _programmes/
+#   doi: 10.xxxx/xxxxx        # or `url:` for software/datasets
+#   url: ""
+#   licence: ""               # software / datasets
+#   note: ""                  # e.g. "Code and data on Zenodo"
+
+# Members' published work before AIMEB (from the descriptor-physics review's
+# reference list). TODO: check each entry against the publisher record before launch.
+
+- type: publication
+  title: "Mapping trust in MOF adsorption predictions: chemically auditable descriptor atlases for machine-learning screening"
+  authors: S. Abaei, F. Masoudi, H. Alimardani, M. Asgari
+  venue: Journal of Materials Chemistry A
+  year: 2026
+  origin: prior
+  doi: 10.1039/D6TA05505B
+
+- type: publication
+  title: "Benchmark maturity in MOF adsorption machine learning: when do conclusions become scientifically reliable?"
+  authors: S. Abaei, H. Alimardani, M. Fakhroleslam, F. Eslami, M. Asgari
+  venue: Digital Discovery
+  year: 2026
+  origin: prior
+  doi: 10.1039/D6DD00351F
+
+- type: publication
+  title: "How far can simple descriptors go? A chemistry-led benchmark for MOF water and activation stability"
+  authors: S. Abaei, H. Alimardani, M. Asgari
+  venue: Journal of Materials Chemistry A, 14, 35131–35143
+  year: 2026
+  origin: prior
+  doi: 10.1039/D6TA03496A
+
+- type: publication
+  title: When does framework topology matter beyond pore metrics in MOF adsorption prediction?
+  authors: S. Abaei, H. Alimardani, F. Masoudi, M. Aidi, M. Asgari
+  venue: Separation and Purification Technology, 414, 139617
+  year: 2026
+  origin: prior
+  doi: 10.1016/j.seppur.2026.139617
+
+- type: publication
+  title: "Decoding the unseen: unsupervised anomaly detection in metal–organic frameworks for discovery beyond the norm"
+  authors: H. Alimardani, S. Abaei, M. Asgari
+  venue: Chemical Science, 17, 7967–7985
+  year: 2026
+  origin: prior
+  doi: 10.1039/D5SC06431G
+
+- type: publication
+  title: The structuring of porous reticular materials for energy applications at industrial scales
+  authors: M. Asgari, P. Albacete, D. Menon, Y. Lyu, X. Chen, D. Fairen-Jimenez
+  venue: Chemical Society Reviews, 54, 4701–4744
+  year: 2025
+  origin: prior
+  doi: 10.1039/D5CS00166H

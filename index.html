@@ -1,62 +1,137 @@
+---
+layout: default
+title: AIMEB — Adaptive Intelligence for Materials, Energy and Biosystems
+body_class: home
+---
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <p class="eyebrow eyebrow-light">Independent international research initiative</p>
+      <h1>Which materials, molecules and processes will work — and can we know before we build them?</h1>
+      <p class="hero-name">{{ site.long_title }}</p>
+      <p class="hero-lede">AIMEB brings physically grounded AI, simulation and mathematics together to answer that question honestly: with uncertainty, validation and open evidence.</p>
+      <p class="hero-motto">Learning from nature. Understanding matter. Engineering the future.</p>
+      <div class="actions">
+        <a class="btn" href="{{ '/research/' | relative_url }}">Explore our research</a>
+        <a class="btn btn-ghost" href="{{ '/collaborations/' | relative_url }}">Collaborate with us</a>
+      </div>
+    </div>
+    <figure class="hero-figure">
+      {% include hero-graphic.html %}
+      <figcaption>Molecules <span aria-hidden="true">→</span> Materials <span aria-hidden="true">→</span> Systems</figcaption>
+    </figure>
+  </div>
+</section>
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AIMEB | Research</title>
-<style>
-* { box-sizing: border-box; }
-body {
-    margin: 0;
-    min-height: 100vh;
-    display: grid;
-    place-items: center;
-    font-family: Arial, sans-serif;
-    background: #102b36;
-    color: white;
-    text-align: center;
-}
-main {
-    max-width: 850px;
-    padding: 40px;
-}
-h1 {
-    font-size: clamp(48px, 10vw, 90px);
-    letter-spacing: 10px;
-    margin: 0 0 24px;
-}
-h2 {
-    font-size: 28px;
-    font-weight: 400;
-    line-height: 1.5;
-}
-p {
-    color: #b8d5d8;
-    line-height: 1.8;
-}
-hr {
-    width: 80px;
-    border: 1px solid #78c4b5;
-    margin: 35px auto;
-}
-.status {
-    font-size: 12px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-}
-</style>
-</head>
-<body>
-<main>
-    <h1>AIMEB</h1>
-    <h2>Adaptive Intelligence for Materials,
-        Energy and Biosystems</h2>
-    <p>An independent collaborative research initiative</p>
-    <hr>
-    <p>Learning from nature. Understanding matter.
-       Engineering the future.</p>
-    <p class="status">Website under development</p>
-</main>
-</body>
-</html>
+<section class="section">
+  <div class="wrap">
+    <p class="eyebrow">Explore AIMEB</p>
+    <div class="cards cards-3">
+      <a class="card card-link" href="{{ '/research/' | relative_url }}">
+        <span class="badge">01 / Science</span>
+        <h2 class="h3">Research landscape</h2>
+        <p>Eight pillars and the flagship programmes that connect them.</p>
+      </a>
+      <a class="card card-link" href="{{ '/outputs/' | relative_url }}">
+        <span class="badge">02 / Open outputs</span>
+        <h2 class="h3">Discover the evidence</h2>
+        <p>Papers, software and datasets — verifiable and reusable.</p>
+      </a>
+      <a class="card card-link" href="{{ '/collaborations/' | relative_url }}">
+        <span class="badge">03 / Partnerships</span>
+        <h2 class="h3">AI across disciplines</h2>
+        <p>New questions, shaped together with domain experts.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section section-tint">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Research landscape</p>
+        <h2>Eight pillars. Shared methods.</h2>
+      </div>
+      <a class="more" href="{{ '/research/' | relative_url }}">Open the research explorer →</a>
+    </div>
+    <ul class="pillar-strip">
+      {% for pl in site.data.pillars %}
+      <li><a href="{{ '/research/' | relative_url }}#pillar-{{ pl.id }}"><span class="num">{{ pl.id }}</span><span>{{ pl.title }}</span></a></li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Current projects</p>
+        <h2>Work in progress.</h2>
+      </div>
+      <a class="more" href="{{ '/research/' | relative_url }}#projects">All projects →</a>
+    </div>
+    {% include project-list.html %}
+  </div>
+</section>
+
+<section class="section section-tint">
+  <div class="wrap">
+    <p class="eyebrow">How we work</p>
+    <h2>Intelligence that respects the science.</h2>
+    <div class="principles">
+      <div><h3>Physically grounded</h3><p>Models that know the physics and chemistry they are meant to describe.</p></div>
+      <div><h3>Honest about uncertainty</h3><p>Every prediction comes with a measure of how far it can be trusted.</p></div>
+      <div><h3>Validated at scale</h3><p>From molecule to process: a result counts when it holds where it is used.</p></div>
+      <div><h3>Open and reproducible</h3><p>Code, data and methods released so others can check and build on them.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Flagship programmes</p>
+        <h2>Where the pillars meet.</h2>
+      </div>
+      <a class="more" href="{{ '/research/' | relative_url }}#programmes">All programmes →</a>
+    </div>
+    <div class="cards cards-3">
+      {% assign progs = site.programmes | sort: 'order' %}
+      {% for p in progs %}
+      <a class="card card-link" href="{{ p.url | relative_url }}">
+        <span class="badge badge-{{ p.status }}">{{ site.data.labels.status[p.status] }}</span>
+        {% if p.acronym != p.title %}<p class="acronym">{{ p.acronym }}</p>{% endif %}
+        <h3>{{ p.title }}</h3>
+        <p>{{ p.summary }}</p>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-tint">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">Latest</p>
+      <ul class="news-list">
+        {% for item in site.data.news limit: 3 %}
+        <li>
+          <time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: '%-d %B %Y' }}</time>
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.summary }}</p>
+        </li>
+        {% endfor %}
+      </ul>
+      <a class="more" href="{{ '/news/' | relative_url }}">All news →</a>
+    </div>
+    <div class="cta-panel">
+      <p class="eyebrow eyebrow-light">Have a research question?</p>
+      <h2>Bring a problem. We bring adaptive intelligence.</h2>
+      <p>We welcome excellent researchers from any discipline with a question, data or method that could benefit from rigorous AI and modelling.</p>
+      <a class="btn" href="{{ '/collaborations/' | relative_url }}#propose">Propose a collaboration</a>
+    </div>
+  </div>
+</section>

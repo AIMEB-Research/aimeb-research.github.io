@@ -1,0 +1,59 @@
+---
+title: Outputs
+description: Publications, preprints, software and datasets from AIMEB — verified, citable and reusable.
+eyebrow: Research outputs
+heading: Discover. Reproduce. Build on.
+lede: A curated catalogue of verified papers, software and datasets. AIMEB work is clearly distinguished from members' earlier work and from preprints.
+body_class: outputs
+---
+<section class="section section-tight">
+  <div class="wrap">
+    <div class="filter-chips output-filter" role="group" aria-label="Filter outputs by type">
+      <button type="button" data-type="all" aria-pressed="true">All</button>
+      <button type="button" data-type="publication" aria-pressed="false">Publications</button>
+      <button type="button" data-type="preprint" aria-pressed="false">Preprints</button>
+      <button type="button" data-type="software" aria-pressed="false">Software</button>
+      <button type="button" data-type="dataset" aria-pressed="false">Datasets</button>
+    </div>
+
+    {% assign outs = site.data.outputs | sort: 'year' | reverse %}
+    {% if outs.size > 0 %}
+    <ul class="output-catalogue">
+      {% for o in outs %}
+      <li class="output" data-type="{{ o.type }}">
+        <div class="output-meta">
+          <span class="badge">{{ site.data.labels.output_type[o.type] }}</span>
+          {% if o.origin == 'prior' %}<span class="badge badge-muted">Prior member work</span>{% else %}<span class="badge badge-active">AIMEB</span>{% endif %}
+        </div>
+        <h2 class="h3">{{ o.title }}</h2>
+        <p class="small">{% if o.authors %}{{ o.authors }} · {% endif %}{% if o.venue %}<em>{{ o.venue }}</em> · {% endif %}{{ o.year }}{% if o.licence and o.licence != "" %} · {{ o.licence }}{% endif %}</p>
+        {% if o.note and o.note != "" %}<p class="small muted">{{ o.note }}</p>{% endif %}
+        <p class="output-links">
+          {% if o.doi and o.doi != "" %}<a href="https://doi.org/{{ o.doi }}">DOI: {{ o.doi }}</a>{% endif %}
+          {% if o.url and o.url != "" %}<a href="{{ o.url }}">{% if o.type == 'software' %}Code{% elsif o.type == 'dataset' %}Data{% else %}Link{% endif %} →</a>{% endif %}
+        </p>
+      </li>
+      {% endfor %}
+    </ul>
+    <p class="empty-state" data-empty hidden>Nothing of this type yet.</p>
+    {% else %}
+    <div class="empty-state empty-big">
+      <h2 class="h3">The catalogue opens with our first approved outputs.</h2>
+      <p>Each entry will show its type, authors, licence and a persistent identifier (DOI, GitHub or Zenodo), so every claim on this site links to something you can check.</p>
+      <p><a href="{{ site.github_org }}">Follow AIMEB on GitHub →</a></p>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="section section-tint">
+  <div class="wrap">
+    <p class="eyebrow">Our standard for outputs</p>
+    <div class="principles">
+      <div><h3>Persistent</h3><p>DOIs for papers and archived releases for code and data.</p></div>
+      <div><h3>Reproducible</h3><p>Documentation, versions and licences that let others rerun the work.</p></div>
+      <div><h3>Attributed</h3><p>Clear authorship, ORCID links and AIMEB's contribution stated.</p></div>
+      <div><h3>Honest</h3><p>Preprints, prior work and peer-reviewed results labelled as such.</p></div>
+    </div>
+  </div>
+</section>

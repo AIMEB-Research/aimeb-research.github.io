@@ -1,0 +1,94 @@
+---
+title: Research
+description: Eight research pillars and the flagship programmes that connect AI, simulation and mathematics across materials, energy and biosystems.
+eyebrow: Research landscape
+heading: Eight pillars. Shared methods.
+lede: Explore the scientific questions, methods and programmes that connect our work. Filter by the problem you care about, the method you use or the scale you work at.
+body_class: research
+---
+<section class="section section-tight">
+  <div class="wrap">
+    <div class="explorer" data-explorer>
+      <div class="filters" role="group" aria-label="Filter research pillars">
+        <div class="filter-row">
+          <span class="filter-label" id="f-problem">Problem</span>
+          <div class="filter-chips" data-facet="problems" aria-labelledby="f-problem">
+            <button type="button" data-value="materials" aria-pressed="false">Materials</button>
+            <button type="button" data-value="energy" aria-pressed="false">Energy</button>
+            <button type="button" data-value="climate" aria-pressed="false">Climate</button>
+            <button type="button" data-value="health" aria-pressed="false">Health</button>
+            <button type="button" data-value="industry" aria-pressed="false">Industry</button>
+          </div>
+        </div>
+        <div class="filter-row">
+          <span class="filter-label" id="f-method">Method</span>
+          <div class="filter-chips" data-facet="methods" aria-labelledby="f-method">
+            <button type="button" data-value="ml" aria-pressed="false">AI / ML</button>
+            <button type="button" data-value="simulation" aria-pressed="false">Simulation</button>
+            <button type="button" data-value="maths" aria-pressed="false">Mathematics</button>
+            <button type="button" data-value="process-modelling" aria-pressed="false">Process modelling</button>
+            <button type="button" data-value="data" aria-pressed="false">Data</button>
+          </div>
+        </div>
+        <div class="filter-row">
+          <span class="filter-label" id="f-scale">Scale</span>
+          <div class="filter-chips scale-chips" data-facet="scales" aria-labelledby="f-scale">
+            <button type="button" data-value="molecule" aria-pressed="false">Molecule</button>
+            <button type="button" data-value="material" aria-pressed="false">Material</button>
+            <button type="button" data-value="device" aria-pressed="false">Device</button>
+            <button type="button" data-value="process" aria-pressed="false">Process</button>
+            <button type="button" data-value="system" aria-pressed="false">System</button>
+          </div>
+        </div>
+        <p class="filter-status" aria-live="polite"><span data-count>8</span> of 8 pillars shown <button type="button" class="link-btn" data-reset hidden>Clear filters</button></p>
+      </div>
+
+      <ol class="pillar-grid">
+        {% for pl in site.data.pillars %}
+        <li class="pillar" id="pillar-{{ pl.id }}"
+            data-problems="{{ pl.problems | join: ' ' }}"
+            data-methods="{{ pl.methods | join: ' ' }}"
+            data-scales="{{ pl.scales | join: ' ' }}">
+          <span class="num">{{ pl.id }}</span>
+          <h2 class="h3">{{ pl.title }}</h2>
+          <p class="keywords">{{ pl.keywords | join: ' · ' }}</p>
+          <p>{{ pl.summary }}</p>
+          {% assign linked = "" %}
+          {% for p in site.programmes %}{% if p.pillars contains pl.id %}{% capture linked %}{{ linked }}<a href="{{ p.url | relative_url }}">{{ p.acronym }}</a> {% endcapture %}{% endif %}{% endfor %}
+          {% if linked != "" %}<p class="pillar-progs"><span>Programmes:</span> {{ linked }}</p>{% endif %}
+        </li>
+        {% endfor %}
+      </ol>
+      <p class="empty-state" data-empty hidden>No pillar matches all of those filters. Try removing one.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="projects">
+  <div class="wrap">
+    <p class="eyebrow">Current projects</p>
+    <h2>What we are working on now.</h2>
+    <p class="lede">Papers and reviews in progress across the pillars. Links to papers and code appear here as each project becomes public. Numbers refer to the research pillars above.</p>
+    {% include project-list.html %}
+  </div>
+</section>
+
+<section class="section section-tint" id="programmes">
+  <div class="wrap">
+    <p class="eyebrow">Flagship programmes</p>
+    <h2>From pillars to programmes.</h2>
+    <p class="lede">Each flagship programme follows the same structure — <strong>question, approach, evidence, people, outputs</strong> — so you can quickly see why it matters and what can be verified.</p>
+    <div class="cards cards-3">
+      {% assign progs = site.programmes | sort: 'order' %}
+      {% for p in progs %}
+      <a class="card card-link" href="{{ p.url | relative_url }}">
+        <span class="badge badge-{{ p.status }}">{{ site.data.labels.status[p.status] }}</span>
+        {% if p.acronym != p.title %}<p class="acronym">{{ p.acronym }}</p>{% endif %}
+        <h3>{{ p.title }}</h3>
+        <p>{{ p.summary }}</p>
+        <p class="small muted">Pillars {{ p.pillars | join: ' · ' }}</p>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,58 @@
+---
+title: People
+description: The researchers behind AIMEB — members, leadership and external collaborators.
+eyebrow: People & network
+heading: Science without borders.
+lede: Discover expertise, scientific roles and connections across disciplines. Every profile is published with the person's consent; external collaborators are shown separately from members.
+body_class: people
+---
+<section class="section section-tight">
+  <div class="wrap">
+    <div class="filter-chips people-filter" role="group" aria-label="Filter people">
+      <button type="button" data-group="all" aria-pressed="true">All</button>
+      <button type="button" data-group="leadership" aria-pressed="false">Leadership</button>
+      <button type="button" data-group="member" aria-pressed="false">Research members</button>
+      <button type="button" data-group="external" aria-pressed="false">External collaborators</button>
+    </div>
+
+    <ul class="people-grid">
+      {% for person in site.data.people %}
+      <li class="person" id="{{ person.initials | downcase }}" data-group="{{ person.group }}">
+        {% if person.photo and person.photo != "" %}
+          <img class="avatar" src="{{ person.photo | relative_url }}" alt="" width="64" height="64" loading="lazy">
+        {% else %}
+          <span class="avatar" aria-hidden="true">{{ person.initials }}</span>
+        {% endif %}
+        <div>
+          <h2 class="h3">{{ person.name }}</h2>
+          <p class="role">{{ person.role }}{% if person.group == 'external' %} <span class="badge">External</span>{% endif %}</p>
+          {% if person.affiliation and person.affiliation != "" %}<p class="small">{{ person.affiliation }}</p>{% endif %}
+          {% if person.location and person.location != "" %}<p class="small muted">{{ person.location }}</p>{% endif %}
+          {% if person.expertise.size > 0 %}<p class="keywords">{{ person.expertise | join: ' · ' }}</p>{% endif %}
+          <p class="person-links">
+            {% if person.orcid and person.orcid != "" %}<a href="https://orcid.org/{{ person.orcid }}">ORCID</a>{% endif %}
+            {% if person.website and person.website != "" %}<a href="{{ person.website }}">Website</a>{% endif %}
+            {% for slug in person.programmes %}{% for p in site.programmes %}{% assign pslug = p.slug | default: p.name %}{% if pslug == slug %}<a href="{{ p.url | relative_url }}">{{ p.acronym }}</a>{% endif %}{% endfor %}{% endfor %}
+          </p>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+    <p class="empty-state" data-empty hidden>No profiles in this group yet.</p>
+  </div>
+</section>
+
+<section class="section section-tint">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">Join the network</p>
+      <h2>Growing an international team.</h2>
+      <p>AIMEB is a network of researchers who share methods across disciplines. Member and collaborator profiles are being added as they are confirmed.</p>
+    </div>
+    <div class="side-card">
+      <h3>Interested in joining or collaborating?</h3>
+      <p>Tell us about your expertise and the questions you would like to work on.</p>
+      <a class="btn" href="{{ '/contact/' | relative_url }}">Get in touch</a>
+    </div>
+  </div>
+</section>

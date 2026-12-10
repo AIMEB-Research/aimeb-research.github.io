@@ -1,0 +1,27 @@
+# Builds the site on Ubuntu for every pull request and push to main, then checks
+# internal links and HTML. It does NOT deploy: GitHub Pages still publishes main
+# to aimeb.org as before.
+name: Build check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+          bundler-cache: true
+      - name: Build
+        run: JEKYLL_ENV=production bundle exec jekyll build
+      - name: Check links and HTML
+        run: bundle exec htmlproofer ./_site --disable-external --ignore-urls "/^mailto:/"

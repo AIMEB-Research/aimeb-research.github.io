@@ -1,0 +1,32 @@
+# People shown on /people/.
+# Only add someone after they have agreed to the profile text (blueprint page 3:
+# "consented profiles, genuine roles and actual institutional affiliations").
+#
+# group:   leadership | member | external   (external = collaborator, not member)
+# photo:   optional, path under /assets/img/people/ (square, ≥ 400 px)
+# Fields left empty are simply not shown.
+#
+# Template — copy, remove the leading "# " and fill in:
+# - name: Dr Firstname Lastname
+#   initials: FL
+#   group: member
+#   role: Research member
+#   affiliation: Department, University, Country
+#   location: City, Country
+#   expertise: [Topic one, Topic two]
+#   orcid: 0000-0000-0000-0000
+#   website: https://...
+#   programmes: [mcfd]        # file names from _programmes/
+#   photo: /assets/img/people/firstname-lastname.jpg
+
+- name: Dr Mehrdad Asgari
+  initials: MA
+  group: leadership
+  role: Founder & Scientific Lead
+  affiliation: ""          # TODO: confirm affiliation for public display
+  location: Cambridge, UK
+  # TODO: confirm — drafted by the web team from the research pillars
+  expertise: [Materials discovery, Molecular simulation, Scientific machine learning, Process modelling]
+  orcid: ""                # TODO
+  website: ""
+  programmes: [mcfd, carbon-intel, qmat]

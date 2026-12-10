@@ -1,0 +1,28 @@
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p class="brand-mark brand-mark-light">AIMEB</p>
+      <p>{{ site.long_title }}</p>
+      <p class="muted">An independent collaborative research initiative · {{ site.location }}</p>
+    </div>
+    <div>
+      <p class="eyebrow">Explore</p>
+      <ul class="plain">
+        {% for item in site.nav %}<li><a href="{{ item.url | relative_url }}">{{ item.title }}</a></li>{% endfor %}
+      </ul>
+    </div>
+    <div>
+      <p class="eyebrow">Connect</p>
+      <ul class="plain">
+        <li><a href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a></li>
+        <li><a href="{{ site.github_org }}">GitHub</a></li>
+        {% if site.zenodo_community != "" %}<li><a href="{{ site.zenodo_community }}">Zenodo</a></li>{% endif %}
+        <li><a href="{{ '/contact/' | relative_url }}#governance">Governance &amp; policies</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-base">
+    <span>© {{ site.time | date: '%Y' }} AIMEB</span>
+    <span><a href="{{ '/contact/' | relative_url }}#accessibility">Accessibility</a> · <a href="{{ '/contact/' | relative_url }}#privacy">Privacy</a> · <a href="{{ '/contact/' | relative_url }}#integrity">Research integrity</a></span>
+  </div>
+</footer>
