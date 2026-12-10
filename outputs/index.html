@@ -1,9 +1,9 @@
 ---
 title: Outputs
-description: Publications, preprints, software and datasets from AIMEB members — searchable by theme and key term, sortable by date.
+description: Publications, preprints, software, and datasets from AIMEB members — searchable by theme and key term, sortable by date.
 eyebrow: Research outputs
 heading: Discover. Reproduce. Build on.
-lede: A curated catalogue of papers, preprints, software and datasets. Search by theme or key term, filter by type and sort by date. Peer-reviewed work, preprints and members' earlier work are labelled as such.
+lede: A curated catalogue of papers, preprints, software, and datasets. Search by theme or key term, filter by type, and sort by date. Peer-reviewed work, preprints, and members' earlier work are labelled as such.
 body_class: outputs
 ---
 {% assign outs = site.data.outputs | sort: 'date' | reverse %}
@@ -12,7 +12,7 @@ body_class: outputs
     <form class="catalogue-tools" role="search" action="" onsubmit="return false">
       <div class="search-field">
         <label for="output-search">Search outputs</label>
-        <input id="output-search" name="q" type="search" placeholder="Theme, title, author or journal" autocomplete="off" data-search>
+        <input id="output-search" name="q" type="search" placeholder="Theme, title, author, or journal" autocomplete="off" data-search>
       </div>
       <div class="sort-field">
         <label for="output-sort">Sort by date</label>
@@ -63,7 +63,7 @@ body_class: outputs
     {% else %}
     <div class="empty-state empty-big">
       <h2 class="h3">The catalogue opens with our first approved outputs.</h2>
-      <p>Each entry will show its type, authors, licence and a persistent identifier (DOI, GitHub or Zenodo), so every claim on this site links to something you can check.</p>
+      <p>Each entry will show its type, authors, licence, and a persistent identifier (DOI, GitHub, or Zenodo), so every claim on this site links to something you can check.</p>
       <p><a href="{{ site.github_org }}">Follow AIMEB on GitHub →</a></p>
     </div>
     {% endif %}
@@ -75,9 +75,9 @@ body_class: outputs
     <p class="eyebrow">Our standard for outputs</p>
     <div class="principles">
       <div><h3>Persistent</h3><p>DOIs for papers and archived releases for code and data.</p></div>
-      <div><h3>Reproducible</h3><p>Documentation, versions and licences that let others rerun the work.</p></div>
-      <div><h3>Attributed</h3><p>Clear authorship, ORCID links and AIMEB's contribution stated.</p></div>
-      <div><h3>Honest</h3><p>Preprints, prior work and peer-reviewed results labelled as such.</p></div>
+      <div><h3>Reproducible</h3><p>Documentation, versions, and licences that let others rerun the work.</p></div>
+      <div><h3>Attributed</h3><p>Clear authorship, ORCID links, and AIMEB's contribution stated.</p></div>
+      <div><h3>Honest</h3><p>Preprints, prior work, and peer-reviewed results labelled as such.</p></div>
     </div>
   </div>
 </section>
