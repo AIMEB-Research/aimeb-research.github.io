@@ -1,5 +1,5 @@
 # ---------------------------------------------------------------------------
-# AIMEB website – site-wide settings
+# AIMEB website – site-wide settings
 # GitHub Pages builds this site automatically (Jekyll) when `main` changes.
 # Changes to this file need a fresh build; they are not picked up live.
 # ---------------------------------------------------------------------------
@@ -16,7 +16,7 @@ baseurl: ""
 lang: en-GB
 locale: en_GB
 
-# Contact – TODO before launch: create this mailbox (or change the address).
+# Contact – TODO before launch: create this mailbox (or change the address).
 contact_email: contact@aimeb.org
 location: Coordinated from Cambridge, UK
 
@@ -24,7 +24,7 @@ github_org: https://github.com/AIMEB-Research
 # Add when available, e.g. https://zenodo.org/communities/aimeb
 zenodo_community: ""
 
-# Main navigation (keep it short – see blueprint page 1)
+# Main navigation (keep it short – see blueprint page 1)
 nav:
   - title: Research
     url: /research/

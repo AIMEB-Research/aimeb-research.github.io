@@ -277,7 +277,7 @@ img, svg { max-width: 100%; }
 .filter-status { font-size: .92rem; color: var(--ink-2); margin: .4rem 0 .8rem; }
 @media (max-width: 600px) { .filter-row { grid-template-columns: 1fr; gap: .4rem; } }
 
-.pillar-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: .9rem; }
+.pillar-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1rem; }
 .pillar {
   background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.2rem 1.15rem;
   transition: opacity .2s, border-color .2s;
@@ -340,10 +340,14 @@ img, svg { max-width: 100%; }
 .person h2 { margin: 0 0 .2rem; }
 .person p { margin: 0 0 .3rem; }
 .role { color: var(--ink-2); font-weight: 550; }
+.affiliations { line-height: 1.4; margin-bottom: .45rem !important; }
+.affiliations span { display: block; }
+.affiliations span + span { margin-top: .3rem; }
+.expertise span { white-space: nowrap; }
 .avatar {
   flex: 0 0 64px; width: 64px; height: 64px; border-radius: 50%;
   display: grid; place-items: center; object-fit: cover;
-  background: var(--accent-soft); color: var(--accent); font: 700 1.1rem var(--mono);
+  background: var(--accent-soft); color: var(--accent); font: 700 1.05rem var(--mono); letter-spacing: -.02em;
 }
 .person-links { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: .5rem !important; font-weight: 600; font-size: .92rem; }
 
@@ -372,12 +376,23 @@ mark { background: #fff3b0; color: inherit; padding: 0 .1em; border-radius: 2px;
 
 /* ---------- Collaborations ---------- */
 .flow-band { background: var(--hero-bg); color: var(--hero-fg); border-radius: 14px; padding: 2rem; }
-.flow { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.4rem; }
+.flow { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.6rem; }
 .flow li { position: relative; }
-.flow li:not(:last-child)::after { content: "→"; position: absolute; right: -1.1rem; top: .1rem; color: var(--hero-accent); }
+/* Connector: a thin line from each step's number to the next step's number,
+   ending in a small arrowhead, so the four steps read as one sequence. */
+.flow li:not(:last-child)::after {
+  content: ""; position: absolute; top: .72rem; left: 2.9rem; right: -1.15rem;
+  border-top: 1.5px solid color-mix(in srgb, var(--hero-accent) 55%, transparent);
+}
+.flow li:not(:last-child)::before {
+  content: ""; position: absolute; top: calc(.72rem - 3.5px); right: -1.15rem;
+  width: 7px; height: 7px;
+  border-top: 1.5px solid var(--hero-accent); border-right: 1.5px solid var(--hero-accent);
+  transform: rotate(45deg);
+}
 .flow h3 { margin: .7rem 0 .3rem; }
 .flow p { color: var(--hero-muted); font-size: .95rem; margin: 0; }
-@media (max-width: 760px) { .flow { grid-template-columns: 1fr 1fr; } .flow li::after { display: none; } }
+@media (max-width: 760px) { .flow { grid-template-columns: 1fr 1fr; } .flow li::after, .flow li::before { display: none; } }
 .checklist { padding-left: 1.2rem; }
 .checklist li { margin-bottom: .6rem; }
 
@@ -395,9 +410,10 @@ mark { background: #fff3b0; color: inherit; padding: 0 .1em; border-radius: 2px;
    - `text-wrap: pretty` balances the line breaks where the browser supports it;
    - assets/js/main.js measures every justified paragraph and, where a line
      would open wide word gaps, adds a tiny letter-spacing (at most 0.03 em)
-     so the slack is shared between letters; only a paragraph that would
-     still need more than 0.75 em per word gap stays left-aligned
-     (see GOOD, MAX_LS, and MAX_GAP).
+     so the slack is shared between letters; a paragraph that would still
+     need more than 0.6 em per word gap stays left-aligned, and texts in the
+     same row of cards always share one alignment (see GOOD, MAX_LS,
+     MAX_LS_RETRY, MAX_GAP, and GROUPS).
    Headings, labels, dates, metadata, and links stay left-aligned. On
    phone-width screens the column is too narrow for even spacing, so text
    stays left-aligned there. */

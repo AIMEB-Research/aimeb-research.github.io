@@ -1,6 +1,6 @@
 # The eight research pillars (blueprint page 2).
 # `problems`, `methods` and `scales` drive the filters on /research/.
-# The tags below are a first proposal by the web team – please check them.
+# The tags below are a first proposal by the web team – please check them.
 #   problems: materials | energy | climate | health | industry
 #   methods:  simulation | ml | maths | data | process-modelling
 #   scales:   molecule | material | device | process | system
@@ -48,7 +48,7 @@
 - id: "06"
   title: Scientific AI & ML
   keywords: [Reliable, Interpretable Learning]
-  summary: Machine learning that respects physics, reports its uncertainty, and can be inspected – built for science rather than benchmarks.
+  summary: Machine learning that respects physics, reports its uncertainty, and can be inspected – built for science rather than benchmarks.
   problems: [materials, energy, health]
   methods: [ml, data, maths]
   scales: [molecule, material, process, system]
