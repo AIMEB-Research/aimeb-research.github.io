@@ -1,13 +1,28 @@
 ---
 title: Outputs
-description: Publications, preprints, software and datasets from AIMEB — verified, citable and reusable.
+description: Publications, preprints, software and datasets from AIMEB members — searchable by theme and key term, sortable by date.
 eyebrow: Research outputs
 heading: Discover. Reproduce. Build on.
-lede: A curated catalogue of verified papers, software and datasets. AIMEB work is clearly distinguished from members' earlier work and from preprints.
+lede: A curated catalogue of papers, preprints, software and datasets. Search by theme or key term, filter by type and sort by date. Peer-reviewed work, preprints and members' earlier work are labelled as such.
 body_class: outputs
 ---
+{% assign outs = site.data.outputs | sort: 'date' | reverse %}
 <section class="section section-tight">
-  <div class="wrap">
+  <div class="wrap" data-catalogue>
+    <form class="catalogue-tools" role="search" action="" onsubmit="return false">
+      <div class="search-field">
+        <label for="output-search">Search outputs</label>
+        <input id="output-search" name="q" type="search" placeholder="Theme, title, author or journal" autocomplete="off" data-search>
+      </div>
+      <div class="sort-field">
+        <label for="output-sort">Sort by date</label>
+        <select id="output-sort" name="sort" data-sort>
+          <option value="desc">Newest first</option>
+          <option value="asc">Oldest first</option>
+        </select>
+      </div>
+    </form>
+
     <div class="filter-chips output-filter" role="group" aria-label="Filter outputs by type">
       <button type="button" data-type="all" aria-pressed="true">All</button>
       <button type="button" data-type="publication" aria-pressed="false">Publications</button>
@@ -16,26 +31,35 @@ body_class: outputs
       <button type="button" data-type="dataset" aria-pressed="false">Datasets</button>
     </div>
 
-    {% assign outs = site.data.outputs | sort: 'year' | reverse %}
+    <p class="filter-status" aria-live="polite"><span data-count>{{ outs.size }}</span> of {{ outs.size }} outputs shown <button type="button" class="link-btn" data-clear hidden>Clear search and filters</button></p>
+
     {% if outs.size > 0 %}
-    <ul class="output-catalogue">
+    <ul class="output-catalogue" data-list>
       {% for o in outs %}
-      <li class="output" data-type="{{ o.type }}">
+      {% capture search_text %}{{ o.title }} {{ o.authors }} {{ o.venue }} {{ o.themes | join: ' ' }} {{ o.note }} {{ o.year }} {{ site.data.labels.output_type[o.type] }}{% endcapture %}
+      <li class="output" data-type="{{ o.type }}" data-date="{{ o.date }}" data-search="{{ search_text | strip_newlines | downcase | escape }}">
         <div class="output-meta">
-          <span class="badge">{{ site.data.labels.output_type[o.type] }}</span>
+          <span class="badge{% if o.type == 'preprint' %} badge-in-preparation{% endif %}">{{ site.data.labels.output_type[o.type] }}</span>
           {% if o.origin == 'prior' %}<span class="badge badge-muted">Prior member work</span>{% else %}<span class="badge badge-active">AIMEB</span>{% endif %}
+          <time datetime="{{ o.date }}">{% if o.date.size == 10 %}{{ o.date | date: '%-d %b %Y' }}{% elsif o.date.size == 7 %}{{ o.date | append: '-01' | date: '%b %Y' }}{% else %}{{ o.date }}{% endif %}</time>
         </div>
         <h2 class="h3">{{ o.title }}</h2>
-        <p class="small">{% if o.authors %}{{ o.authors }} · {% endif %}{% if o.venue %}<em>{{ o.venue }}</em> · {% endif %}{{ o.year }}{% if o.licence and o.licence != "" %} · {{ o.licence }}{% endif %}</p>
+        <p class="small">{% if o.authors %}{{ o.authors }} · {% endif %}{% if o.venue %}<em>{{ o.venue }}</em>{% endif %}{% if o.licence and o.licence != "" %} · {{ o.licence }}{% endif %}</p>
         {% if o.note and o.note != "" %}<p class="small muted">{{ o.note }}</p>{% endif %}
+        {% if o.themes.size > 0 %}
+        <ul class="theme-tags" aria-label="Themes">
+          {% for t in o.themes %}<li><a href="?q={{ t | url_encode }}" data-theme="{{ t | escape }}">{{ t }}</a></li>{% endfor %}
+        </ul>
+        {% endif %}
         <p class="output-links">
           {% if o.doi and o.doi != "" %}<a href="https://doi.org/{{ o.doi }}">DOI: {{ o.doi }}</a>{% endif %}
-          {% if o.url and o.url != "" %}<a href="{{ o.url }}">{% if o.type == 'software' %}Code{% elsif o.type == 'dataset' %}Data{% else %}Link{% endif %} →</a>{% endif %}
+          {% if o.url and o.url != "" %}<a href="{{ o.url }}">{% if o.type == 'software' %}Code{% elsif o.type == 'dataset' %}Data{% elsif o.type == 'preprint' %}ChemRxiv listing{% else %}Link{% endif %} →</a>{% endif %}
+          {% if o.code and o.code != "" %}<a href="{{ o.code }}">Code →</a>{% endif %}
         </p>
       </li>
       {% endfor %}
     </ul>
-    <p class="empty-state" data-empty hidden>Nothing of this type yet.</p>
+    <p class="empty-state" data-empty hidden>No outputs match your search. Try a broader term, or <button type="button" class="link-btn" data-clear-inline>clear the search</button>.</p>
     {% else %}
     <div class="empty-state empty-big">
       <h2 class="h3">The catalogue opens with our first approved outputs.</h2>
