@@ -8,20 +8,15 @@
     else document.addEventListener('DOMContentLoaded', fn);
   }
 
-  /* Justify with the smallest possible gaps between words.
-     CSS justifies longer passages on wide screens. Here each of those
-     paragraphs is measured (lines laid out as if left-aligned):
-     1. If no line except the last needs its word gaps widened by more than
-        GOOD (in em), the paragraph is justified as it is.
-     2. Otherwise a tiny letter-spacing (at most MAX_LS em) is added, so part
-        of the slack is taken up between letters instead of only between
-        words, which keeps the word gaps small.
-     3. If a line would still need more than MAX_GAP em per word gap, one
-        retry allows up to MAX_LS_RETRY em of letter-spacing.
-     4. Texts in the same row (see GROUPS) share one alignment: if any of
-        them still can't be justified neatly, the whole row is left-aligned.
-     Re-checked when fonts load and when the window is resized. */
-  var GOOD = 0.3, MAX_LS = 0.03, MAX_GAP = 0.6;
+  /* Justify all longer text, with the smallest possible gaps between words.
+     CSS justifies every longer passage (at all screen widths). Here each of
+     those paragraphs is measured with a few barely visible letter-spacing
+     values (LS_STEPS, in em). Slightly tighter letters can pull the next word
+     back onto a line; slightly looser letters let part of the spare space sit
+     between letters instead of only between words. The value that gives the
+     smallest worst word gap is kept. Text is never switched back to
+     left alignment. Re-checked when fonts load and when the window is resized. */
+  var LS_STEPS = [0, -0.01, -0.02, 0.01, 0.02, 0.03, 0.04];
 
   function measureLines(el, fs) {
     var cs = getComputedStyle(el);
@@ -63,56 +58,27 @@
     return worst;
   }
 
-  /* Groups of side-by-side texts (a row of cards, the four process steps,
-     the 'How we work' columns, ...) always share one alignment, so a row
-     never mixes justified and left-aligned text. */
-  var GROUPS = '.flow, .principles, .cards, .pillar-grid, .project-list, .people-grid, .news-feed';
-  var MAX_LS_RETRY = 0.05;
-
-  function tryJustify(el, fs, maxLs) {
-    el.style.letterSpacing = '';
-    var w = measureLines(el, fs);
-    if (!isFinite(w.gap)) return false;
-    if (w.gap <= fs * GOOD) return true;
-    var ls = (w.slack - fs * GOOD * w.gaps) / Math.max(w.chars, 1);
-    ls = Math.min(ls, fs * maxLs);
-    el.style.letterSpacing = ls.toFixed(2) + 'px';
-    var w2 = measureLines(el, fs);
-    if (w2.gap <= fs * MAX_GAP) return true;
-    el.style.letterSpacing = '';
-    return measureLines(el, fs).gap <= fs * MAX_GAP;
-  }
-
   function fitJustify() {
     var els = document.querySelectorAll('main p, main li');
     els.forEach(function (el) {
       el.classList.remove('unjustify');
       el.style.letterSpacing = '';
     });
-    var groups = new Map();
-    var solo = [];
     els.forEach(function (el) {
-      if (getComputedStyle(el).textAlign !== 'justify') return;
-      var g = el.closest(GROUPS);
-      if (g) { if (!groups.has(g)) groups.set(g, []); groups.get(g).push(el); }
-      else solo.push(el);
-    });
-    function run(list) {
-      var ok = true;
-      list.forEach(function (el) {
-        var fs = parseFloat(getComputedStyle(el).fontSize);
-        el.classList.add('measuring');
-        var fits = tryJustify(el, fs, MAX_LS) || tryJustify(el, fs, MAX_LS_RETRY);
-        el.classList.remove('measuring');
-        if (!fits) { ok = false; el.dataset.fit = 'no'; } else { el.dataset.fit = 'yes'; }
-      });
-      return ok;
-    }
-    solo.forEach(function (el) {
-      if (!run([el])) { el.classList.add('unjustify'); el.style.letterSpacing = ''; }
-    });
-    groups.forEach(function (list) {
-      if (!run(list)) list.forEach(function (el) { el.classList.add('unjustify'); el.style.letterSpacing = ''; });
+      var cs = getComputedStyle(el);
+      if (cs.textAlign !== 'justify') return;
+      var fs = parseFloat(cs.fontSize);
+      el.classList.add('measuring');
+      var best = null;
+      for (var i = 0; i < LS_STEPS.length; i++) {
+        el.style.letterSpacing = LS_STEPS[i] ? (LS_STEPS[i] * fs).toFixed(2) + 'px' : '';
+        var gap = measureLines(el, fs).gap;
+        if (!isFinite(gap)) gap = 1e9;
+        if (best === null || gap < best.gap - 0.25) best = { gap: gap, ls: LS_STEPS[i] };
+        if (gap <= fs * 0.12) break;
+      }
+      el.style.letterSpacing = best && best.ls ? (best.ls * fs).toFixed(2) + 'px' : '';
+      el.classList.remove('measuring');
     });
   }
 

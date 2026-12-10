@@ -402,22 +402,17 @@ mark { background: #fff3b0; color: inherit; padding: 0 .1em; border-radius: 2px;
 .prose p { color: var(--ink-2); }
 
 /* ---------- Justified text ----------
-   Longer passages and card descriptions are justified. To keep the gaps
-   between words small:
+   All longer passages and card descriptions are justified, at every screen
+   width. To keep the gaps between words as small as possible:
    - hyphenation is on, using British-English rules (the page language is
-     en-GB), and is allowed in words of 6+ letters (3 before / 2 after the break);
+     en-GB), for words of 6+ letters (3 before / 2 after the break);
    - the normal word space is tightened slightly, so lines stretch less;
    - `text-wrap: pretty` balances the line breaks where the browser supports it;
-   - assets/js/main.js measures every justified paragraph and, where a line
-     would open wide word gaps, adds a tiny letter-spacing (at most 0.03 em)
-     so the slack is shared between letters; a paragraph that would still
-     need more than 0.6 em per word gap stays left-aligned, and texts in the
-     same row of cards always share one alignment (see GOOD, MAX_LS,
-     MAX_LS_RETRY, MAX_GAP, and GROUPS).
-   Headings, labels, dates, metadata, and links stay left-aligned. On
-   phone-width screens the column is too narrow for even spacing, so text
-   stays left-aligned there. */
-@media (min-width: 641px) {
+   - assets/js/main.js tries a few barely visible letter-spacing values
+     (−0.02 to 0.04 em) per paragraph and keeps the one with the smallest
+     word gaps.
+   Headings, labels, dates, metadata, and links stay left-aligned. */
+@media all {
   main :is(
     .lede, .hero-lede,
     .prose p, .prog-block p, .empty-big p,
@@ -431,7 +426,7 @@ mark { background: #fff3b0; color: inherit; padding: 0 .1em; border-radius: 2px;
   ) {
     text-align: justify;
     text-justify: inter-word;
-    word-spacing: -0.05em;
+    word-spacing: -0.06em;
     -webkit-hyphens: auto;
     hyphens: auto;
     -webkit-hyphenate-limit-before: 3;
