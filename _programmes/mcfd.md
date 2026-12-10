@@ -1,7 +1,7 @@
 ---
 # Flagship programme page. Every programme uses the same five-part structure:
 # Question → Approach → Evidence → People → Outputs  (blueprint page 2)
-title: From material to process
+title: From Material to Process
 acronym: MCFD
 order: 1
 # status: concept | in-preparation | active — shown publicly, keep it honest

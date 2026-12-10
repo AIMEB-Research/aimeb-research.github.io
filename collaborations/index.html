@@ -38,7 +38,7 @@ body_class: collaborations
   <div class="wrap split">
     <div>
       <p class="eyebrow">Propose a collaboration</p>
-      <h2>Have a research question?</h2>
+      <h2>Have a Research Question?</h2>
       <p>Send us a short note — half a page is plenty. The most compelling proposals usually answer four things:</p>
       <ol class="checklist">
         <li><strong>The question.</strong> What do you want to know, and why does it matter in your field?</li>
@@ -48,7 +48,7 @@ body_class: collaborations
       </ol>
     </div>
     <div class="side-card">
-      <h3>Start the conversation</h3>
+      <h3>Start the Conversation</h3>
       <p>Email us with ‘Collaboration proposal’ in the subject line. We reply to every serious enquiry.</p>
       {% capture body %}Name and affiliation:%0D%0A%0D%0AResearch question:%0D%0A%0D%0AAvailable data:%0D%0A%0D%0AMethod gap:%0D%0A%0D%0AHow we would validate the result:%0D%0A{% endcapture %}
       <a class="btn" href="mailto:{{ site.contact_email }}?subject=Collaboration%20proposal&amp;body={{ body | strip | replace: ' ', '%20' }}">Propose a collaboration</a>

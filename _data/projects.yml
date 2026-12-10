@@ -10,7 +10,7 @@
 # Add `url:` (preprint/DOI) and `code:` (public repository) once public.
 
 - id: database-provenance
-  title: Database provenance and the reliability of materials machine learning
+  title: Database Provenance and the Reliability of Materials Machine Learning
   type: Analysis
   status: under-review
   pillars: ["06", "07", "01"]
@@ -20,7 +20,7 @@
   code: ""
 
 - id: claim-ready-mof
-  title: "From computation-ready to claim-ready: evidence-aware data for MOF machine learning"
+  title: "From Computation-Ready to Claim-Ready: Evidence-Aware Data for MOF Machine Learning"
   type: Research article
   status: under-review
   pillars: ["01", "06"]
@@ -30,7 +30,7 @@
   code: ""
 
 - id: descriptor-physics-review
-  title: Descriptor physics in MOF machine learning
+  title: Descriptor Physics in MOF Machine Learning
   type: Review
   status: in-preparation
   pillars: ["01", "02", "05", "06", "08"]

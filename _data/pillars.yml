@@ -6,7 +6,7 @@
 #   scales:   molecule | material | device | process | system
 
 - id: "01"
-  title: Materials discovery
+  title: Materials Discovery
   keywords: [MOFs, stability, design]
   summary: Finding and designing porous and functional materials, with stability and synthesisability considered from the start.
   problems: [materials, energy, climate]
@@ -14,7 +14,7 @@
   scales: [molecule, material]
 
 - id: "02"
-  title: Molecular & quantum
+  title: Molecular & Quantum
   keywords: [Simulation, charges, DFT]
   summary: First-principles and molecular simulation that supply trustworthy descriptors, charges, and energies to the rest of the pipeline.
   problems: [materials, energy]
@@ -22,7 +22,7 @@
   scales: [molecule]
 
 - id: "03"
-  title: Biosciences & biotechnology
+  title: Biosciences & Biotechnology
   keywords: [Biomolecules, bioprocesses]
   summary: Learning from biomolecules and biological processes, and bringing the same modelling rigour to bioprocess design.
   problems: [health, industry]
@@ -30,7 +30,7 @@
   scales: [molecule, process, system]
 
 - id: "04"
-  title: Energy & environment
+  title: Energy & Environment
   keywords: [CO₂ capture, hydrogen]
   summary: Carbon capture, hydrogen, and clean-energy separations, judged by their performance in realistic operating conditions.
   problems: [energy, climate]
@@ -38,7 +38,7 @@
   scales: [material, process, system]
 
 - id: "05"
-  title: Chemical & process
+  title: Chemical & Process
   keywords: [PSA, CFD, membranes]
   summary: Adsorption cycles, computational fluid dynamics, and membrane processes that turn material properties into engineering decisions.
   problems: [energy, industry, climate]
@@ -54,7 +54,7 @@
   scales: [molecule, material, process, system]
 
 - id: "07"
-  title: Applied mathematics
+  title: Applied Mathematics
   keywords: [Inverse problems, uncertainty]
   summary: Inverse problems, uncertainty quantification, and optimisation that make models honest about what they can and cannot tell us.
   problems: [materials, energy, health, industry]
@@ -62,7 +62,7 @@
   scales: [material, process, system]
 
 - id: "08"
-  title: Multiscale engineering
+  title: Multiscale Engineering
   keywords: [Molecule to process]
   summary: Linking scales so that a decision at the molecular level can be traced through to its effect on a full process or system.
   problems: [materials, energy, climate, industry]

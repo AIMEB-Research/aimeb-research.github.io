@@ -2,13 +2,13 @@
 # could travel, not confirmed partnerships (blueprint page 3). Keep `status`
 # honest: example | exploring | active
 themes:
-  - title: Digital humanities
+  - title: Digital Humanities
     status: example
     text: NLP, semantic change, and historical evidence — the same care for uncertainty and provenance we apply to scientific data.
-  - title: Climate & environment
+  - title: Climate & Environment
     status: example
     text: Reliable predictions and uncertainty-aware models for environmental systems, from sensors to policy-relevant scenarios.
-  - title: Biomedical analytics
+  - title: Biomedical Analytics
     status: example
     text: Interpretable models and robust validation for biological and clinical data, where an explanation matters as much as a prediction.
 
