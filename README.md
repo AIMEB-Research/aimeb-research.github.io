@@ -1,6 +1,6 @@
 # aimeb-research.github.io
 
-Official website of **AIMEB: Adaptive Intelligence for Materials, Energy and Biosystems**, an independent collaborative research initiative. It is live at **https://aimeb.org**.
+Official website of **AIMEB: Adaptive Intelligence for Materials, Energy, and Biosystems**, an independent collaborative research initiative. It is live at **https://aimeb.org**.
 
 The site is a plain [Jekyll](https://jekyllrb.com) site. **GitHub Pages builds it automatically** when something is merged into `main`. You don't need a build step, Node or a framework. Keep `CNAME` (domain) and the DNS settings as they are.
 
@@ -11,7 +11,7 @@ Most changes are edits to a single YAML file in `_data/`:
 | To change… | Edit | Notes |
 |---|---|---|
 | Current projects | `_data/projects.yml` | High-level descriptions only. Add no unpublished results, target journals or co-author names until the work is public. |
-| People | `_data/people.yml` | Add a profile only after the person agrees to it. `group: external` marks collaborators who aren't members. |
+| People | `_data/people.yml` | Add a profile only after the person agrees to it. `groups:` takes one or more of `leadership`, `member`, `external` (collaborators who aren't members); the People-page filters use it. |
 | Publications, preprints, software, datasets | `_data/outputs.yml` | Add verified public items only, with a DOI or a GitHub/Zenodo link. Give every entry a quoted `date` (`"YYYY-MM-DD"`, `"YYYY-MM"` or `"YYYY"`) and a few `themes`: the Outputs page sorts by date and searches titles, authors, venues and themes. `origin: prior` marks members' earlier work. |
 | News, stories, events | `_data/news.yml` | Put the newest item first. |
 | The 8 research pillars and explorer tags | `_data/pillars.yml` | The `problems` / `methods` / `scales` tags drive the filters on /research/. |

@@ -1,6 +1,6 @@
 ---
 title: People
-description: The researchers behind AIMEB — members, leadership, and external collaborators.
+description: The researchers behind AIMEB – members, leadership, and external collaborators.
 eyebrow: People & network
 heading: Science without borders.
 lede: Discover expertise, scientific roles, and connections across disciplines. Every profile is published with the person's consent; external collaborators are shown separately from members.
@@ -11,13 +11,13 @@ body_class: people
     <div class="filter-chips people-filter" role="group" aria-label="Filter people">
       <button type="button" data-group="all" aria-pressed="true">All</button>
       <button type="button" data-group="leadership" aria-pressed="false">Leadership</button>
-      <button type="button" data-group="member" aria-pressed="false">Research members</button>
-      <button type="button" data-group="external" aria-pressed="false">External collaborators</button>
+      <button type="button" data-group="member" aria-pressed="false">Research Members</button>
+      <button type="button" data-group="external" aria-pressed="false">External Collaborators</button>
     </div>
 
     <ul class="people-grid">
       {% for person in site.data.people %}
-      <li class="person" id="{{ person.initials | downcase }}" data-group="{{ person.group }}">
+      <li class="person" id="{{ person.initials | downcase }}" data-groups="{{ person.groups | join: ' ' }}">
         {% if person.photo and person.photo != "" %}
           <img class="avatar" src="{{ person.photo | relative_url }}" alt="" width="64" height="64" loading="lazy">
         {% else %}
@@ -25,7 +25,8 @@ body_class: people
         {% endif %}
         <div>
           <h2 class="h3">{{ person.name }}</h2>
-          <p class="role">{{ person.role }}{% if person.group == 'external' %} <span class="badge">External</span>{% endif %}</p>
+          {% capture group_names %}{% for g in person.groups %}{{ site.data.labels.group[g] }}{% unless forloop.last %} · {% endunless %}{% endfor %}{% endcapture %}
+          <p class="role">{% if person.role and person.role != "" %}{{ person.role }}{% else %}{{ group_names | strip }}{% endif %}{% if person.groups contains 'external' %} <span class="badge">External</span>{% endif %}</p>
           {% if person.affiliation and person.affiliation != "" %}<p class="small">{{ person.affiliation }}</p>{% endif %}
           {% if person.location and person.location != "" %}<p class="small muted">{{ person.location }}</p>{% endif %}
           {% if person.expertise.size > 0 %}<p class="keywords">{{ person.expertise | join: ' · ' }}</p>{% endif %}

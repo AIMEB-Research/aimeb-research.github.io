@@ -393,8 +393,11 @@ mark { background: #fff3b0; color: inherit; padding: 0 .1em; border-radius: 2px;
      en-GB), and is allowed in words of 6+ letters (3 before / 2 after the break);
    - the normal word space is tightened slightly, so lines stretch less;
    - `text-wrap: pretty` balances the line breaks where the browser supports it;
-   - assets/js/main.js leaves any paragraph left-aligned if justifying it would
-     widen the gaps between words by more than 0.3 em (see MAX_EXTRA).
+   - assets/js/main.js measures every justified paragraph and, where a line
+     would open wide word gaps, adds a tiny letter-spacing (at most 0.03 em)
+     so the slack is shared between letters; only a paragraph that would
+     still need more than 0.75 em per word gap stays left-aligned
+     (see GOOD, MAX_LS, and MAX_GAP).
    Headings, labels, dates, metadata, and links stay left-aligned. On
    phone-width screens the column is too narrow for even spacing, so text
    stays left-aligned there. */
@@ -412,7 +415,7 @@ mark { background: #fff3b0; color: inherit; padding: 0 .1em; border-radius: 2px;
   ) {
     text-align: justify;
     text-justify: inter-word;
-    word-spacing: -0.04em;
+    word-spacing: -0.05em;
     -webkit-hyphens: auto;
     hyphens: auto;
     -webkit-hyphenate-limit-before: 3;
