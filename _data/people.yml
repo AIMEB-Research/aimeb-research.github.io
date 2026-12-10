@@ -60,7 +60,7 @@
     - Lucy Cavendish College, University of Cambridge
   location: Cambridge, UK
   expertise: [Nuclear Fusion, Computational Fluid Dynamics, Plasma Physics, Scientific Computing, Artificial Intelligence]
-  orcid: ""                # TODO: add your ORCID iD (0000-0000-0000-0000)
+  orcid: 0009-0000-1417-6638
   website: ""
   programmes: []
 
@@ -74,7 +74,7 @@
     - Lucy Cavendish College, University of Cambridge
   location: Cambridge, UK
   expertise: [Majorana Physics, Quantum Computing, Scientific Computing, Artificial Intelligence]
-  orcid: 0000-0002-7552-4242
+  orcid: 0009-0005-5593-2993
   website: ""
   programmes: []
 
@@ -87,6 +87,6 @@
     - Lucy Cavendish College, University of Cambridge
   location: Cambridge, UK
   expertise: [Artificial Intelligence, Materials, Engineering, Energy Technologies]
-  orcid: ""                # TODO: add Zeynep's ORCID iD
+  orcid: 0009-0003-3724-2775
   website: ""
   programmes: []
