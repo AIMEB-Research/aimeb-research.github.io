@@ -232,7 +232,7 @@ img, svg { max-width: 100%; }
   display: flex; flex-direction: column; align-items: flex-start; gap: .2rem;
 }
 .card h2, .card h3 { margin-top: .7rem; }
-.card p { color: var(--ink-2); margin-bottom: .4rem; }
+.card p { color: var(--ink-2); margin-bottom: .4rem; font-size: .97rem; }
 .card-link { text-decoration: none; color: var(--ink); transition: border-color .15s, transform .15s, box-shadow .15s; }
 .card-link:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: var(--shadow); }
 .acronym { font: 700 .85rem/1 var(--mono); letter-spacing: .08em; color: var(--accent) !important; margin: .9rem 0 0 !important; }
@@ -252,7 +252,7 @@ img, svg { max-width: 100%; }
 /* Principles */
 .principles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; margin-top: 1.6rem; }
 .principles > div { border-top: 3px solid var(--accent); padding-top: 1rem; }
-.principles p { color: var(--ink-2); }
+.principles p { color: var(--ink-2); font-size: .95rem; line-height: 1.55; }
 @media (max-width: 900px) { .principles { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 520px) { .principles { grid-template-columns: 1fr; } }
 
@@ -277,15 +277,15 @@ img, svg { max-width: 100%; }
 .filter-status { font-size: .92rem; color: var(--ink-2); margin: .4rem 0 .8rem; }
 @media (max-width: 600px) { .filter-row { grid-template-columns: 1fr; gap: .4rem; } }
 
-.pillar-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1rem; }
+.pillar-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: .9rem; }
 .pillar {
-  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.3rem;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.2rem 1.15rem;
   transition: opacity .2s, border-color .2s;
   scroll-margin-top: 90px;
 }
 .pillar:target { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
 .pillar h2 { margin: .8rem 0 .3rem; }
-.pillar p { color: var(--ink-2); font-size: .95rem; }
+.pillar p { color: var(--ink-2); font-size: .92rem; line-height: 1.55; }
 .keywords { font-size: .9rem !important; color: var(--accent) !important; font-weight: 600; }
 .pillar-progs { font-size: .88rem !important; margin: 0; }
 .pillar-progs span { color: var(--ink-2); }
@@ -387,23 +387,36 @@ mark { background: #fff3b0; color: inherit; padding: 0 .1em; border-radius: 2px;
 .prose p { color: var(--ink-2); }
 
 /* ---------- Justified text ----------
-   Longer passages are justified, with British-English hyphenation (the page
-   language is en-GB) so that word spacing stays even. Short labels, titles,
-   metadata, lists of links, and text in narrow cards (pillars, short
-   blurbs) stay left-aligned. On phone-width screens the
-   column is too narrow for even spacing, so text stays left-aligned there. */
+   Longer passages and card descriptions are justified. To keep the gaps
+   between words small:
+   - hyphenation is on, using British-English rules (the page language is
+     en-GB), and is allowed in words of 6+ letters (3 before / 2 after the break);
+   - the normal word space is tightened slightly, so lines stretch less;
+   - `text-wrap: pretty` balances the line breaks where the browser supports it.
+   Headings, labels, dates, metadata, and links stay left-aligned. On
+   phone-width screens the column is too narrow for even spacing, so text
+   stays left-aligned there. */
 @media (min-width: 641px) {
   main :is(
     .lede, .hero-lede,
     .prose p, .prog-block p, .empty-big p,
+    .card p:not(.acronym):not(.small),
+    .side-card p,
+    .pillar > p:not(.keywords):not(.pillar-progs),
     .project > p:not(.question):not(.project-foot),
     .news-list p, .news-item p, .cta-panel p,
+    .principles p, .flow p,
     .checklist li, .split > div > p
   ) {
     text-align: justify;
+    text-justify: inter-word;
+    word-spacing: -0.04em;
     -webkit-hyphens: auto;
     hyphens: auto;
-    hyphenate-limit-chars: 7 3 3;
+    -webkit-hyphenate-limit-before: 3;
+    -webkit-hyphenate-limit-after: 2;
+    hyphenate-limit-chars: 6 3 2;
+    hyphenate-limit-lines: 2;
     text-wrap: pretty;
   }
 }
