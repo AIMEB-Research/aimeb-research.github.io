@@ -9,7 +9,7 @@ body_class: outputs
 {% assign outs = site.data.outputs | sort: 'date' | reverse %}
 <section class="section section-tight">
   <div class="wrap" data-catalogue>
-    <form class="catalogue-tools" role="search" action="" onsubmit="return false">
+    <div class="catalogue-tools" role="search">
       <div class="search-field">
         <label for="output-search">Search outputs</label>
         <input id="output-search" name="q" type="search" placeholder="Theme, title, author, or journal" autocomplete="off" data-search>
@@ -21,7 +21,7 @@ body_class: outputs
           <option value="asc">Oldest first</option>
         </select>
       </div>
-    </form>
+    </div>
 
     <div class="filter-chips output-filter" role="group" aria-label="Filter outputs by type">
       <button type="button" data-type="all" aria-pressed="true">All</button>

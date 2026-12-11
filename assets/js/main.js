@@ -87,7 +87,13 @@
      (localStorage); applied to <html> as data-size / data-theme / data-cvd /
      data-motion. The <head> script applies saved settings before first paint. */
   var A11Y_KEY = 'aimeb-a11y';
-  function a11yLoad() { try { return JSON.parse(localStorage.getItem(A11Y_KEY) || '{}'); } catch (e) { return {}; } }
+  function a11yLoad() {
+    try {
+      var prefs = JSON.parse(localStorage.getItem(A11Y_KEY));
+      if (prefs && typeof prefs === 'object' && !Array.isArray(prefs)) return prefs;
+    } catch (e) {}
+    return {};
+  }
   function a11ySave(p) { try { localStorage.setItem(A11Y_KEY, JSON.stringify(p)); return true; } catch (e) { return false; } }
   function a11yApply(p) {
     var d = document.documentElement;
@@ -98,6 +104,9 @@
       if (p[k]) d.setAttribute('data-' + k, p[k]); else d.removeAttribute('data-' + k);
     });
   }
+  a11yApply(a11yLoad());
+  document.documentElement.classList.remove('no-js');
+
   function setupA11y() {
     var panel = document.getElementById('a11y-panel');
     var form = panel && panel.querySelector('[data-a11y-form]');

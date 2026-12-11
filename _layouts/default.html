@@ -3,28 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="base-uri 'none'; object-src 'none'; form-action 'none'{% if jekyll.environment == 'production' %}; script-src 'self'; connect-src 'self'{% endif %}">
   {% seo %}
   {% if page.noindex %}<meta name="robots" content="noindex, nofollow">{% endif %}
   <meta name="theme-color" content="#0f2b35">
-  <script>
-    /* Accessibility settings (text size, theme, colour vision, motion), saved in
-       this browser only. Applied before the page is drawn to avoid a flash. */
-    (function () {
-      var d = document.documentElement, p = {};
-      try { p = JSON.parse(localStorage.getItem('aimeb-a11y') || '{}'); } catch (e) {}
-      var t = p.theme || 'light';
-      if (t === 'system') t = (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
-      d.setAttribute('data-theme', t);
-      if (p.size) d.setAttribute('data-size', p.size);
-      if (p.cvd) d.setAttribute('data-cvd', p.cvd);
-      if (p.motion) d.setAttribute('data-motion', p.motion);
-    })();
-  </script>
   <link rel="icon" href="{{ '/assets/img/favicon.svg' | relative_url }}" type="image/svg+xml">
   {% capture build_stamp %}{{ site.time | date: '%Y%m%d%H%M%S' }}{% endcapture %}
   <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v={{ build_stamp }}">
-  <script>document.documentElement.classList.remove('no-js');</script>
-  <script src="{{ '/assets/js/main.js' | relative_url }}?v={{ build_stamp }}" defer></script>
+  <script src="{{ '/assets/js/main.js' | relative_url }}?v={{ build_stamp }}"></script>
   {% if page.members %}<script src="{{ '/assets/js/members.js' | relative_url }}?v={{ build_stamp }}" defer></script>{% endif %}
 </head>
 <body class="page-{{ page.body_class | default: 'default' }}"{% if page.members %} data-members="{{ page.members }}" data-vault="{{ '/assets/members/vault.json' | relative_url }}?v={{ build_stamp }}" data-signin="{{ '/members/' | relative_url }}" data-home="{{ '/members/home/' | relative_url }}" data-admin="{{ site.members_admin_email | default: site.contact_email }}"{% endif %}>

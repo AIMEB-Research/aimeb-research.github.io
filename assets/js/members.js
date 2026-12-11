@@ -18,13 +18,19 @@
   if (!mode) return;
 
   /* ---------- small helpers ---------- */
-  function store(name) { try { return window[name]; } catch (e) { return null; } }
   function getSaved() {
     var raw = null, where = null;
     try { raw = sessionStorage.getItem(KEY); where = raw ? 'session' : null; } catch (e) {}
     if (!raw) { try { raw = localStorage.getItem(KEY); where = raw ? 'device' : null; } catch (e) {} }
     if (!raw) return null;
-    try { var o = JSON.parse(raw); o.where = where; return o; } catch (e) { return null; }
+    try {
+      var o = JSON.parse(raw);
+      if (o && typeof o.k === 'string' && typeof o.s === 'string') {
+        o.where = where;
+        return o;
+      }
+    } catch (e) {}
+    return null;
   }
   function save(obj, remember) {
     var s = JSON.stringify(obj);
@@ -75,7 +81,18 @@
     return fetch(VAULT_URL, { cache: 'no-store' }).then(function (r) {
       if (!r.ok) throw new Error('vault-missing');
       return r.json();
+    }).catch(function () {
+      throw new Error('vault-missing');
     });
+  }
+  function returnToMembers(next) {
+    if (next) {
+      try {
+        var url = new URL(next, location.origin);
+        if (url.origin === location.origin && url.pathname.startsWith(SIGNIN) && url.pathname !== SIGNIN) return url.href;
+      } catch (e) {}
+    }
+    return HOME;
   }
   function deriveRawKey(password, vault) {
     var enc = new TextEncoder();
@@ -92,6 +109,16 @@
   }
 
   /* ---------- sign-out (all pages) ---------- */
+  window.addEventListener('pagehide', function () {
+    var content = document.querySelector('[data-members-content]');
+    if (content) content.hidden = true;
+  });
+  window.addEventListener('pageshow', function (event) {
+    if (event.persisted) location.reload();
+  });
+  window.addEventListener('storage', function (event) {
+    if (event.key === KEY || event.key === null) location.reload();
+  });
   document.querySelectorAll('[data-signout]').forEach(function (b) {
     b.addEventListener('click', function () { clearSaved(); location.href = SIGNIN + '?signedout=1'; });
   });
@@ -112,12 +139,6 @@
     var msg = document.querySelector('[data-signin-msg]');
     var done = document.querySelector('[data-signed-in]');
     var params = new URLSearchParams(location.search);
-    if (params.get('signedout')) msg.textContent = 'You have been signed out.';
-    if (params.get('expired')) msg.textContent = 'The lab password has changed. Please log in with the new one.';
-    if (getSaved() && !params.get('expired')) { done.hidden = false; form.hidden = true; }
-    if (!window.crypto || !crypto.subtle) {
-      msg.textContent = 'This browser cannot unlock the members area (it needs a secure https connection and a current browser).';
-    }
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var pw = form.password.value;
@@ -127,9 +148,13 @@
       vaultP.then(function (vault) {
         return deriveRawKey(pw, vault).then(function (raw) {
           return decryptWithRaw(raw, vault).then(function () {
-            save({ k: bytesToB64(raw), s: vault.salt, t: Date.now() }, form.remember.checked);
-            var next = params.get('next');
-            location.href = (next && next.charAt(0) === '/' && next.indexOf('//') !== 0) ? next : HOME;
+            if (!save({ k: bytesToB64(raw), s: vault.salt, t: Date.now() }, form.remember.checked)) {
+              btn.disabled = false;
+              msg.textContent = 'Allow browser storage for this site to stay signed in.';
+              return;
+            }
+            form.password.value = '';
+            location.replace(returnToMembers(params.get('next')));
           });
         });
       }).catch(function (err) {
@@ -140,6 +165,12 @@
         form.password.select();
       });
     });
+    if (window.crypto && crypto.subtle) {
+      done.hidden = !getSaved();
+      form.hidden = !done.hidden;
+      msg.textContent = params.get('expired') ? 'The members data has changed. Please log in again.'
+        : params.get('signedout') ? 'You have been signed out.' : '';
+    }
 
     var rq = document.querySelector('[data-request-form]');
     if (rq) {
@@ -164,6 +195,7 @@
           '', 'Reason: ' + rq.reason.value.trim()
         ]);
       });
+      rq.hidden = false;
     }
   }
 
@@ -172,19 +204,23 @@
     var status = document.querySelector('[data-members-status]');
     var content = document.querySelector('[data-members-content]');
     var saved = getSaved();
-    var here = location.pathname + location.hash;
+    var here = location.pathname + location.search + location.hash;
     if (!saved) { location.replace(SIGNIN + '?next=' + encodeURIComponent(here)); return; }
     fetchVault().then(function (vault) {
       if (saved.s && saved.s !== vault.salt) throw new Error('rotated');
       return decryptWithRaw(b64ToBytes(saved.k), vault);
     }).then(function (data) {
+      if (!getSaved()) { location.replace(SIGNIN); return; }
       render(data, saved);
       status.hidden = true;
       content.hidden = false;
       if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
       if (typeof window.fitJustify === 'function') window.fitJustify();
     }).catch(function (err) {
-      if (err && err.message === 'vault-missing') { status.textContent = 'The members data could not be loaded. Please try again later.'; return; }
+      if (err.message !== 'rotated' && err.name !== 'OperationError' && err.name !== 'InvalidCharacterError' && err.name !== 'DataError') {
+        status.textContent = 'The members data could not be loaded. Please reload to try again.';
+        return;
+      }
       clearSaved();
       location.replace(SIGNIN + '?expired=1&next=' + encodeURIComponent(here));
     });
@@ -297,9 +333,14 @@
 
     function show() {
       details.textContent = '';
+      form.reset();
+      form.querySelector('[data-orcid-hint]').textContent = '';
       var r = people[+sel.value];
       form.hidden = !r || sel.value === '';
-      if (!r || sel.value === '') return;
+      if (!r || sel.value === '') {
+        try { localStorage.removeItem(ME); } catch (e) {}
+        return;
+      }
       try { localStorage.setItem(ME, sel.value); } catch (e) {}
       var rows = [
         ['Name', r.name], ['Role', r.role || '–'],
