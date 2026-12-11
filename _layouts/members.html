@@ -1,0 +1,34 @@
+---
+layout: default
+---
+<section class="page-head members-head">
+  <div class="wrap">
+    <p class="eyebrow">Members Area</p>
+    <h1>{{ page.heading }}</h1>
+    {% if page.lede %}<p class="lede">{{ page.lede }}</p>{% endif %}
+  </div>
+</section>
+{% if page.members == 'protected' %}
+<nav class="wrap members-nav" aria-label="Members area">
+  <ul>
+    <li><a href="{{ '/members/home/' | relative_url }}"{% if page.url == '/members/home/' %} aria-current="page"{% endif %}>Home</a></li>
+    <li><a href="{{ '/members/laboratory/' | relative_url }}"{% if page.url == '/members/laboratory/' %} aria-current="page"{% endif %}>Laboratory</a></li>
+    <li><a href="{{ '/members/account/' | relative_url }}"{% if page.url == '/members/account/' %} aria-current="page"{% endif %}>Account</a></li>
+  </ul>
+  <div class="members-nav-tools">
+    <button class="a11y-toggle" type="button" aria-label="Accessibility options" aria-haspopup="dialog" aria-controls="a11y-panel" aria-expanded="false"><span>Accessibility</span></button>
+    <button class="btn btn-small btn-outline" type="button" data-signout>Sign Out</button>
+  </div>
+</nav>
+{% endif %}
+<div class="wrap members-body">
+  <noscript><p class="empty-state">The members area needs JavaScript to unlock its content. Please enable JavaScript and reload the page.</p></noscript>
+  {% if page.members == 'protected' %}
+  <p class="members-status" data-members-status role="status">Unlocking the members area…</p>
+  <div data-members-content hidden>
+    {{ content }}
+  </div>
+  {% else %}
+  {{ content }}
+  {% endif %}
+</div>

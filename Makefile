@@ -1,6 +1,6 @@
 # AIMEB website — common tasks (Linux / WSL2 / macOS with Ruby installed).
 # First time:  ./scripts/setup-linux.sh
-.PHONY: help setup serve build check clean
+.PHONY: help setup serve build check clean members-lock members-check members-password
 
 help:
 	@echo "make setup   install Ruby gems into vendor/bundle"
@@ -8,6 +8,9 @@ help:
 	@echo "make build   build the production site into _site/"
 	@echo "make check   build, then check internal links and HTML"
 	@echo "make clean   remove build output"
+	@echo "make members-lock FILE=~/path/members.yml   lock the members data (asks for the lab password)"
+	@echo "make members-check   test a password against the published members data"
+	@echo "make members-password   suggest a strong new lab password"
 
 setup:
 	bundle config set --local path vendor/bundle
@@ -24,3 +27,13 @@ check: build
 
 clean:
 	rm -rf _site .jekyll-cache .jekyll-metadata
+
+members-lock:
+	@test -n "$(FILE)" || (echo "Usage: make members-lock FILE=~/path/to/members.yml" && exit 1)
+	python3 scripts/members/lock.py "$(FILE)"
+
+members-check:
+	python3 scripts/members/lock.py --check
+
+members-password:
+	python3 scripts/members/lock.py --generate

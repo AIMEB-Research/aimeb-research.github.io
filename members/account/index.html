@@ -1,0 +1,68 @@
+---
+layout: members
+title: Account – Members Area
+heading: Account
+lede: Your details and how you sign in.
+members: protected
+noindex: true
+sitemap: false
+body_class: members
+---
+<nav class="members-tabs" aria-label="Account sections">
+  <a href="#personal">Personal</a>
+  <a href="#security">Security</a>
+</nav>
+
+<section id="personal" class="members-section" aria-labelledby="personal-title">
+  <h2 id="personal-title">Personal</h2>
+  <div class="form-stack narrow">
+    <label for="me-select">Your profile</label>
+    <select id="me-select" data-me-select><option value="">Choose your name…</option></select>
+    <p class="small muted">Remembered on this device only.</p>
+  </div>
+  <div data-me-details></div>
+
+  <form class="side-card form-stack" data-change-form hidden>
+    <h3>Request a Change</h3>
+    <p class="small muted">Changes are made by the administrator. This form writes an email for you to send from the address on your profile, which is how the administrator verifies the request.</p>
+    <label for="ch-orcid">ORCID iD</label>
+    <input id="ch-orcid" name="orcid" inputmode="numeric" placeholder="0000-0000-0000-0000">
+    <p class="form-hint" data-orcid-hint aria-live="polite"></p>
+    <label for="ch-email2">Add a secondary email</label>
+    <input id="ch-email2" name="secondary" type="email" placeholder="name@example.org">
+    <p class="form-hint">The administrator verifies a new address by emailing it and waiting for your reply.</p>
+    <fieldset class="radio-group">
+      <legend>Show my email addresses to lab members</legend>
+      <label class="check"><input type="radio" name="visible" value="yes"> Yes – show them on the Researchers page</label>
+      <label class="check"><input type="radio" name="visible" value="no"> No – keep them hidden</label>
+      <label class="check"><input type="radio" name="visible" value="" checked> No change</label>
+    </fieldset>
+    <label for="ch-other">Anything else (affiliation, role, research areas)</label>
+    <textarea id="ch-other" name="other" rows="3"></textarea>
+    <button class="btn" type="submit">Write the Email</button>
+  </form>
+</section>
+
+<section id="security" class="members-section" aria-labelledby="security-title">
+  <h2 id="security-title">Security</h2>
+  <div class="cards cards-2">
+    <div class="side-card">
+      <h3>This Device</h3>
+      <p data-session-info></p>
+      <p class="actions"><button type="button" class="btn btn-small btn-outline" data-signout>Sign Out</button> <button type="button" class="btn btn-small btn-outline" data-forget>Forget This Device</button></p>
+    </div>
+    <div class="side-card">
+      <h3>Password</h3>
+      <p>The members area uses one lab password, changed by the administrator. If you think it has been shared with someone who shouldn't have it, report it and the administrator will change it for everyone.</p>
+      <p><a class="btn btn-small btn-outline" data-report-link href="mailto:{{ site.members_admin_email }}?subject=AIMEB%20members%3A%20please%20change%20the%20lab%20password">Report a Lost or Shared Password</a></p>
+    </div>
+    <div class="side-card">
+      <h3>Saving the Password</h3>
+      <p>The log-in form works with Apple Passwords (iCloud Keychain) and other password managers: choose <strong>Save Password</strong> when your browser offers it, and it will fill the password in for you next time, on all your Apple devices.</p>
+    </div>
+    <div class="side-card">
+      <h3>Two-Factor Sign-In</h3>
+      <p>Authenticator apps such as Microsoft Authenticator need a server to check their codes, so they aren't available with password-locked pages. If AIMEB moves the members area to its own server, this is where you'll set them up.</p>
+    </div>
+  </div>
+</section>

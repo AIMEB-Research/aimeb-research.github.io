@@ -1,0 +1,51 @@
+# AIMEB members area – data file (TEMPLATE)
+# Copy this file OUTSIDE the website folder, fill it in, then lock it:
+#   python3 scripts/members/lock.py ~/path/to/members.yml
+# Only the locked file (assets/members/vault.json) is published.
+#
+# Email visibility: an address is included in the locked file ONLY if
+# `email_visible: true` (main email) or `visible: true` (secondary email).
+# Hidden addresses never leave this private file.
+
+updated: 2026-12-11
+admin_email: contact@aimeb.org        # where profile-change emails go
+
+projects:                              # shown on Members Home and Laboratory → Research
+  - title: Example project title
+    status: In preparation             # free text, e.g. In preparation, Under review
+    stage: Drafting the results section
+    summary: One or two sentences on the question and approach.
+    people: [Mehrdad Asgari, Example Member]
+    overleaf: https://www.overleaf.com/project/0000000000000000
+    github: https://github.com/AIMEB-Research/example-repo
+    links:                             # optional extra buttons
+      - label: Zenodo
+        url: https://zenodo.org/
+
+papers:                                # Laboratory → Research → Papers
+  - title: Example paper title
+    authors: A. Author, M. Asgari
+    journal: Example Journal
+    status: under-review               # under-review | accepted | published
+    date: "2026-12-01"
+    doi: ""                            # e.g. 10.1039/D6TA00000A
+    overleaf: ""
+    github: ""
+
+researchers:                           # Laboratory → Researchers, and Account → Personal
+  - name: Example Member
+    initials: EM
+    role: Research Member
+    affiliations:
+      - Department, University of Cambridge
+      - Lucy Cavendish College, University of Cambridge
+    orcid: 0000-0000-0000-0000
+    email: example@cam.ac.uk
+    email_visible: false
+    secondary_emails:
+      - address: example@gmail.com
+        visible: false
+    phone: ""
+
+private_notes: |
+  Anything here is removed before locking and never published.

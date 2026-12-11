@@ -57,6 +57,22 @@ Fedora (dnf) and Arch (pacman) are also handled by the setup script.
 
 The same build and check run on Ubuntu in GitHub Actions for every pull request (`.github/workflows/check.yml`). A broken link or template error shows up as a red ✗ on the PR before anything reaches aimeb.org. The workflow does not deploy; GitHub Pages still publishes `main`.
 
+## Members Area
+
+The pages under `/members/` are locked with one shared lab password. There is no server: the members data (projects with Overleaf and GitHub links, papers, and researcher contacts) is kept in a private YAML file **outside this repository** and locked into `assets/members/vault.json` with AES-256-GCM (key from PBKDF2-SHA-256, 600,000 rounds). Browsers unlock it with their built-in Web Crypto API.
+
+- Template: `scripts/members/members.example.yml` (copy it outside the repo and fill it in).
+- Lock: `make members-lock FILE=~/path/to/members.yml`, then commit and push `assets/members/vault.json`.
+- Change the password: lock again with a new one (`make members-password` suggests one). Everyone signed in is signed out.
+- Emails are only included when marked visible; hidden ones never leave the private file.
+- Access requests, profile changes, and password recovery are sent by email to the address in `members_admin_email` (`_config.yml`).
+
+Limits: one password for everyone (no individual accounts, no two-factor sign-in), and the locked file is public, so use a long random password. Real accounts would need a server or a hosted sign-in service.
+
+## Accessibility
+
+The Accessibility button (header, every page) sets text size, theme (Light, Dark, High Contrast, Match Device), a Colour-Blind Safe mode, and reduced motion. Choices are saved in the browser (`localStorage` key `aimeb-a11y`) and applied before the page draws.
+
 ## Launch checklist
 
 - [ ] Create the `contact@aimeb.org` mailbox, or change `contact_email` in `_config.yml`

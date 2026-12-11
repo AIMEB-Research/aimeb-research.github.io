@@ -1,0 +1,45 @@
+<div class="a11y-panel" id="a11y-panel" role="dialog" aria-modal="false" aria-labelledby="a11y-title" hidden>
+  <div class="a11y-head">
+    <h2 id="a11y-title" class="h3">Accessibility</h2>
+    <button type="button" class="a11y-close" data-a11y-close aria-label="Close accessibility options">×</button>
+  </div>
+  <form class="a11y-form" data-a11y-form>
+    <fieldset>
+      <legend>Text Size</legend>
+      <div class="seg">
+        <label><input type="radio" name="size" value=""> <span>Default</span></label>
+        <label><input type="radio" name="size" value="l"> <span>Large</span></label>
+        <label><input type="radio" name="size" value="xl"> <span>Larger</span></label>
+        <label><input type="radio" name="size" value="xxl"> <span>Largest</span></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Theme</legend>
+      <div class="seg">
+        <label><input type="radio" name="theme" value="light"> <span>Light</span></label>
+        <label><input type="radio" name="theme" value="dark"> <span>Dark</span></label>
+        <label><input type="radio" name="theme" value="contrast"> <span>High Contrast</span></label>
+        <label><input type="radio" name="theme" value="system"> <span>Match Device</span></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Colour Vision</legend>
+      <div class="seg">
+        <label><input type="radio" name="cvd" value=""> <span>Standard</span></label>
+        <label><input type="radio" name="cvd" value="safe"> <span>Colour-Blind Safe</span></label>
+      </div>
+      <p class="a11y-note">Adds shapes to status labels, underlines every link, and marks selected filters with a tick, so nothing relies on colour alone.</p>
+    </fieldset>
+    <fieldset>
+      <legend>Motion</legend>
+      <div class="seg">
+        <label><input type="radio" name="motion" value=""> <span>Standard</span></label>
+        <label><input type="radio" name="motion" value="reduce"> <span>Reduce Motion</span></label>
+      </div>
+    </fieldset>
+    <div class="a11y-actions">
+      <button type="button" class="link-btn" data-a11y-reset>Reset to defaults</button>
+      <span class="a11y-saved" aria-live="polite"></span>
+    </div>
+  </form>
+</div>

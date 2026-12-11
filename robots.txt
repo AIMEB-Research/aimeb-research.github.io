@@ -4,5 +4,6 @@ sitemap: false
 ---
 User-agent: *
 Allow: /
+Disallow: /members/
 
 Sitemap: {{ site.url }}/sitemap.xml
