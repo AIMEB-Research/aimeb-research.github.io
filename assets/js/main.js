@@ -280,7 +280,7 @@
     if (cat) {
       var list = cat.querySelector('[data-list]');
       var items = list ? Array.prototype.slice.call(list.querySelectorAll('.output')) : [];
-      var input = cat.querySelector('[data-search]');
+      var input = cat.querySelector('input[data-search]');
       var sortSel = cat.querySelector('[data-sort]');
       var typeBar = cat.querySelector('.output-filter');
       var countEl = cat.querySelector('[data-count]');
@@ -292,7 +292,9 @@
       var params = new URLSearchParams(location.search);
       if (params.get('q')) input.value = params.get('q');
       if (params.get('sort') === 'asc') sortSel.value = 'asc';
-      if (params.get('type')) type = params.get('type');
+      typeBar.querySelectorAll('button').forEach(function (button) {
+        if (button.dataset.type === params.get('type')) type = button.dataset.type;
+      });
 
       var norm = function (t) {
         return (t || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
@@ -318,8 +320,8 @@
         typeBar.querySelectorAll('button').forEach(function (b) {
           b.setAttribute('aria-pressed', String(b.dataset.type === type));
         });
-        cat.querySelectorAll('[data-theme]').forEach(function (a) {
-          a.setAttribute('aria-current', String(norm(a.dataset.theme) === norm(input.value.trim())));
+        cat.querySelectorAll('a[data-output-theme]').forEach(function (a) {
+          a.setAttribute('aria-current', String(norm(a.dataset.outputTheme) === norm(input.value.trim())));
         });
         countEl.textContent = shown;
         emptyEl.hidden = shown !== 0;
@@ -329,7 +331,7 @@
         if (sortSel.value === 'asc') p.set('sort', 'asc');
         if (type !== 'all') p.set('type', type);
         var qs = p.toString();
-        history.replaceState(null, '', location.pathname + (qs ? '?' + qs : ''));
+        history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
       };
 
       if (list) {
@@ -342,13 +344,13 @@
           render();
         });
         cat.addEventListener('click', function (e) {
-          var a = e.target.closest('[data-theme]');
+          var a = e.target.closest('a[data-output-theme]');
           if (!a) return;
           e.preventDefault();
-          input.value = a.dataset.theme;
+          input.value = a.dataset.outputTheme;
           render();
           input.focus();
-          window.scrollTo({ top: cat.getBoundingClientRect().top + window.scrollY - 90, behavior: 'smooth' });
+          window.scrollTo({ top: cat.getBoundingClientRect().top + window.scrollY - 90 });
         });
         var reset = function () { input.value = ''; type = 'all'; sortSel.value = 'desc'; render(); input.focus(); };
         clearBtn.addEventListener('click', reset);

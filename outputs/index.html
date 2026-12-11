@@ -48,7 +48,7 @@ body_class: outputs
         {% if o.note and o.note != "" %}<p class="small muted">{{ o.note }}</p>{% endif %}
         {% if o.themes.size > 0 %}
         <ul class="theme-tags" aria-label="Themes">
-          {% for t in o.themes %}<li><a href="?q={{ t | url_encode }}" data-theme="{{ t | escape }}">{{ t }}</a></li>{% endfor %}
+          {% for t in o.themes %}<li><a href="?q={{ t | url_encode }}" data-output-theme="{{ t | escape }}">{{ t }}</a></li>{% endfor %}
         </ul>
         {% endif %}
         <p class="output-links">
