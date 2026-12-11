@@ -245,9 +245,15 @@
           apply();
         });
       });
-      if (resetBtn) resetBtn.addEventListener('click', function () {
+      function clearPillarFilters() {
         explorer.querySelectorAll('[data-facet] button').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
         apply();
+      }
+      if (resetBtn) resetBtn.addEventListener('click', clearPillarFilters);
+      document.addEventListener('click', function (event) {
+        var link = event.target.closest('a[href^="#pillar-"]');
+        var target = link && document.getElementById(link.hash.slice(1));
+        if (target && target.hidden) clearPillarFilters();
       });
     }
 

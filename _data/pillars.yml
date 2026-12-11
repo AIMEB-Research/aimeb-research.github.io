@@ -6,65 +6,65 @@
 #   scales:   molecule | material | device | process | system
 
 - id: "01"
-  title: Materials Discovery
+  title: Materials discovery
   keywords: [MOFs, Stability, Design]
-  summary: Finding and designing porous and functional materials, with stability and synthesisability considered from the start.
+  summary: Design and screening of porous materials, including metal–organic frameworks, for stability and ease of synthesis.
   problems: [materials, energy, climate]
   methods: [ml, simulation, data]
   scales: [molecule, material]
 
 - id: "02"
-  title: Molecular & Quantum
+  title: Molecular and quantum simulation
   keywords: [Simulation, Charges, DFT]
-  summary: First-principles and molecular simulation that supply trustworthy descriptors, charges, and energies to the rest of the pipeline.
+  summary: Density functional theory and molecular simulations provide estimates of charges, energies and other molecular properties.
   problems: [materials, energy]
   methods: [simulation, ml]
   scales: [molecule]
 
 - id: "03"
-  title: Biosciences & Biotechnology
+  title: Biosciences and biotechnology
   keywords: [Biomolecules, Bioprocesses]
-  summary: Learning from biomolecules and biological processes, and bringing the same modelling rigour to bioprocess design.
+  summary: Models of biomolecules and biological processes for bioprocess design.
   problems: [health, industry]
   methods: [ml, simulation, data]
   scales: [molecule, process, system]
 
 - id: "04"
-  title: Energy & Environment
+  title: Energy and environment
   keywords: [CO₂ Capture, Hydrogen]
-  summary: Carbon capture, hydrogen, and clean-energy separations, judged by their performance in realistic operating conditions.
+  summary: Gas separation processes for carbon capture and hydrogen applications under realistic operating conditions.
   problems: [energy, climate]
   methods: [simulation, process-modelling, ml]
   scales: [material, process, system]
 
 - id: "05"
-  title: Chemical & Process
+  title: Chemical and process engineering
   keywords: [PSA, CFD, Membranes]
-  summary: Adsorption cycles, computational fluid dynamics, and membrane processes that turn material properties into engineering decisions.
+  summary: Adsorption cycles, fluid flow and membrane separations in chemical processes.
   problems: [energy, industry, climate]
   methods: [process-modelling, simulation, maths]
   scales: [device, process]
 
 - id: "06"
-  title: Scientific AI & ML
+  title: Scientific machine learning
   keywords: [Reliable, Interpretable Learning]
-  summary: Machine learning that respects physics, reports its uncertainty, and can be inspected – built for science rather than benchmarks.
+  summary: Interpretable models that incorporate physical constraints and quantify uncertainty in their predictions.
   problems: [materials, energy, health]
   methods: [ml, data, maths]
   scales: [molecule, material, process, system]
 
 - id: "07"
-  title: Applied Mathematics
+  title: Applied mathematics
   keywords: [Inverse Problems, Uncertainty]
-  summary: Inverse problems, uncertainty quantification, and optimisation that make models honest about what they can and cannot tell us.
+  summary: Inverse problems, optimisation and uncertainty quantification in physical and biological models.
   problems: [materials, energy, health, industry]
   methods: [maths]
   scales: [material, process, system]
 
 - id: "08"
-  title: Multiscale Engineering
+  title: Multiscale engineering
   keywords: [Molecule to Process]
-  summary: Linking scales so that a decision at the molecular level can be traced through to its effect on a full process or system.
+  summary: Models that relate molecular properties to the behaviour of materials, devices and processes.
   problems: [materials, energy, climate, industry]
   methods: [simulation, process-modelling, ml]
   scales: [molecule, material, device, process, system]

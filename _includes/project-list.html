@@ -1,18 +1,20 @@
 <ul class="project-list">
   {% for pr in site.data.projects %}
   <li class="project" id="project-{{ pr.id }}">
-    <div class="project-meta">
-      <span class="badge badge-{{ pr.status }}">{{ site.data.labels.status[pr.status] }}</span>
-      <span class="project-type">{{ pr.type }}</span>
-    </div>
+    <p class="project-meta">{{ pr.type }} · {{ site.data.labels.status[pr.status] }}</p>
     <h3>{{ pr.title }}</h3>
     <p class="question">{{ pr.question }}</p>
-    <p>{{ pr.summary }}</p>
-    <p class="project-foot">
-      <span>{% for pid in pr.pillars %}{% for pl in site.data.pillars %}{% if pl.id == pid %}<a class="num" href="{{ '/research/' | relative_url }}#pillar-{{ pl.id }}" title="{{ pl.title }}">{{ pl.id }}</a> {% endif %}{% endfor %}{% endfor %}</span>
-      {% if pr.url and pr.url != "" %}<a href="{{ pr.url }}">Paper →</a>{% endif %}
-      {% if pr.code and pr.code != "" %}<a href="{{ pr.code }}">Code →</a>{% endif %}
-    </p>
+    <details>
+      <summary>Project details</summary>
+      <p>{{ pr.summary }}</p>
+      <ul class="area-links" aria-label="Related research areas">
+        {% for pl in site.data.pillars %}{% if pr.pillars contains pl.id %}
+        <li><a href="#pillar-{{ pl.id }}">{{ pl.title }}</a></li>
+        {% endif %}{% endfor %}
+      </ul>
+    </details>
+    {% if pr.url and pr.url != "" %}<a href="{{ pr.url }}">Paper</a>{% endif %}
+    {% if pr.code and pr.code != "" %}<a href="{{ pr.code }}">Code</a>{% endif %}
   </li>
   {% endfor %}
 </ul>
