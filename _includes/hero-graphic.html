@@ -1,5 +1,80 @@
-<svg class="hero-graphic" viewBox="0 98 540 154" role="img" aria-labelledby="hero-g-title">
-  <title id="hero-g-title">Diagram: a molecule, a crystal lattice and a process network, linked left to right – molecules to materials to systems.</title>
-  <g class="edges"><line class="e" x1="127.9" y1="199.0" x2="95.0" y2="218.0"/><line class="e" x1="95.0" y1="218.0" x2="62.1" y2="199.0"/><line class="e" x1="62.1" y1="199.0" x2="62.1" y2="161.0"/><line class="e" x1="62.1" y1="161.0" x2="95.0" y2="142.0"/><line class="e" x1="95.0" y1="142.0" x2="127.9" y2="161.0"/><line class="e" x1="127.9" y1="161.0" x2="127.9" y2="199.0"/><line class="e" x1="127.9" y1="199.0" x2="155.9" y2="215.0"/><line class="e" x1="62.1" y1="161.0" x2="34.1" y2="145.0"/><line class="e" x1="95.0" y1="142.0" x2="95.0" y2="112.0"/><line class="e" x1="225.0" y1="140.0" x2="265.0" y2="140.0"/><line class="e" x1="225.0" y1="140.0" x2="225.0" y2="180.0"/><line class="e e2" x1="225.0" y1="140.0" x2="265.0" y2="180.0"/><line class="e" x1="265.0" y1="140.0" x2="305.0" y2="140.0"/><line class="e" x1="265.0" y1="140.0" x2="265.0" y2="180.0"/><line class="e" x1="305.0" y1="140.0" x2="305.0" y2="180.0"/><line class="e" x1="225.0" y1="180.0" x2="265.0" y2="180.0"/><line class="e" x1="225.0" y1="180.0" x2="225.0" y2="220.0"/><line class="e" x1="265.0" y1="180.0" x2="305.0" y2="180.0"/><line class="e" x1="265.0" y1="180.0" x2="265.0" y2="220.0"/><line class="e e2" x1="265.0" y1="180.0" x2="305.0" y2="220.0"/><line class="e" x1="305.0" y1="180.0" x2="305.0" y2="220.0"/><line class="e" x1="225.0" y1="220.0" x2="265.0" y2="220.0"/><line class="e" x1="265.0" y1="220.0" x2="305.0" y2="220.0"/><line class="e" x1="395.0" y1="150.0" x2="445.0" y2="182.0"/><line class="e" x1="395.0" y1="215.0" x2="445.0" y2="182.0"/><line class="e" x1="445.0" y1="182.0" x2="490.0" y2="140.0"/><line class="e" x1="445.0" y1="182.0" x2="490.0" y2="225.0"/><line class="e" x1="395.0" y1="150.0" x2="395.0" y2="215.0"/><line class="bridge" x1="127.9" y1="199.0" x2="225.0" y2="180.0"/><line class="bridge" x1="155.9" y1="215.0" x2="225.0" y2="180.0"/><line class="bridge" x1="305.0" y1="180.0" x2="395.0" y2="150.0"/><line class="bridge" x1="305.0" y1="220.0" x2="395.0" y2="215.0"/></g>
-  <g class="nodes"><circle class="n" cx="127.9" cy="199.0" r="5"/><circle class="n" cx="95.0" cy="218.0" r="5"/><circle class="n" cx="62.1" cy="199.0" r="5"/><circle class="n" cx="62.1" cy="161.0" r="5"/><circle class="n" cx="95.0" cy="142.0" r="5"/><circle class="n" cx="127.9" cy="161.0" r="5"/><circle class="n n2" cx="155.9" cy="215.0" r="3.5"/><circle class="n n2" cx="34.1" cy="145.0" r="3.5"/><circle class="n n2" cx="95.0" cy="112.0" r="3.5"/><circle class="n" cx="225.0" cy="140.0" r="4.5"/><circle class="n" cx="265.0" cy="140.0" r="4.5"/><circle class="n" cx="305.0" cy="140.0" r="4.5"/><circle class="n" cx="225.0" cy="180.0" r="4.5"/><circle class="n" cx="265.0" cy="180.0" r="4.5"/><circle class="n" cx="305.0" cy="180.0" r="4.5"/><circle class="n" cx="225.0" cy="220.0" r="4.5"/><circle class="n" cx="265.0" cy="220.0" r="4.5"/><circle class="n" cx="305.0" cy="220.0" r="4.5"/><circle class="n n3" cx="395.0" cy="150.0" r="5.5"/><circle class="n n3" cx="395.0" cy="215.0" r="5.5"/><circle class="n n3" cx="445.0" cy="182.0" r="7"/><circle class="n n3" cx="490.0" cy="140.0" r="5.5"/><circle class="n n3" cx="490.0" cy="225.0" r="5.5"/></g>
-</svg>
+<figure class="hero-figure">
+  <figcaption>Separating CO₂ from nitrogen</figcaption>
+  <fieldset class="pore-controls">
+    <legend class="sr-only">Adsorption cycle stage</legend>
+    <label><input class="sr-only" type="radio" name="pore-stage" value="capture" checked><span>Capture</span></label>
+    <label><input class="sr-only" type="radio" name="pore-stage" value="release"><span>Release</span></label>
+  </fieldset>
+  <svg class="pore-diagram" viewBox="0 0 460 130" aria-hidden="true" focusable="false">
+    <defs>
+      <g id="co2-molecule" fill="#f1bc89" stroke="var(--hero-bg)" stroke-width="1.2">
+        <circle cx="-8" r="5.6"/><circle r="4.6" fill="#f6ebe0"/><circle cx="8" r="5.6"/>
+      </g>
+      <g id="n2-molecule" fill="var(--hero-accent)" stroke="var(--hero-bg)" stroke-width="1.2">
+        <circle cx="-4" r="5.4"/><circle cx="4" r="5.4"/>
+      </g>
+      <pattern id="solid-hatching" width="8" height="8" patternUnits="userSpaceOnUse">
+        <path d="M-2 2 2 -2 M0 8 8 0 M6 10 10 6" fill="none" stroke="var(--hero-accent)" stroke-opacity=".32"/>
+      </pattern>
+      <g id="flow-arrow" fill="none" stroke="var(--hero-muted)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M0 0h32m-7 -5 7 5 -7 5"/>
+      </g>
+    </defs>
+
+    <!-- Cross-section of one pore. The hatched regions are solid. -->
+    <g fill="url(#solid-hatching)" stroke="var(--hero-accent)" stroke-width="1.5">
+      <path d="M135 14H323V34Q300 42 277 34T231 34T184 34T135 36Z"/>
+      <path d="M135 95Q159 87 182 95T229 95T276 95T323 94V116H135Z"/>
+    </g>
+    <g class="capture-stage">
+      <!-- Gas feed. Each formula labels the adjacent molecule. -->
+      <use href="#co2-molecule" transform="translate(22 46) rotate(-12)"/>
+      <use href="#n2-molecule" transform="translate(22 84) rotate(20)"/>
+      <g fill="var(--hero-fg)" font-size="18">
+        <text x="44" y="52">CO₂</text>
+        <text x="44" y="90">N₂</text>
+      </g>
+      <use href="#flow-arrow" x="86" y="65"/>
+      <use href="#co2-molecule" transform="translate(158 36) rotate(-7)"/>
+      <use href="#co2-molecule" transform="translate(215 45) rotate(-6)"/>
+      <use href="#co2-molecule" transform="translate(292 43) rotate(8)"/>
+      <use href="#co2-molecule" transform="translate(185 89) rotate(12)"/>
+      <use href="#co2-molecule" transform="translate(257 82) rotate(1)"/>
+      <use href="#n2-molecule" transform="translate(208 68) rotate(-18)"/>
+      <use href="#n2-molecule" transform="translate(281 63) rotate(15)"/>
+
+      <use href="#flow-arrow" x="337" y="65"/>
+      <use href="#n2-molecule" transform="translate(394 47) rotate(-25)"/>
+      <use href="#n2-molecule" transform="translate(432 65) rotate(12)"/>
+      <use href="#n2-molecule" transform="translate(397 86) rotate(29)"/>
+    </g>
+    <g class="release-stage">
+      <use href="#co2-molecule" transform="translate(22 43) rotate(-16)"/>
+      <use href="#co2-molecule" transform="translate(57 65) rotate(18)"/>
+      <use href="#co2-molecule" transform="translate(25 86) rotate(6)"/>
+      <use href="#flow-arrow" transform="translate(118 65) rotate(180)"/>
+
+      <use href="#co2-molecule" transform="translate(159 58) rotate(-21)"/>
+      <use href="#co2-molecule" transform="translate(204 66) rotate(19)"/>
+      <use href="#co2-molecule" transform="translate(252 51) rotate(-34)"/>
+      <use href="#co2-molecule" transform="translate(287 77) rotate(28)"/>
+      <use href="#co2-molecule" transform="translate(185 89) rotate(12)"/>
+
+      <!-- A shut valve isolates the nitrogen outlet during evacuation. -->
+      <g stroke="var(--hero-muted)" stroke-width="1.8">
+        <path d="M337 65h30m30 0h33m-47 -1V42m-9 0h18" fill="none"/>
+        <path d="M367 55l30 20V55l-30 20Z" fill="var(--hero-muted)"/>
+      </g>
+    </g>
+  </svg>
+  <div class="pore-labels" aria-hidden="true">
+    <span class="capture-stage">Gas mixture</span><span class="release-stage">CO₂-rich gas</span>
+    <span>Adsorbent pore</span>
+    <span class="capture-stage">N₂-rich gas</span><span class="release-stage">Outlet closed</span>
+  </div>
+  <div class="pore-note">
+    <p class="capture-stage">The pore walls retain CO₂ more strongly than N₂. Nitrogen-rich gas leaves the material.</p>
+    <p class="release-stage">Lowering the pressure releases CO₂ from the pore walls. CO₂-rich gas is drawn out from the feed end.</p>
+    <a href="https://www.sciencedirect.com/science/article/pii/S138589472205029X">CALF-20 separation study</a>
+  </div>
+</figure>
