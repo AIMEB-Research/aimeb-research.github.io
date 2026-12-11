@@ -1,8 +1,24 @@
-<figure class="crystal">
-  <img src="{{ '/assets/img/mof-5.webp' | relative_url }}" width="960" height="622"
-       alt="Ball-and-stick model of MOF-5 showing two open pores between zinc clusters and organic linkers.">
+{%- comment -%}
+  Crystal structure in the homepage banner. assets/js/structure-viewer.js picks
+  one entry of _data/structures.yml on each visit, draws it on the canvas and
+  shows its caption. Every caption starts hidden so that none appears before
+  the choice is made. Without JavaScript, or if the drawing cannot start, the
+  still image of MOF-5 and the MOF-5 caption are shown.
+{%- endcomment -%}
+{%- assign still = '/assets/img/mof-5.webp' | relative_url -%}
+{%- assign still_alt = 'Ball-and-stick model of MOF-5 showing two open pores between zinc clusters and organic linkers.' -%}
+{%- assign stamp = site.time | date: '%Y%m%d%H%M%S' -%}
+{%- assign fallback = site.data.structures | where: 'id', 'mof-5' | first -%}
+<figure class="crystal" data-structure-viewer data-src="{{ '/assets/structures/' | relative_url }}" data-version="{{ stamp }}">
+  <div class="crystal-stage" data-still="{{ still }}" data-still-alt="{{ still_alt }}">
+    <noscript><img src="{{ still }}" width="960" height="622" alt="{{ still_alt }}"></noscript>
+    <canvas hidden></canvas>
+  </div>
   <figcaption>
-    <span><a href="https://doi.org/10.1126/science.1067208">MOF-5</a> · Zinc terephthalate</span>
-    <a href="{{ '/assets/models/mof-5.glb' | relative_url }}" download aria-label="Download the MOF-5 3D model (GLB)">3D model ↓</a>
+    <noscript><span><a href="https://doi.org/{{ fallback.doi }}">{{ fallback.name }}</a> · {{ fallback.composition }}</span></noscript>
+    {%- for structure in site.data.structures %}
+    <span data-structure="{{ structure.id }}" data-description="{{ structure.description | escape }}"{% if structure.id == fallback.id %} data-default{% endif %} hidden><a href="https://doi.org/{{ structure.doi }}">{{ structure.name }}</a> · {{ structure.composition }}</span>
+    {%- endfor %}
   </figcaption>
 </figure>
+<script src="{{ '/assets/js/structure-viewer.js' | relative_url }}?v={{ stamp }}" defer></script>

@@ -25,6 +25,11 @@
   --hero-fg: #ffffff;
   --hero-muted: #b9d6d6;
   --hero-accent: #7fd1bf;
+  /* Element colours in the banner's structure drawing (assets/js/structure-viewer.js). */
+  --atom-metal: #58c1b0;
+  --atom-oxygen: #cf7443;
+  --atom-nitrogen: #8697d8;
+  --atom-carbon: #93a4ad;
   --radius: 5px;
   --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
@@ -264,10 +269,12 @@ time { font-variant-numeric: tabular-nums; }
 .hero a { color: var(--hero-accent); }
 .hero a:focus-visible { outline-color: var(--hero-accent); }
 .crystal { width: min(100%, 31rem); justify-self: end; margin: 0; }
-.crystal > img { display: block; width: 100%; height: auto; }
+.crystal-stage { position: relative; aspect-ratio: 3 / 2; }
+.crystal-stage :is(img, canvas) { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; }
 .crystal figcaption {
   display: flex; justify-content: space-between; gap: .5rem 1rem; flex-wrap: wrap;
   margin-top: .8rem; padding-top: .6rem; border-top: 1px solid color-mix(in srgb, var(--hero-muted) 32%, transparent);
+  min-height: calc(1lh + .6rem + 1px);   /* holds its line while the structure is chosen */
   color: var(--hero-muted); font-size: .8125rem;
 }
 .crystal a { color: inherit; text-decoration-color: color-mix(in srgb, currentColor 55%, transparent); }

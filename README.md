@@ -31,12 +31,21 @@ GitHub Actions runs the same check on pushes to `main` and on pull requests. Pag
 | Papers, software and datasets | `_data/outputs.yml` |
 | News and events, newest first | `_data/news.yml` |
 | Collaboration themes and their status | `_data/collaborations.yml` |
+| Structures drawn in the homepage banner | `_data/structures.yml` |
 | Navigation, contact details and site settings | `_config.yml` |
 | Shared templates and styles | `_layouts/`, `_includes/`, `assets/css/main.css` |
 
 Follow the examples in the data files. Use approved public descriptions, label the status of work in progress, and distinguish members’ earlier work with `origin: prior`. Give outputs a quoted date, themes and a public source. Programme pages cover the question, approach, evidence, people and outputs.
 
-The homepage pairs a ray-traced image with a downloadable GLB of the same MOF-5 fragment. Both use the IRMOF-1 crystal coordinates reported by Eddaoudi et al. Hydrogen atoms are omitted and the outer linkers are cropped at carboxylate groups. [Coordinate file](https://github.com/iRASPA/RASPA2/blob/fd2398c807e0e0ec4d73c6dd9333539ffb11e98e/structures/mofs/cif/IRMOF-1.cif) · [Paper](https://doi.org/10.1126/science.1067208)
+## Homepage structure
+
+The homepage banner draws a metal–organic framework and turns it slowly. Each visit shows a different entry from `_data/structures.yml`: MOF-5, HKUST-1, ZIF-8, UiO-66 or MIL-53(Cr). The caption links to the paper that reported the structure.
+
+`scripts/structures/build.py` cuts each fragment from published crystal coordinates and writes `assets/structures/<id>.json`. The coordinate files come from a [pinned commit of RASPA2](https://github.com/iRASPA/RASPA2/tree/fd2398c807e0e0ec4d73c6dd9333539ffb11e98e/structures/mofs/cif) and are checked against the SHA-256 recorded for each entry. Hydrogen atoms are omitted. A linker that leaves the fragment is cut back to its carboxylate group. In ZIF-8 the rings that point out of the cage are left out.
+
+To add or change a structure, edit its entry in `_data/structures.yml` and its recipe in the script, run `make structures`, and commit the JSON files. The script needs Python 3 and a network connection.
+
+Without JavaScript the banner shows `assets/img/mof-5.webp`, a ray-traced image of a MOF-5 fragment from the same coordinate file.
 
 ## Members area
 

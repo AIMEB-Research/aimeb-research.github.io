@@ -1,0 +1,52 @@
+# Crystal structures drawn in the homepage banner, one per visit.
+# `scripts/structures/build.py` reads this file, downloads each `source`,
+# checks it against `sha256` and writes assets/structures/<id>.json.
+# The fragment cut from each crystal is defined in that script.
+#
+# name, composition: caption under the drawing. The name links to `doi`.
+# description:       read out by screen readers in place of the drawing.
+# doi:               the paper that reported the structure, as cited in the
+#                    source file. Each DOI was checked against Crossref.
+# source:            coordinate file at a pinned commit of RASPA2.
+#
+# Keep to one `key: value` per line. The build script reads nothing else.
+
+- id: mof-5
+  name: MOF-5
+  composition: Zinc terephthalate
+  description: "Ball-and-stick model of MOF-5: eight zinc oxide clusters at the corners of a cube, joined along its edges by terephthalate linkers around one open pore."
+  doi: 10.1126/science.1067208
+  source: https://raw.githubusercontent.com/iRASPA/RASPA2/fd2398c807e0e0ec4d73c6dd9333539ffb11e98e/structures/mofs/cif/IRMOF-1.cif
+  sha256: e5d0b3d72445c15cd2ed02a36fa2fdf3d5d13f6c21441984475449d48d3f0ad2
+
+- id: hkust-1
+  name: HKUST-1
+  composition: Copper benzene-1,3,5-tricarboxylate
+  description: "Ball-and-stick model of HKUST-1: six copper paddlewheel units at the corners of an octahedron, joined by four benzenetricarboxylate linkers."
+  doi: 10.1126/science.283.5405.1148
+  source: https://raw.githubusercontent.com/iRASPA/RASPA2/fd2398c807e0e0ec4d73c6dd9333539ffb11e98e/structures/mofs/cif/Cu-BTC.cif
+  sha256: 9d10fe490d6e1cebe384edaf10e9b493096d03cc38427776e57f8db11bb735ac
+
+- id: zif-8
+  name: ZIF-8
+  composition: Zinc 2-methylimidazolate
+  description: "Ball-and-stick model of ZIF-8: one sodalite cage of twenty-four zinc atoms bridged by 2-methylimidazolate rings."
+  doi: 10.1073/pnas.0602439103
+  source: https://raw.githubusercontent.com/iRASPA/RASPA2/fd2398c807e0e0ec4d73c6dd9333539ffb11e98e/structures/mofs/cif/ZIF-8.cif
+  sha256: 3cbb585b5fcff57f0be9d3c00224b8fe48deb29fd824aac429926bd10a6967ab
+
+- id: uio-66
+  name: UiO-66
+  composition: Zirconium terephthalate
+  description: "Ball-and-stick model of UiO-66: four zirconium oxide clusters at the corners of a tetrahedron, joined along its edges by terephthalate linkers."
+  doi: 10.1021/ja8057953
+  source: https://raw.githubusercontent.com/iRASPA/RASPA2/fd2398c807e0e0ec4d73c6dd9333539ffb11e98e/structures/mofs/cif/UIO-66.cif
+  sha256: d272f0329766bbe589ff82f76e7d659b69f1bb7d543552dd67a4d211260aef87
+
+- id: mil-53
+  name: MIL-53(Cr)
+  composition: Chromium terephthalate
+  description: "Ball-and-stick model of MIL-53(Cr): four chains of chromium and bridging hydroxide, joined by terephthalate linkers around one diamond-shaped channel."
+  doi: 10.1021/ja0276974
+  source: https://raw.githubusercontent.com/iRASPA/RASPA2/fd2398c807e0e0ec4d73c6dd9333539ffb11e98e/structures/mofs/cif/MIL-53(Cr)ht.cif
+  sha256: 046a8f865cc9b59f8db5a9b15b0a315a1c8ff5b21fff38c73af514a73341f8fc
