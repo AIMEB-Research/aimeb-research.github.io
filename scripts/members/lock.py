@@ -13,7 +13,8 @@ Usage (from the repository folder):
   python3 scripts/members/lock.py --check                       # tests a password against the live vault
 Needs:  pip install cryptography pyyaml   (both come with Anaconda)
 """
-import argparse, base64, datetime, getpass, json, os, secrets, sys
+import argparse, base64, datetime, getpass, json, os, secrets, sys, tempfile
+from pathlib import Path
 
 ITERATIONS = 600_000
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -36,23 +37,57 @@ def derive(password: str, salt: bytes) -> bytes:
     return PBKDF2HMAC(algorithm=hashes.SHA256(), length=32, salt=salt, iterations=ITERATIONS).derive(password.encode("utf-8"))
 
 
+def fields(record, names):
+    """Copy scalar display fields only. A mapping can contain private notes."""
+    result = {}
+    for name in names.split():
+        value = record.get(name)
+        if value is not None:
+            if not isinstance(value, (str, int, float, datetime.date)):
+                raise ValueError(f"Expected a single value for '{name}'.")
+            result[name] = value
+    return result
+
+
+def records(data, key):
+    rows = data.get(key)
+    if rows is None:
+        return []
+    if not isinstance(rows, list) or not all(isinstance(row, dict) for row in rows):
+        raise ValueError(f"Expected a list of records for '{key}'.")
+    return rows
+
+
 def clean(data: dict) -> dict:
-    """Remove anything that must not reach lab members: hidden emails, private notes."""
-    out = dict(data)
-    out.pop("private_notes", None)
-    people = []
-    for r in data.get("researchers", []) or []:
-        r = dict(r)
-        if not r.pop("email_visible", False):
-            r.pop("email", None)
-        sec = []
-        for s in r.pop("secondary_emails", []) or []:
-            if isinstance(s, dict) and s.get("visible") and s.get("address"):
-                sec.append({"address": s["address"]})
-        r["secondary_emails"] = sec
-        r.pop("notes", None)
-        people.append(r)
-    out["researchers"] = people
+    """Build the member-facing document using only fields the pages display."""
+    sections = {
+        "projects": "title status stage summary overleaf github",
+        "papers": "title authors journal status date doi overleaf github",
+        "researchers": "name initials role orcid phone",
+    }
+    if not isinstance(data, dict) or not any(name in data for name in sections):
+        raise ValueError("Expected projects, papers or researchers in the members file.")
+    out = fields(data, "updated admin_email")
+    for section, names in sections.items():
+        out[section] = []
+        for row in records(data, section):
+            item = fields(row, names)
+            if section in ("projects", "papers"):
+                item["links"] = [fields(link, "label url") for link in records(row, "links")]
+            if section in ("projects", "researchers"):
+                key = "people" if section == "projects" else "affiliations"
+                values = row.get(key) or []
+                if not isinstance(values, list) or not all(isinstance(v, str) for v in values):
+                    raise ValueError(f"Expected a list of names for '{key}'.")
+                item[key] = values
+            if section == "researchers":
+                if row.get("email_visible") is True:
+                    item.update(fields(row, "email"))
+                item["secondary_emails"] = [
+                    fields(email, "address") for email in records(row, "secondary_emails")
+                    if email.get("visible") is True and email.get("address")
+                ]
+            out[section].append(item)
     if not out.get("updated"):
         out["updated"] = datetime.date.today().isoformat()
     return out
@@ -70,9 +105,6 @@ def lock(src: str, password: str) -> dict:
     from cryptography.hazmat.primitives.ciphers.aead import AESGCM
     with open(src, encoding="utf-8") as f:
         data = yaml.safe_load(f) or {}
-    for key in ("projects", "papers", "researchers"):
-        if not isinstance(data.get(key, []), list):
-            sys.exit(f"'{key}' in {src} must be a list.")
     data = clean(data)
     plain = json.dumps(data, ensure_ascii=False, default=jsonable).encode("utf-8")
     salt, iv = secrets.token_bytes(16), secrets.token_bytes(12)
@@ -134,21 +166,25 @@ def main():
 
     if not a.source:
         ap.error("give the path to your private members file, or use --generate / --check")
-    src = os.path.abspath(os.path.expanduser(a.source))
-    if src.startswith(REPO + os.sep):
+    src = Path(a.source).expanduser().resolve()
+    dest = Path(a.out).expanduser().absolute()
+    if src.is_relative_to(REPO):
         sys.exit("Keep the private members file OUTSIDE the website folder, so it can never be committed.")
+    if src == dest.resolve():
+        sys.exit("Choose a vault output separate from the private members file.")
     pw = ask(True)
     if not strength_ok(pw):
-        print("Warning: use at least 16 characters (try --generate). The locked file is public, so a weak\n"
-              "password can be guessed offline.", file=sys.stderr)
-        if not a.password_env and input("Use it anyway? [y/N] ").strip().lower() != "y":
-            sys.exit("Nothing was changed.")
-    vault = lock(src, pw)
-    os.makedirs(os.path.dirname(a.out), exist_ok=True)
-    with open(a.out, "w", encoding="utf-8") as f:
-        json.dump(vault, f, indent=1)
-        f.write("\n")
-    assert unlock(vault, pw)  # round-trip check
+        sys.exit("Use at least 16 characters with 8 distinct characters, or try --generate.")
+    try:
+        vault = lock(src, pw)
+    except ValueError as error:
+        sys.exit(str(error))
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=dest.parent, prefix=".vault-") as directory:
+        candidate = Path(directory) / "vault.json"
+        candidate.write_text(json.dumps(vault, indent=1) + "\n", encoding="utf-8")
+        unlock(json.loads(candidate.read_text(encoding="utf-8")), pw)
+        os.replace(candidate, dest)
     print(f"Locked {src}\n   -> {os.path.relpath(a.out, REPO)}\nCommit and push assets/members/vault.json to publish it.")
 
 

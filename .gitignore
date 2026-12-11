@@ -10,3 +10,7 @@ Gemfile.lock
 members.yml
 *members-private*
 *.private.yml
+
+# Local design reference
+/AIMEB_Visual_Website_Blueprint*.pdf
+__pycache__/

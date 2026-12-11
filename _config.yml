@@ -76,3 +76,8 @@ exclude:
   - Makefile
   - scripts
   - vendor
+  - "AIMEB_Visual_Website_Blueprint*.pdf"
+  - "members.yml"
+  - "*/members.yml"
+  - "*members-private*"
+  - "*.private.yml"

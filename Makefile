@@ -23,6 +23,7 @@ build:
 	JEKYLL_ENV=production bundle exec jekyll build
 
 check: build
+	python3 -B -m unittest discover -s scripts/members
 	bundle exec htmlproofer ./_site --disable-external --ignore-urls "/^mailto:/"
 
 clean:
