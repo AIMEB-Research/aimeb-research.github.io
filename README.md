@@ -36,6 +36,8 @@ GitHub Actions runs the same check on pushes to `main` and on pull requests. Pag
 
 Follow the examples in the data files. Use approved public descriptions, label the status of work in progress, and distinguish members’ earlier work with `origin: prior`. Give outputs a quoted date, themes and a public source. Programme pages cover the question, approach, evidence, people and outputs.
 
+The homepage pairs a ray-traced image with a downloadable GLB of the same MOF-5 fragment. Both use the IRMOF-1 crystal coordinates reported by Eddaoudi et al. Hydrogen atoms are omitted and the outer linkers are cropped at carboxylate groups. [Coordinate file](https://github.com/iRASPA/RASPA2/blob/fd2398c807e0e0ec4d73c6dd9333539ffb11e98e/structures/mofs/cif/IRMOF-1.cif) · [Paper](https://doi.org/10.1126/science.1067208)
+
 ## Members area
 
 The public repository holds an encrypted vault at `assets/members/vault.json`. Members use a shared lab password to decrypt it in their browser. Keep the password and the private YAML source outside the checkout.

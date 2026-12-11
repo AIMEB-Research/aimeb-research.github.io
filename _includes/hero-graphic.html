@@ -1,80 +1,8 @@
-<figure class="hero-figure">
-  <figcaption>Separating CO₂ from nitrogen</figcaption>
-  <fieldset class="pore-controls">
-    <legend class="sr-only">Adsorption cycle stage</legend>
-    <label><input class="sr-only" type="radio" name="pore-stage" value="capture" checked><span>Capture</span></label>
-    <label><input class="sr-only" type="radio" name="pore-stage" value="release"><span>Release</span></label>
-  </fieldset>
-  <svg class="pore-diagram" viewBox="0 0 460 130" aria-hidden="true" focusable="false">
-    <defs>
-      <g id="co2-molecule" fill="#f1bc89" stroke="var(--hero-bg)" stroke-width="1.2">
-        <circle cx="-8" r="5.6"/><circle r="4.6" fill="#f6ebe0"/><circle cx="8" r="5.6"/>
-      </g>
-      <g id="n2-molecule" fill="var(--hero-accent)" stroke="var(--hero-bg)" stroke-width="1.2">
-        <circle cx="-4" r="5.4"/><circle cx="4" r="5.4"/>
-      </g>
-      <pattern id="solid-hatching" width="8" height="8" patternUnits="userSpaceOnUse">
-        <path d="M-2 2 2 -2 M0 8 8 0 M6 10 10 6" fill="none" stroke="var(--hero-accent)" stroke-opacity=".32"/>
-      </pattern>
-      <g id="flow-arrow" fill="none" stroke="var(--hero-muted)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M0 0h32m-7 -5 7 5 -7 5"/>
-      </g>
-    </defs>
-
-    <!-- Cross-section of one pore. The hatched regions are solid. -->
-    <g fill="url(#solid-hatching)" stroke="var(--hero-accent)" stroke-width="1.5">
-      <path d="M135 14H323V34Q300 42 277 34T231 34T184 34T135 36Z"/>
-      <path d="M135 95Q159 87 182 95T229 95T276 95T323 94V116H135Z"/>
-    </g>
-    <g class="capture-stage">
-      <!-- Gas feed. Each formula labels the adjacent molecule. -->
-      <use href="#co2-molecule" transform="translate(22 46) rotate(-12)"/>
-      <use href="#n2-molecule" transform="translate(22 84) rotate(20)"/>
-      <g fill="var(--hero-fg)" font-size="18">
-        <text x="44" y="52">CO₂</text>
-        <text x="44" y="90">N₂</text>
-      </g>
-      <use href="#flow-arrow" x="86" y="65"/>
-      <use href="#co2-molecule" transform="translate(158 36) rotate(-7)"/>
-      <use href="#co2-molecule" transform="translate(215 45) rotate(-6)"/>
-      <use href="#co2-molecule" transform="translate(292 43) rotate(8)"/>
-      <use href="#co2-molecule" transform="translate(185 89) rotate(12)"/>
-      <use href="#co2-molecule" transform="translate(257 82) rotate(1)"/>
-      <use href="#n2-molecule" transform="translate(208 68) rotate(-18)"/>
-      <use href="#n2-molecule" transform="translate(281 63) rotate(15)"/>
-
-      <use href="#flow-arrow" x="337" y="65"/>
-      <use href="#n2-molecule" transform="translate(394 47) rotate(-25)"/>
-      <use href="#n2-molecule" transform="translate(432 65) rotate(12)"/>
-      <use href="#n2-molecule" transform="translate(397 86) rotate(29)"/>
-    </g>
-    <g class="release-stage">
-      <use href="#co2-molecule" transform="translate(22 43) rotate(-16)"/>
-      <use href="#co2-molecule" transform="translate(57 65) rotate(18)"/>
-      <use href="#co2-molecule" transform="translate(25 86) rotate(6)"/>
-      <use href="#flow-arrow" transform="translate(118 65) rotate(180)"/>
-
-      <use href="#co2-molecule" transform="translate(159 58) rotate(-21)"/>
-      <use href="#co2-molecule" transform="translate(204 66) rotate(19)"/>
-      <use href="#co2-molecule" transform="translate(252 51) rotate(-34)"/>
-      <use href="#co2-molecule" transform="translate(287 77) rotate(28)"/>
-      <use href="#co2-molecule" transform="translate(185 89) rotate(12)"/>
-
-      <!-- A shut valve isolates the nitrogen outlet during evacuation. -->
-      <g stroke="var(--hero-muted)" stroke-width="1.8">
-        <path d="M337 65h30m30 0h33m-47 -1V42m-9 0h18" fill="none"/>
-        <path d="M367 55l30 20V55l-30 20Z" fill="var(--hero-muted)"/>
-      </g>
-    </g>
-  </svg>
-  <div class="pore-labels" aria-hidden="true">
-    <span class="capture-stage">Gas mixture</span><span class="release-stage">CO₂-rich gas</span>
-    <span>Adsorbent pore</span>
-    <span class="capture-stage">N₂-rich gas</span><span class="release-stage">Outlet closed</span>
-  </div>
-  <div class="pore-note">
-    <p class="capture-stage">The pore walls retain CO₂ more strongly than N₂. Nitrogen-rich gas leaves the material.</p>
-    <p class="release-stage">Lowering the pressure releases CO₂ from the pore walls. CO₂-rich gas is drawn out from the feed end.</p>
-    <a href="https://www.sciencedirect.com/science/article/pii/S138589472205029X">CALF-20 separation study</a>
-  </div>
+<figure class="crystal">
+  <img src="{{ '/assets/img/mof-5.webp' | relative_url }}" width="960" height="622"
+       alt="Ball-and-stick model of MOF-5 showing two open pores between zinc clusters and organic linkers.">
+  <figcaption>
+    <span><a href="https://doi.org/10.1126/science.1067208">MOF-5</a> · Zinc terephthalate</span>
+    <a href="{{ '/assets/models/mof-5.glb' | relative_url }}" download aria-label="Download the MOF-5 3D model (GLB)">3D model ↓</a>
+  </figcaption>
 </figure>
