@@ -6,3 +6,7 @@ vendor/
 .bundle/
 Gemfile.lock
 .DS_Store
+# Members-area private data must never be committed (only assets/members/vault.json is published)
+members.yml
+*members-private*
+*.private.yml

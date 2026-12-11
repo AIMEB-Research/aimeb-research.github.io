@@ -1,0 +1,54 @@
+---
+layout: members
+title: Log In – Members Area
+heading: Log In
+lede: The members area holds AIMEB's current projects, papers in progress, and lab contacts. It is locked with the lab password.
+members: signin
+noindex: true
+sitemap: false
+body_class: members
+---
+<div class="members-signin">
+  <section class="side-card signin-card" aria-labelledby="signin-title">
+    <h2 id="signin-title" class="h3">Lab Password</h2>
+    <div class="signin-done" data-signed-in hidden>
+      <p>You're signed in on this device.</p>
+      <p class="actions"><a class="btn" href="{{ '/members/home/' | relative_url }}">Go to the Members Area</a> <button type="button" class="btn btn-ghost-dark" data-signout>Sign Out</button></p>
+    </div>
+    <form class="form-stack" data-signin-form autocomplete="on">
+      <input class="sr-only" type="text" name="username" value="AIMEB members" autocomplete="username" readonly tabindex="-1" aria-hidden="true">
+      <label for="members-password">Password</label>
+      <input id="members-password" name="password" type="password" autocomplete="current-password" required>
+      <label class="check"><input type="checkbox" name="remember"> Keep me signed in on this device</label>
+      <button class="btn" type="submit">Log In</button>
+      <p class="form-msg" data-signin-msg role="alert"></p>
+    </form>
+    <p class="small muted">Use a private device for “Keep me signed in”. On shared computers, leave it unticked: you'll be signed out when you close the tab.</p>
+  </section>
+
+  <section class="side-card" id="request-access" aria-labelledby="request-title">
+    <h2 id="request-title" class="h3">Request Access</h2>
+    <p>Members and invited collaborators can request the lab password. Requests from an authorised address ({% for d in site.members_authorised_domains %}@{{ d }}{% unless forloop.last %}, {% endunless %}{% endfor %}) or from a listed lab member are approved by the administrator, who sends the password privately.</p>
+    <form class="form-stack" data-request-form data-domains="{{ site.members_authorised_domains | join: ' ' }}">
+      <label for="rq-name">Full name</label>
+      <input id="rq-name" name="name" required autocomplete="name">
+      <label for="rq-email">Email</label>
+      <input id="rq-email" name="email" type="email" required autocomplete="email">
+      <p class="form-hint" data-domain-hint aria-live="polite"></p>
+      <label for="rq-aff">Affiliation</label>
+      <input id="rq-aff" name="affiliation" autocomplete="organization">
+      <label for="rq-orcid">ORCID iD (optional)</label>
+      <input id="rq-orcid" name="orcid" inputmode="numeric" placeholder="0000-0000-0000-0000">
+      <label for="rq-why">Reason for access</label>
+      <textarea id="rq-why" name="reason" rows="3"></textarea>
+      <button class="btn" type="submit">Send Request by Email</button>
+    </form>
+  </section>
+
+  <section class="side-card" id="recovery" aria-labelledby="recovery-title">
+    <h2 id="recovery-title" class="h3">Forgotten the Password?</h2>
+    <p>Ask the administrator to send it again. Write from the email address the lab has on record for you, so they can confirm it's you.</p>
+    <p><a class="btn btn-ghost-dark" data-recovery-link href="mailto:{{ site.members_admin_email | default: site.contact_email }}?subject=AIMEB%20members%3A%20password%20reminder">Email the Administrator</a></p>
+    <p class="small muted">If you think the password has been shared with someone who shouldn't have it, say so in your email: the administrator will change it for everyone.</p>
+  </section>
+</div>

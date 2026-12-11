@@ -82,7 +82,95 @@
     });
   }
 
+  /* ---------- Accessibility panel ----------
+     Text size, theme, colour vision, and motion. Saved in this browser only
+     (localStorage); applied to <html> as data-size / data-theme / data-cvd /
+     data-motion. The <head> script applies saved settings before first paint. */
+  var A11Y_KEY = 'aimeb-a11y';
+  function a11yLoad() { try { return JSON.parse(localStorage.getItem(A11Y_KEY) || '{}'); } catch (e) { return {}; } }
+  function a11ySave(p) { try { localStorage.setItem(A11Y_KEY, JSON.stringify(p)); return true; } catch (e) { return false; } }
+  function a11yApply(p) {
+    var d = document.documentElement;
+    var t = p.theme || 'light';
+    if (t === 'system') t = (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    d.setAttribute('data-theme', t);
+    ['size', 'cvd', 'motion'].forEach(function (k) {
+      if (p[k]) d.setAttribute('data-' + k, p[k]); else d.removeAttribute('data-' + k);
+    });
+  }
+  function setupA11y() {
+    var panel = document.getElementById('a11y-panel');
+    var form = panel && panel.querySelector('[data-a11y-form]');
+    var toggles = document.querySelectorAll('.a11y-toggle');
+    if (!panel || !form) return;
+    var saved = panel.querySelector('.a11y-saved');
+    var prefs = a11yLoad();
+    function sync() {
+      ['size', 'theme', 'cvd', 'motion'].forEach(function (k) {
+        var v = prefs[k] || (k === 'theme' ? 'light' : '');
+        form.querySelectorAll('input[name="' + k + '"]').forEach(function (i) { i.checked = i.value === v; });
+      });
+    }
+    function open(btn) {
+      panel.hidden = false;
+      toggles.forEach(function (t) { t.setAttribute('aria-expanded', 'true'); });
+      panel._opener = btn;
+      var first = form.querySelector('input:checked') || form.querySelector('input');
+      if (first) first.focus();
+    }
+    function close() {
+      panel.hidden = true;
+      toggles.forEach(function (t) { t.setAttribute('aria-expanded', 'false'); });
+      if (panel._opener) panel._opener.focus();
+    }
+    toggles.forEach(function (t) {
+      t.addEventListener('click', function (e) {
+        e.stopPropagation();
+        if (panel.hidden) open(t); else close();
+      });
+    });
+    panel.querySelector('[data-a11y-close]').addEventListener('click', close);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) close(); });
+    document.addEventListener('click', function (e) {
+      if (!panel.hidden && !panel.contains(e.target) && !e.target.closest('.a11y-toggle')) close();
+    });
+    form.addEventListener('change', function (e) {
+      if (!e.target.name) return;
+      prefs[e.target.name] = e.target.value;
+      a11yApply(prefs);
+      saved.textContent = a11ySave(prefs) ? 'Saved on this device.' : 'Applied (this browser blocks saving).';
+      if (typeof fitJustify === 'function') setTimeout(fitJustify, 50);
+    });
+    panel.querySelector('[data-a11y-reset]').addEventListener('click', function () {
+      prefs = {};
+      a11ySave(prefs); a11yApply(prefs); sync();
+      saved.textContent = 'Back to defaults.';
+      if (typeof fitJustify === 'function') setTimeout(fitJustify, 50);
+    });
+    if (window.matchMedia) {
+      var mq = matchMedia('(prefers-color-scheme: dark)');
+      var onChange = function () { if ((prefs.theme || 'light') === 'system') a11yApply(prefs); };
+      if (mq.addEventListener) mq.addEventListener('change', onChange); else if (mq.addListener) mq.addListener(onChange);
+    }
+    sync();
+  }
+
+  /* "Log in" reads "Members" when this browser is signed in to the members area. */
+  function setupLoginLink() {
+    var signedIn = false;
+    try { signedIn = !!(sessionStorage.getItem('aimeb-members-key') || localStorage.getItem('aimeb-members-key')); } catch (e) {}
+    if (!signedIn) return;
+    document.querySelectorAll('[data-login-link]').forEach(function (a) {
+      a.textContent = 'Members';
+      a.setAttribute('href', document.body.getAttribute('data-home') || a.getAttribute('href').replace(/\/?$/, '/') + 'home/');
+    });
+  }
+
+  window.fitJustify = fitJustify;
+
   ready(function () {
+    setupA11y();
+    setupLoginLink();
     fitJustify();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitJustify);
     var fitTimer;

@@ -20,6 +20,12 @@ locale: en_GB
 contact_email: contact@aimeb.org
 location: Coordinated from Cambridge, UK
 
+# Members area (password-locked pages, see README → Members area).
+# Access requests, password recovery, and profile changes are emailed here.
+members_admin_email: ujaira02@gmail.com
+# Email domains treated as authorised when someone requests access.
+members_authorised_domains: [cam.ac.uk, aimeb.org]
+
 github_org: https://github.com/AIMEB-Research
 # Add when available, e.g. https://zenodo.org/communities/aimeb
 zenodo_community: ""
