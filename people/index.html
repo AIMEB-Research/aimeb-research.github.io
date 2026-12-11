@@ -1,49 +1,80 @@
 ---
 title: People
 heading: People
-description: AIMEB members and external collaborators, with their affiliations, research interests and ORCID profiles.
+description: AIMEB members and external collaborators, with their affiliations, research interests and papers.
 body_class: people
 ---
 {% include public-programmes.html %}
+{% assign outputs_by_date = site.data.outputs | sort: "date" | reverse %}
 <section class="section page-end">
   <div class="wrap">
-    {% comment %} A filter button appears for each group that has at least one profile. {% endcomment %}
-    <div class="filter-chips people-filter" role="group" aria-label="Filter people">
-      <button type="button" data-group="all" aria-pressed="true">All</button>
-      {% assign group_ids = "leadership,member,external" | split: "," %}
-      {% assign group_names = "Leadership,Members,External collaborators" | split: "," %}
-      {% for g in group_ids %}{% assign in_group = site.data.people | where_exp: "person", "person.groups contains g" %}{% if in_group.size > 0 %}
-      <button type="button" data-group="{{ g }}" aria-pressed="false">{{ group_names[forloop.index0] }}</button>
-      {% endif %}{% endfor %}
-    </div>
-
-    <ul class="rows">
+    <ul class="people-grid">
       {% for person in site.data.people %}
-      <li class="row person" id="{{ person.initials | downcase }}" data-groups="{{ person.groups | join: ' ' }}">
+      {% assign key = person.initials | downcase %}
+      {% capture role_line %}{% if person.role and person.role != "" %}{{ person.role }}{% if person.groups contains 'external' %} · External collaborator{% endif %}{% else %}{% for g in person.groups %}{{ site.data.labels.group[g] }}{% unless forloop.last %} · {% endunless %}{% endfor %}{% endif %}{% endcapture %}
+      {% assign papers = "" | split: "" %}
+      {% if person.cited_as and person.cited_as != "" %}{% assign needle = person.cited_as | prepend: ", " | append: "," %}{% for o in outputs_by_date %}{% assign names = o.authors | prepend: ", " | append: "," %}{% if names contains needle %}{% assign papers = papers | push: o %}{% endif %}{% endfor %}{% endif %}
+      {% assign person_areas = "" | split: "" %}
+      {% for pl in site.data.pillars %}{% assign hits = papers | where_exp: "o", "o.pillars contains pl.id" %}{% if hits.size > 0 %}{% assign person_areas = person_areas | push: pl %}{% endif %}{% endfor %}
+      {% capture portrait %}<div class="portrait">{% if person.photo and person.photo != "" %}<img src="{{ person.photo | relative_url }}" alt="" width="400" height="400" loading="lazy">{% else %}<span aria-hidden="true">{{ person.initials }}</span>{% endif %}</div>{% endcapture %}
+      <li class="person-card" id="{{ key }}" data-groups="{{ person.groups | join: ' ' }}">
+        {{ portrait }}
         <div>
-          {% if person.photo and person.photo != "" %}<img class="avatar" src="{{ person.photo | relative_url }}" alt="" width="64" height="64" loading="lazy">{% endif %}
-          <h2 class="h3">{{ person.name }}</h2>
-          {% capture group_labels %}{% for g in person.groups %}{{ site.data.labels.group[g] }}{% unless forloop.last %} · {% endunless %}{% endfor %}{% endcapture %}
-          <p class="role">{% if person.role and person.role != "" %}{{ person.role }}{% if person.groups contains 'external' %} · External collaborator{% endif %}{% else %}{{ group_labels | strip }}{% endif %}</p>
+          <h2 class="person-name"><button type="button" class="person-open" aria-haspopup="dialog">{{ person.name }}</button></h2>
+          <p class="role">{{ role_line | strip }}</p>
+          {% if person.affiliations.size > 0 %}<p class="person-affiliation">{{ person.affiliations | first }}</p>{% endif %}
+          {% if person.expertise.size > 0 %}<p class="person-interests">{{ person.expertise | join: " · " }}</p>{% endif %}
         </div>
-        <div>
-          {% if person.affiliations.size > 0 %}<p class="affiliations">{% for a in person.affiliations %}<span>{{ a }}</span>{% endfor %}</p>{% endif %}
-          {% if person.location and person.location != "" %}<p class="meta">{{ person.location }}</p>{% endif %}
-        </div>
-        <div>
-          {% if person.expertise.size > 0 %}<p class="expertise">{{ person.expertise | join: " · " }}</p>{% endif %}
-          {% assign paper_count = 0 %}
-          {% if person.cited_as and person.cited_as != "" %}{% assign needle = person.cited_as | prepend: ", " | append: "," %}{% for o in site.data.outputs %}{% assign names = o.authors | prepend: ", " | append: "," %}{% if names contains needle %}{% assign paper_count = paper_count | plus: 1 %}{% endif %}{% endfor %}{% endif %}
-          <p class="person-links">
-            {% if paper_count > 0 %}<a href="{{ '/outputs/' | relative_url }}?q={{ person.cited_as | url_encode }}">{{ paper_count }} {% if paper_count == 1 %}paper{% else %}papers{% endif %}</a>{% endif %}
-            {% if person.orcid and person.orcid != "" %}<a href="https://orcid.org/{{ person.orcid }}">ORCID</a>{% endif %}
-            {% if person.website and person.website != "" %}<a href="{{ person.website }}">Website</a>{% endif %}
-            {% for slug in person.programmes %}{% for p in public_programmes %}{% if p.slug == slug %}<a href="{{ p.url | relative_url }}">{{ p.acronym }}</a>{% endif %}{% endfor %}{% endfor %}
-          </p>
-        </div>
+        <dialog class="profile" aria-labelledby="profile-{{ key }}-name">
+          <div class="profile-body">
+            <button type="button" class="profile-close" data-profile-close aria-label="Close profile">×</button>
+            <div class="profile-head">
+              {{ portrait }}
+              <div>
+                <h2 class="profile-name" id="profile-{{ key }}-name">{{ person.name }}</h2>
+                <p class="role">{{ role_line | strip }}</p>
+                {% if person.location and person.location != "" %}<p class="meta">{{ person.location }}</p>{% endif %}
+              </div>
+            </div>
+            <dl class="profile-facts">
+              {% if person.bio and person.bio != "" %}
+              <dt>About</dt>
+              <dd>{{ person.bio | markdownify }}</dd>
+              {% endif %}
+              {% if person.affiliations.size > 0 %}
+              <dt>{% if person.affiliations.size == 1 %}Affiliation{% else %}Affiliations{% endif %}</dt>
+              <dd><ul class="plain">{% for a in person.affiliations %}<li>{{ a }}</li>{% endfor %}</ul></dd>
+              {% endif %}
+              {% if person.expertise.size > 0 %}
+              <dt>Interests</dt>
+              <dd>{{ person.expertise | join: " · " }}</dd>
+              {% endif %}
+              {% if person_areas.size > 0 %}
+              <dt>Research areas</dt>
+              <dd><ul class="plain">{% for pl in person_areas %}<li><a href="{{ '/research/' | relative_url }}#pillar-{{ pl.id }}">{{ pl.title }}</a></li>{% endfor %}</ul></dd>
+              {% endif %}
+              {% if papers.size > 0 %}
+              <dt>{% if papers.size > 3 %}Recent papers{% else %}Papers{% endif %}</dt>
+              <dd>
+                <ul class="plain">
+                  {% for o in papers limit: 3 %}
+                  <li>{% if o.doi and o.doi != "" %}<a href="https://doi.org/{{ o.doi }}">{{ o.title }}</a>{% elsif o.url and o.url != "" %}<a href="{{ o.url }}">{{ o.title }}</a>{% else %}{{ o.title }}{% endif %} <span class="meta">{{ o.venue | split: "," | first }}, {{ o.year }}</span></li>
+                  {% endfor %}
+                </ul>
+                {% if papers.size > 3 %}<a class="more" href="{{ '/outputs/' | relative_url }}?q={{ person.cited_as | url_encode }}">All {{ papers.size }} papers</a>{% endif %}
+              </dd>
+              {% endif %}
+              {% capture links %}{% if person.orcid and person.orcid != "" %}<a href="https://orcid.org/{{ person.orcid }}">ORCID</a>{% endif %}{% if person.website and person.website != "" %}<a href="{{ person.website }}">Website</a>{% endif %}{% for slug in person.programmes %}{% for p in public_programmes %}{% if p.slug == slug %}<a href="{{ p.url | relative_url }}">{{ p.acronym }}</a>{% endif %}{% endfor %}{% endfor %}{% endcapture %}
+              {% assign links = links | strip %}
+              {% if links != "" %}
+              <dt>Links</dt>
+              <dd class="profile-links">{{ links }}</dd>
+              {% endif %}
+            </dl>
+          </div>
+        </dialog>
       </li>
       {% endfor %}
     </ul>
-    <p class="empty-state" data-empty hidden>No profiles in this group yet.</p>
   </div>
 </section>

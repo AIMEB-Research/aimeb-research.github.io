@@ -15,6 +15,35 @@ body_class: home
   </div>
 </section>
 
+{% assign featured = site.data.outputs | where: "featured", true | first %}
+{% if featured %}
+{% capture featured_url %}{% if featured.doi and featured.doi != "" %}https://doi.org/{{ featured.doi }}{% else %}{{ featured.url }}{% endif %}{% endcapture %}
+{% assign featured_area = site.data.pillars | where: "id", featured.pillars[0] | first %}
+<section class="wrap feature" aria-labelledby="featured-title">
+  <div class="section-head">
+    <h2 id="featured-title">Featured paper</h2>
+  </div>
+  <div class="feature-grid">
+    {% if featured.figure %}
+    <figure class="feature-figure">
+      <a href="{{ featured_url }}"><img src="{{ featured.figure.src | relative_url }}" width="{{ featured.figure.width }}" height="{{ featured.figure.height }}" alt="{{ featured.figure.alt | escape }}"></a>
+      <figcaption>{{ featured.figure.caption }} <span class="credit">{{ featured.figure.credit }}. <a href="{{ featured.figure.licence_url }}">{{ featured.figure.licence }}</a>.</span></figcaption>
+    </figure>
+    {% endif %}
+    <div class="feature-text">
+      <h3 class="feature-title"><a href="{{ featured_url }}">{{ featured.title }}</a></h3>
+      <p class="meta">{{ featured.authors }}</p>
+      <p class="meta">{{ featured.venue }} · {{ featured.year }}{% if featured.origin == 'prior' %} · Prior member work{% endif %}</p>
+      <p class="feature-summary">{{ featured.summary }}</p>
+      <p class="feature-links">
+        <a class="more" href="{{ featured_url }}">Read the paper <span aria-hidden="true">→</span></a>
+        {% if featured_area %}<a class="more" href="{{ '/research/' | relative_url }}#pillar-{{ featured_area.id }}">{{ featured_area.title }} <span aria-hidden="true">→</span></a>{% endif %}
+      </p>
+    </div>
+  </div>
+</section>
+{% endif %}
+
 <div class="wrap home-index">
   <section aria-labelledby="projects-title">
     <div class="section-head">

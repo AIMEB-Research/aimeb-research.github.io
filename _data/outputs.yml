@@ -12,6 +12,9 @@
 # themes: short lowercase key terms; each becomes a clickable tag and is searchable.
 # pillars: ids from _data/pillars.yml; the paper is then listed under those
 #         research areas on /research/.
+# featured: true on one entry shows it on the landing page, with its `summary`
+#         (a few sentences on the finding and its use, agreed with the authors) and
+#         its `figure` (src, width, height, alt, caption, credit, licence, licence_url).
 #
 # Template:
 # - type: preprint
@@ -92,6 +95,22 @@
   themes: [anomaly detection, unsupervised learning, discovery, databases]
   pillars: ["01", "06"]
   doi: 10.1039/D5SC06431G
+  featured: true
+  summary: >-
+    CHEM-AD is an unsupervised pipeline that finds unusual metal–organic frameworks. An autoencoder
+    learns what typical frameworks look like from 81 descriptors and scores each structure by how
+    poorly it is reconstructed. Of 26,025 database entries it flags 488, which range from plausible
+    frameworks with unusual topology to likely structural artefacts. It serves both discovery and
+    database curation, and runs in under six minutes on a standard CPU.
+  figure:
+    src: /assets/img/research/anomalous-frameworks.webp
+    width: 738
+    height: 407
+    alt: Ten crystal structures in two rows, each labelled with its rank, surface area and pore diameters.
+    caption: The ten highest-scoring anomalies, each drawn as one unit cell.
+    credit: Fig. 6 of the paper
+    licence: CC BY 3.0
+    licence_url: https://creativecommons.org/licenses/by/3.0/
 
 - type: publication
   title: The structuring of porous reticular materials for energy applications at industrial scales

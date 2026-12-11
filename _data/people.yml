@@ -7,7 +7,8 @@
 #          People page use these)
 # role:    optional; if empty, the group names are shown instead
 # photo:   optional, path under /assets/img/people/ (square, ≥ 400 px); profiles
-#          without one show no picture
+#          without one show the person's initials
+# bio:     optional; shown in the profile that opens from the person's card
 # Fields left empty are simply not shown. Affiliations and ORCID iDs below are
 # as given on the members' published papers – each person should confirm theirs.
 #
@@ -27,6 +28,8 @@
 #   website: https://...
 #   programmes: [mcfd]        # file names from _programmes/
 #   photo: /assets/img/people/firstname-lastname.jpg
+#   bio: >                    # two to four sentences, written or approved by the person;
+#     Text of the bio.        # shown in the profile that opens from their card
 
 - name: Dr Mehrdad Asgari
   cited_as: M. Asgari

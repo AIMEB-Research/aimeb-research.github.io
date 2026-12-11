@@ -65,33 +65,54 @@ body_class: research
             <h3>{{ pl.title }}</h3>
             <p class="area-focus">{{ pl.focus | default: pl.summary }}</p>
             {% if pl.expertise.size > 0 %}
-            <ul class="area-expertise">
+            <ul class="marked area-expertise">
               {% for item in pl.expertise %}<li>{{ item }}</li>
               {% endfor %}
             </ul>
             {% endif %}
-            {% if area_outputs.size > 0 %}
-            <details class="area-papers">
-              <summary>{{ area_outputs.size }} {% if area_outputs.size == 1 %}paper{% else %}papers{% endif %} by members</summary>
-              <ul class="plain">
-                {% for o in area_outputs %}
-                <li>{% if o.doi and o.doi != "" %}<a href="https://doi.org/{{ o.doi }}">{{ o.title }}</a>{% elsif o.url and o.url != "" %}<a href="{{ o.url }}">{{ o.title }}</a>{% else %}{{ o.title }}{% endif %} <span class="meta">{{ o.venue | split: "," | first }}, {{ o.year }}</span></li>
-                {% endfor %}
-              </ul>
-            </details>
-            {% endif %}
-            {% if area_projects.size > 0 %}
-            <p class="area-links">Current projects: {% for pr in area_projects %}<a href="#project-{{ pr.id }}">{{ pr.title }}</a>{% unless forloop.last %} · {% endunless %}{% endfor %}</p>
-            {% endif %}
             {% assign area_authors = area_outputs | map: "authors" | join: ", " | prepend: ", " | append: "," %}
             {% assign area_people = "" | split: "" %}
             {% for person in site.data.people %}{% if person.cited_as and person.cited_as != "" %}{% assign needle = person.cited_as | prepend: ", " | append: "," %}{% if area_authors contains needle %}{% assign area_people = area_people | push: person %}{% endif %}{% endif %}{% endfor %}
-            {% if area_people.size > 0 %}
-            <p class="area-links">Members: {% for person in area_people %}<a href="{{ '/people/' | relative_url }}#{{ person.initials | downcase }}">{{ person.name }}</a>{% unless forloop.last %} · {% endunless %}{% endfor %}</p>
+            {% assign area_programmes = "" | split: "" %}
+            {% for p in public_programmes %}{% if p.pillars contains pl.id %}{% assign area_programmes = area_programmes | push: p %}{% endif %}{% endfor %}
+            {% assign area_links = area_outputs.size | plus: area_projects.size | plus: area_people.size | plus: area_programmes.size %}
+            {% if area_links > 0 %}
+            <dl class="area-meta">
+              {% if area_outputs.size > 0 %}
+              <div>
+                <dt>Papers</dt>
+                <dd>
+                  <details class="area-papers">
+                    <summary>{{ area_outputs.size }} by members</summary>
+                    <ul class="plain">
+                      {% for o in area_outputs %}
+                      <li>{% if o.doi and o.doi != "" %}<a href="https://doi.org/{{ o.doi }}">{{ o.title }}</a>{% elsif o.url and o.url != "" %}<a href="{{ o.url }}">{{ o.title }}</a>{% else %}{{ o.title }}{% endif %} <span class="meta">{{ o.venue | split: "," | first }}, {{ o.year }}</span></li>
+                      {% endfor %}
+                    </ul>
+                  </details>
+                </dd>
+              </div>
+              {% endif %}
+              {% if area_projects.size > 0 %}
+              <div>
+                <dt>Projects</dt>
+                <dd><ul class="plain">{% for pr in area_projects %}<li><a href="#project-{{ pr.id }}">{{ pr.title }}</a></li>{% endfor %}</ul></dd>
+              </div>
+              {% endif %}
+              {% if area_people.size > 0 %}
+              <div>
+                <dt>Members</dt>
+                <dd><ul class="inline">{% for person in area_people %}<li><a href="{{ '/people/' | relative_url }}#{{ person.initials | downcase }}">{{ person.name }}</a></li>{% endfor %}</ul></dd>
+              </div>
+              {% endif %}
+              {% if area_programmes.size > 0 %}
+              <div>
+                <dt>Programmes</dt>
+                <dd><ul class="inline">{% for p in area_programmes %}<li><a href="{{ p.url | relative_url }}">{{ p.acronym }}</a></li>{% endfor %}</ul></dd>
+              </div>
+              {% endif %}
+            </dl>
             {% endif %}
-            {% assign linked = "" %}
-            {% for p in public_programmes %}{% if p.pillars contains pl.id %}{% capture linked %}{{ linked }}{% if linked != "" %} · {% endif %}<a href="{{ p.url | relative_url }}">{{ p.acronym }}</a>{% endcapture %}{% endif %}{% endfor %}
-            {% if linked != "" %}<p class="area-links">Programmes: {{ linked }}</p>{% endif %}
           </div>
           {% if pl.figure %}
           <figure class="area-figure">

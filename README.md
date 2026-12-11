@@ -28,8 +28,9 @@ GitHub Actions runs the same check on pushes to `main` and on pull requests. Pag
 | Figures for the research areas (the group's own or openly licensed, credited in `_data/pillars.yml`) | `assets/img/research/` |
 | Programme pages | `_programmes/*.md` (one file per programme) |
 | Public project descriptions | `_data/projects.yml` |
-| Consented profiles and affiliations | `_data/people.yml` |
-| Papers, software and datasets | `_data/outputs.yml` |
+| Consented profiles: affiliations, interests, photo and bio | `_data/people.yml` |
+| Fonts, colours, layout and components (shown at `/style/`) | `assets/css/main.css`, `_data/style.yml`, `style/index.html` |
+| Papers, software and datasets; `featured: true` puts one on the landing page | `_data/outputs.yml` |
 | News and events, newest first | `_data/news.yml` |
 | Collaboration themes and their status | `_data/collaborations.yml` |
 | Structures drawn in the homepage banner | `_data/structures.yml` |

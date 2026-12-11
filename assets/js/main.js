@@ -200,29 +200,43 @@
       });
     }
 
-    /* Single-choice filters (people, outputs) */
-    function singleFilter(barSel, itemSel, attr) {
-      var bar = document.querySelector(barSel);
-      if (!bar) return;
-      var items = document.querySelectorAll(itemSel);
-      var empty = document.querySelector('[data-empty]');
-      bar.addEventListener('click', function (e) {
-        var b = e.target.closest('button');
-        if (!b) return;
-        bar.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
-        b.setAttribute('aria-pressed', 'true');
-        var v = b.dataset[attr];
-        var shown = 0;
-        items.forEach(function (it) {
-          var have = (it.dataset[attr] || it.dataset[attr + 's'] || '').split(' ');
-          var ok = v === 'all' || have.indexOf(v) !== -1;
-          it.hidden = !ok;
-          if (ok) shown++;
+    /* People: a card opens that person's profile. The address keeps which one
+       is open, so a link such as /people/#ma opens it directly. */
+    var cards = document.querySelectorAll('.person-card');
+    if (cards.length) {
+      if (typeof HTMLDialogElement !== 'function') {
+        document.documentElement.classList.add('no-dialog');
+      } else {
+        var showProfile = function (card) {
+          var dialog = card.querySelector('dialog');
+          if (!dialog || dialog.open) return;
+          dialog.showModal();
+          dialog.scrollTop = 0;
+        };
+        cards.forEach(function (card) {
+          var dialog = card.querySelector('dialog');
+          var opener = card.querySelector('.person-open');
+          if (!dialog || !opener) return;
+          opener.addEventListener('click', function () {
+            showProfile(card);
+            history.replaceState(null, '', '#' + card.id);
+          });
+          dialog.addEventListener('click', function (event) {
+            if (event.target === dialog || event.target.closest('[data-profile-close]')) dialog.close();
+          });
+          dialog.addEventListener('close', function () {
+            if (location.hash === '#' + card.id) history.replaceState(null, '', location.pathname + location.search);
+            opener.focus({ preventScroll: true });
+          });
         });
-        if (empty) empty.hidden = shown !== 0;
-      });
+        var profileFromAddress = function () {
+          var card = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+          if (card && card.classList.contains('person-card')) showProfile(card);
+        };
+        profileFromAddress();
+        window.addEventListener('hashchange', profileFromAddress);
+      }
     }
-    singleFilter('.people-filter', '.person', 'group');
 
     /* Outputs catalogue: search + type filter + date sort, state kept in the URL */
     var cat = document.querySelector('[data-catalogue]');

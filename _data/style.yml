@@ -1,0 +1,33 @@
+# Colours shown in the style guide at /style/. The values themselves are read
+# from assets/css/main.css when the page loads; this file gives each token its
+# name and its use. fg/bg name the pair whose contrast the page reports.
+colours:
+  - group: Page
+    items:
+      - { token: --bg, name: Page, use: "Background of every page." }
+      - { token: --ink, name: Ink, use: "Headings and body text.", fg: --ink, bg: --bg }
+      - { token: --ink-2, name: "Ink, secondary", use: "Labels, metadata and supporting text.", fg: --ink-2, bg: --bg }
+      - { token: --accent, name: Accent, use: "Links, primary buttons and list markers. The only accent colour.", fg: --accent, bg: --bg }
+      - { token: --accent-soft, name: "Accent, soft", use: "Portrait placeholders and the focus ring of form fields.", fg: --ink, bg: --accent-soft }
+      - { token: --line, name: Hairline, use: "Rules between rows and sections." }
+      - { token: --line-strong, name: "Hairline, strong", use: "Borders of fields, badges and outline buttons." }
+  - group: Banner on the landing page
+    items:
+      - { token: --hero-bg, name: Banner, use: "Background of the banner. The same colour as the ink." }
+      - { token: --hero-fg, name: Banner text, use: "Title in the banner.", fg: --hero-fg, bg: --hero-bg }
+      - { token: --hero-muted, name: "Banner text, secondary", use: "Introductory text and the structure caption.", fg: --hero-muted, bg: --hero-bg }
+      - { token: --hero-accent, name: Banner accent, use: "Links in the banner.", fg: --hero-accent, bg: --hero-bg }
+  - group: Structure drawing in the banner
+    items:
+      - { token: --atom-metal, name: Metal, use: "Every metal atom.", fg: --atom-metal, bg: --hero-bg }
+      - { token: --atom-oxygen, name: Oxygen, use: "Oxygen atoms.", fg: --atom-oxygen, bg: --hero-bg }
+      - { token: --atom-nitrogen, name: Nitrogen, use: "Nitrogen atoms.", fg: --atom-nitrogen, bg: --hero-bg }
+      - { token: --atom-carbon, name: Carbon, use: "Carbon atoms and bonds.", fg: --atom-carbon, bg: --hero-bg }
+
+# Layout values: tokens in :root.
+layout:
+  - { token: --wrap, name: Page width, use: "The widest the content gets. Side margins are 1.25rem on phones and 2.5rem from 48rem up." }
+  - { token: --label, name: Label column, use: "Width of the left column of a row." }
+  - { token: --gap, name: Column gap, use: "Space between the columns of a row." }
+  - { token: --measure, name: Measure, use: "Longest line of running text." }
+  - { token: --radius, name: Corner radius, use: "Buttons, fields, figures and portraits." }

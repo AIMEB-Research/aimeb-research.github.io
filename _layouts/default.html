@@ -19,6 +19,7 @@
   <link rel="icon" href="{{ '/assets/img/favicon.svg' | relative_url }}" type="image/svg+xml">
   {% capture build_stamp %}{{ site.time | date: '%Y%m%d%H%M%S' }}{% endcapture %}
   <link rel="preload" href="{{ '/assets/fonts/inter-var.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ '/assets/fonts/aimeb-serif-var.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v={{ build_stamp }}">
   <script src="{{ '/assets/js/main.js' | relative_url }}?v={{ build_stamp }}"></script>
   {% if page.members %}<script src="{{ '/assets/js/members.js' | relative_url }}?v={{ build_stamp }}" defer></script>{% endif %}
