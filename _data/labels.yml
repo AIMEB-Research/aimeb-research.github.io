@@ -5,7 +5,7 @@ status:
   active: Active
   under-review: Under review
   published: Published
-  example: Example theme
+  example: Example
   exploring: Exploring
 output_type:
   publication: Publication
@@ -19,5 +19,5 @@ news_kind:
   announcement: Announcement
 group:
   leadership: Leadership
-  member: Research Member
-  external: External Collaborator
+  member: Research member
+  external: External collaborator

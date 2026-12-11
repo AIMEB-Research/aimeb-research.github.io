@@ -4,21 +4,42 @@ heading: Contact
 description: Research enquiries, collaboration proposals and AIMEB governance policies.
 body_class: contact
 ---
-<div class="wrap contact-body">
-  <p>For research and media enquiries, email <a href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a>.</p>
-  <p>For joint projects, see <a href="{{ '/collaborations/' | relative_url }}#propose">how to propose a collaboration</a>.</p>
-  <section class="prose" id="governance">
-    <h2>Governance and policies</h2>
-    <h3 id="independence">Independence</h3>
-    <p>AIMEB is independent. Members participate in a personal capacity. The affiliations on their profiles identify where they work. Institutional endorsement is stated explicitly when it applies.</p>
+<div class="wrap page-end">
+  <div class="rows">
+    <section class="row">
+      <h2 class="row-label">Enquiries</h2>
+      <div class="row-body">
+        <p>For research and media enquiries, email <a href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a>.</p>
+        <p>For joint projects, see <a href="{{ '/collaborations/' | relative_url }}#propose">how to propose a collaboration</a>.</p>
+      </div>
+    </section>
+  </div>
 
-    <h3 id="integrity">Research integrity</h3>
-    <p>We publish work approved for public release, credit contributors and link to code and data where available. The catalogue distinguishes preprints from peer-reviewed papers. Proposed programmes and example collaborations carry their own status labels.</p>
-
-    <h3 id="privacy">Privacy</h3>
-    <p>This website does not use cookies, analytics, or tracking. It is hosted on GitHub Pages, which may record standard technical information (such as IP addresses) in server logs for security purposes. If you email us, we use your details only to reply and do not share them.</p>
-
-    <h3 id="accessibility">Accessibility</h3>
-    <p>We aim for this site to meet WCAG 2.2 AA: responsive layout, sufficient colour contrast, text alternatives for graphics, keyboard navigation, and respect for reduced-motion settings. If something does not work for you, please <a href="mailto:{{ site.contact_email }}?subject=Accessibility">tell us</a>.</p>
-  </section>
+  <h2 class="spec-title" id="governance">Governance and policies</h2>
+  <div class="rows">
+    <section class="row" id="independence">
+      <h3 class="row-label">Independence</h3>
+      <div class="row-body">
+        <p>AIMEB is independent. Members participate in a personal capacity. The affiliations on their profiles identify where they work. Institutional endorsement is stated explicitly when it applies.</p>
+      </div>
+    </section>
+    <section class="row" id="integrity">
+      <h3 class="row-label">Research integrity</h3>
+      <div class="row-body">
+        <p>We publish work approved for public release, credit contributors and link to code and data where available. The catalogue distinguishes preprints from peer-reviewed papers. Proposed programmes and example collaborations carry their own status labels.</p>
+      </div>
+    </section>
+    <section class="row" id="privacy">
+      <h3 class="row-label">Privacy</h3>
+      <div class="row-body">
+        <p>This website does not use cookies, analytics, or tracking. It is hosted on GitHub Pages, which may record standard technical information (such as IP addresses) in server logs for security purposes. If you email us, we use your details only to reply and do not share them.</p>
+      </div>
+    </section>
+    <section class="row" id="accessibility">
+      <h3 class="row-label">Accessibility</h3>
+      <div class="row-body">
+        <p>We aim for this site to meet WCAG 2.2 AA: responsive layout, sufficient colour contrast, text alternatives for graphics, keyboard navigation, and respect for reduced-motion settings. Text size, contrast, colour-vision and motion options are under Accessibility at the foot of every page. If something does not work for you, please <a href="mailto:{{ site.contact_email }}?subject=Accessibility">tell us</a>.</p>
+      </div>
+    </section>
+  </div>
 </div>

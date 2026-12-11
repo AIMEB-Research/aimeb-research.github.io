@@ -6,7 +6,8 @@
 #          (external = collaborator, not a member; the filter buttons on the
 #          People page use these)
 # role:    optional; if empty, the group names are shown instead
-# photo:   optional, path under /assets/img/people/ (square, ≥ 400 px)
+# photo:   optional, path under /assets/img/people/ (square, ≥ 400 px); profiles
+#          without one show no picture
 # Fields left empty are simply not shown. Affiliations and ORCID iDs below are
 # as given on the members' published papers – each person should confirm theirs.
 #
@@ -19,7 +20,7 @@
 #     - Department, University
 #     - College, University
 #   location: City, Country
-#   expertise: [Topic One, Topic Two]
+#   expertise: [Topic one, Topic two]
 #   orcid: 0000-0000-0000-0000
 #   website: https://...
 #   programmes: [mcfd]        # file names from _programmes/
@@ -33,7 +34,7 @@
     - Department of Chemical Engineering and Biotechnology, University of Cambridge
     - Lucy Cavendish College, University of Cambridge
   location: Cambridge, UK
-  expertise: [Materials Discovery, Molecular Simulation, Scientific Machine Learning, Process Modelling]
+  expertise: [Materials discovery, Molecular simulation, Scientific machine learning, Process modelling]
   orcid: 0000-0002-5427-1610
   website: ""
   programmes: [mcfd, carbon-intel, qmat]
@@ -46,7 +47,7 @@
     - School of Chemical Engineering, University of Tehran
   location: Tehran, Iran
   # TODO: confirm – drafted from Shayan's published papers
-  expertise: [MOF Machine Learning, Descriptor Benchmarking, Adsorption, Materials Stability]
+  expertise: [MOF machine learning, Descriptor benchmarking, Adsorption, Materials stability]
   orcid: 0009-0001-5794-0314
   website: ""
   programmes: []
@@ -59,7 +60,7 @@
     - Centre for Scientific Computing, Department of Physics, University of Cambridge
     - Lucy Cavendish College, University of Cambridge
   location: Cambridge, UK
-  expertise: [Nuclear Fusion, Computational Fluid Dynamics, Plasma Physics, Scientific Computing, Artificial Intelligence]
+  expertise: [Nuclear fusion, Computational fluid dynamics, Plasma physics, Scientific computing, Artificial intelligence]
   orcid: 0009-0000-1417-6638
   website: ""
   programmes: []
@@ -73,7 +74,7 @@
     - Centre for Scientific Computing, Department of Physics, University of Cambridge
     - Lucy Cavendish College, University of Cambridge
   location: Cambridge, UK
-  expertise: [Majorana Physics, Quantum Computing, Scientific Computing, Artificial Intelligence]
+  expertise: [Majorana physics, Quantum computing, Scientific computing, Artificial intelligence]
   orcid: 0009-0005-5593-2993
   website: ""
   programmes: []
@@ -86,7 +87,7 @@
     - Department of Engineering, University of Cambridge
     - Lucy Cavendish College, University of Cambridge
   location: Cambridge, UK
-  expertise: [Artificial Intelligence, Materials, Engineering, Energy Technologies]
+  expertise: [Artificial intelligence, Materials, Engineering, Energy technologies]
   orcid: 0009-0003-3724-2775
   website: ""
   programmes: []

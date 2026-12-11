@@ -4,31 +4,39 @@ heading: Collaborations
 description: How to propose a research collaboration with AIMEB.
 body_class: collaborations
 ---
-<div class="wrap collaboration-body">
-  <section id="propose">
-    <h2>Propose a project</h2>
-    <p>Send a short note about your research question, the data available, where current methods fall short and how you would validate the result. A description of the data is enough for a first enquiry. Keep confidential material with your team.</p>
-    {% capture body %}Name and affiliation:%0D%0A%0D%0AResearch question:%0D%0A%0D%0AAvailable data:%0D%0A%0D%0ACurrent methods:%0D%0A%0D%0AProposed validation:%0D%0A{% endcapture %}
-    <a class="more" href="mailto:{{ site.contact_email }}?subject=Collaboration%20proposal&amp;body={{ body | strip | replace: ' ', '%20' }}">Email {{ site.contact_email }}</a>
-  </section>
-  <section>
-    <h2>Collaboration topics</h2>
-    <ul class="topic-list">
-      {% for theme in site.data.collaborations.themes %}
-      <li>
-        <h3>{{ theme.title }}</h3>
-        <span class="small muted">{{ site.data.labels.status[theme.status] }}</span>
-        <p>{{ theme.text }}</p>
-      </li>
-      {% endfor %}
-    </ul>
-  </section>
-  <section>
-    <h2>Project stages</h2>
-    <ol class="stages">
-      {% for step in site.data.collaborations.steps %}
-      <li>{{ step.text }}</li>
-      {% endfor %}
-    </ol>
-  </section>
+<div class="wrap page-end">
+  <div class="rows">
+    <section class="row" id="propose">
+      <h2 class="row-label">Propose a project</h2>
+      <div class="row-body">
+        <p>Send a short note about your research question, the data available, where current methods fall short and how you would validate the result. A description of the data is enough for a first enquiry. Keep confidential material with your team.</p>
+        {% capture body %}Name and affiliation:%0D%0A%0D%0AResearch question:%0D%0A%0D%0AAvailable data:%0D%0A%0D%0ACurrent methods:%0D%0A%0D%0AProposed validation:%0D%0A{% endcapture %}
+        <p><a href="mailto:{{ site.contact_email }}?subject=Collaboration%20proposal&amp;body={{ body | strip | replace: ' ', '%20' }}">Email {{ site.contact_email }}</a></p>
+      </div>
+    </section>
+    <section class="row">
+      <h2 class="row-label">Topics</h2>
+      <div class="row-body">
+        <ul class="topic-list">
+          {% for theme in site.data.collaborations.themes %}
+          <li>
+            <h3>{{ theme.title }}</h3>
+            <span class="badge badge-{{ theme.status }}">{{ site.data.labels.status[theme.status] }}</span>
+            <p>{{ theme.text }}</p>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </section>
+    <section class="row">
+      <h2 class="row-label">Process</h2>
+      <div class="row-body">
+        <ol class="stages">
+          {% for step in site.data.collaborations.steps %}
+          <li>{{ step.text }}</li>
+          {% endfor %}
+        </ol>
+      </div>
+    </section>
+  </div>
 </div>

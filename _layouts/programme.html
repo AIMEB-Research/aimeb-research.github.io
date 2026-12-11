@@ -4,66 +4,75 @@ layout: default
 {% assign p = page %}
 {% assign prog_name = p.slug | default: p.name %}
 {% assign papers = site.data.outputs | where: 'programme', prog_name %}
-<header class="wrap page-head">
-  <a class="more" href="{{ '/research/' | relative_url }}#programmes">← Research programmes</a>
-  <h1>{{ p.title }}{% if p.acronym != p.title %} ({{ p.acronym }}){% endif %}</h1>
-  {% if p.summary and p.summary != '' %}<p class="lede">{{ p.summary }}</p>{% endif %}
-  <p class="status-line"><span class="badge badge-{{ p.status }}">{{ site.data.labels.status[p.status] }}</span> {{ p.status_note }}</p>
+{% assign team = site.data.people | where_exp: 'person', 'person.programmes contains prog_name' %}
+<header class="page-head">
+  <div class="wrap">
+    <a class="crumb" href="{{ '/research/' | relative_url }}#programmes">← Research programmes</a>
+    <h1>{{ p.title }}</h1>
+    {% if p.summary and p.summary != '' %}<p class="lede">{{ p.summary }}</p>{% endif %}
+    <p class="status-line">{% if p.acronym != p.title %}<span>{{ p.acronym }}</span>{% endif %}<span class="badge badge-{{ p.status }}">{{ site.data.labels.status[p.status] }}</span> {{ p.status_note }}</p>
+  </div>
 </header>
-<div class="wrap prog-grid">
-  <div class="prog-main">
+<div class="wrap page-end">
+  <div class="rows">
     {% if p.question and p.question != '' %}
-    <section class="prog-block" id="question">
-      <h2>{{ p.question }}</h2>
-      <p>{{ p.why }}</p>
+    <section class="row" id="question">
+      <h2 class="row-label">Question</h2>
+      <div class="row-body">
+        <p class="lead">{{ p.question }}</p>
+        <p>{{ p.why }}</p>
+      </div>
     </section>
     {% endif %}
     {% if p.approach and p.approach != '' %}
-    <section class="prog-block" id="approach">
-      <h2>Approach</h2>
-      <p>{{ p.approach }}</p>
+    <section class="row" id="approach">
+      <h2 class="row-label">Approach</h2>
+      <div class="row-body">
+        <p>{{ p.approach }}</p>
+        {% if p.pathway.size > 0 %}<p>Modelling stages: {{ p.pathway | join: ' → ' | downcase }}.</p>{% endif %}
+      </div>
     </section>
     {% endif %}
     {% if p.evidence and p.evidence != '' %}
-    <section class="prog-block" id="evidence">
-      <h2>Evidence</h2>
-      <p>{{ p.evidence }}</p>
+    <section class="row" id="evidence">
+      <h2 class="row-label">Evidence</h2>
+      <div class="row-body"><p>{{ p.evidence }}</p></div>
     </section>
     {% endif %}
     {% if papers.size > 0 %}
-    <section class="prog-block" id="outputs">
-      <h2>Outputs</h2>
-      <ul>
-        {% for o in papers %}
-        <li>{% if o.doi and o.doi != '' %}<a href="https://doi.org/{{ o.doi }}">{{ o.title }}</a>{% elsif o.url and o.url != '' %}<a href="{{ o.url }}">{{ o.title }}</a>{% else %}{{ o.title }}{% endif %}</li>
-        {% endfor %}
-      </ul>
+    <section class="row" id="outputs">
+      <h2 class="row-label">Outputs</h2>
+      <div class="row-body">
+        <ul class="plain">
+          {% for o in papers %}
+          <li>{% if o.doi and o.doi != '' %}<a href="https://doi.org/{{ o.doi }}">{{ o.title }}</a>{% elsif o.url and o.url != '' %}<a href="{{ o.url }}">{{ o.title }}</a>{% else %}{{ o.title }}{% endif %}</li>
+          {% endfor %}
+        </ul>
+      </div>
     </section>
     {% endif %}
-    <section class="prog-block" id="people">
-      <h2>People</h2>
-      <ul class="plain">
-        {% for person in site.data.people %}{% if person.programmes contains prog_name %}
-        <li><a href="{{ '/people/' | relative_url }}#{{ person.initials | downcase }}">{{ person.name }}</a>{% if person.role and person.role != '' %} · {{ person.role }}{% endif %}</li>
-        {% endif %}{% endfor %}
-      </ul>
+    {% if team.size > 0 %}
+    <section class="row" id="people">
+      <h2 class="row-label">People</h2>
+      <div class="row-body">
+        <ul class="plain">
+          {% for person in team %}
+          <li><a href="{{ '/people/' | relative_url }}#{{ person.initials | downcase }}">{{ person.name }}</a>{% if person.role and person.role != '' %} · {{ person.role }}{% endif %}</li>
+          {% endfor %}
+        </ul>
+      </div>
     </section>
-    {{ content }}
+    {% endif %}
+    <section class="row" id="areas">
+      <h2 class="row-label">Research areas</h2>
+      <div class="row-body">
+        <ul class="plain">
+          {% for pl in site.data.pillars %}{% if p.pillars contains pl.id %}
+          <li><a href="{{ '/research/' | relative_url }}#pillar-{{ pl.id }}">{{ pl.title }}</a></li>
+          {% endif %}{% endfor %}
+        </ul>
+      </div>
+    </section>
   </div>
-  <aside class="prog-side">
-    {% if p.pathway.size > 0 %}
-    <div class="side-card">
-      <h2 class="h3">Modelling stages</h2>
-      <ol>{% for step in p.pathway %}<li>{{ step }}</li>{% endfor %}</ol>
-    </div>
-    {% endif %}
-    <div class="side-card">
-      <h2 class="h3">Related research areas</h2>
-      <ul class="plain">
-        {% for pl in site.data.pillars %}{% if p.pillars contains pl.id %}
-        <li><a href="{{ '/research/' | relative_url }}#pillar-{{ pl.id }}">{{ pl.title }}</a></li>
-        {% endif %}{% endfor %}
-      </ul>
-    </div>
-  </aside>
+  {{ content }}
 </div>

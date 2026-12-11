@@ -4,17 +4,19 @@ heading: News
 description: Announcements, events and research updates from AIMEB.
 body_class: news
 ---
-<section class="section section-tight">
+<section class="section page-end">
   <div class="wrap">
-    <ul class="news-feed">
+    <ul class="rows">
       {% for item in site.data.news %}
-      <li class="news-item">
-        <div class="news-meta">
-          <span class="badge">{{ site.data.labels.news_kind[item.kind] }}</span>
-          <time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: '%-d %B %Y' }}</time>
+      <li class="row">
+        <div class="row-meta">
+          <time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: '%-d %b %Y' }}</time>
+          <span>{{ site.data.labels.news_kind[item.kind] }}</span>
         </div>
-        <h2 class="h3">{% if item.url and item.url != "" %}<a href="{{ item.url }}">{{ item.title }}</a>{% else %}{{ item.title }}{% endif %}</h2>
-        <p>{{ item.summary }}</p>
+        <div class="row-body">
+          <h2 class="h3">{% if item.url and item.url != "" %}<a href="{{ item.url }}">{{ item.title }}</a>{% else %}{{ item.title }}{% endif %}</h2>
+          <p>{{ item.summary }}</p>
+        </div>
       </li>
       {% endfor %}
     </ul>

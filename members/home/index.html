@@ -1,7 +1,7 @@
 ---
 layout: members
-title: Members Area
-heading: Members Area
+title: Members area
+heading: Members area
 lede: Projects in progress, with their Overleaf drafts and GitHub repositories.
 members: protected
 noindex: true
@@ -11,13 +11,8 @@ body_class: members
 <p class="members-updated small muted" data-updated></p>
 <section aria-labelledby="dir-title">
   <div class="section-head">
-    <h2 id="dir-title">Projects in Progress</h2>
-    <a class="more" href="{{ '/members/laboratory/' | relative_url }}#papers">Papers →</a>
+    <h2 id="dir-title">Projects in progress</h2>
+    <a class="more" href="{{ '/members/laboratory/' | relative_url }}#papers">Papers <span aria-hidden="true">→</span></a>
   </div>
-  <div class="cards cards-3" data-render="projects-compact"></div>
-</section>
-<section class="members-quick" aria-label="Shortcuts">
-  <a class="card card-link" href="{{ '/members/laboratory/' | relative_url }}#research"><span class="badge">Laboratory</span><h3>Research</h3><p>Current projects and papers in review, accepted, or published.</p></a>
-  <a class="card card-link" href="{{ '/members/laboratory/' | relative_url }}#researchers"><span class="badge">Laboratory</span><h3>Researchers</h3><p>Contacts for lab members.</p></a>
-  <a class="card card-link" href="{{ '/members/account/' | relative_url }}"><span class="badge">Account</span><h3>Personal &amp; Security</h3><p>Your details, ORCID, email visibility, and sign-in.</p></a>
+  <div class="cards-3 members-cards" data-render="projects-compact"></div>
 </section>

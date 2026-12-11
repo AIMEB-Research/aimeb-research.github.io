@@ -215,7 +215,6 @@
       status.hidden = true;
       content.hidden = false;
       if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
-      if (typeof window.fitJustify === 'function') window.fitJustify();
     }).catch(function (err) {
       if (err.message !== 'rotated' && err.name !== 'OperationError' && err.name !== 'InvalidCharacterError' && err.name !== 'DataError') {
         status.textContent = 'The members data could not be loaded. Please reload to try again.';
@@ -274,7 +273,7 @@
   }
   function renderPapers(box, list) {
     box.textContent = '';
-    var labels = { 'under-review': 'Under Review', accepted: 'Accepted', published: 'Published' };
+    var labels = { 'under-review': 'Under review', accepted: 'Accepted', published: 'Published' };
     if (!list.length) { box.appendChild(el('p', { class: 'empty-state', text: 'No papers listed yet.' })); return; }
     list.slice().sort(function (a, b) { return String(b.date || '').localeCompare(String(a.date || '')); }).forEach(function (pa) {
       var st = pa.status || 'under-review';
@@ -305,18 +304,19 @@
       var emails = [];
       if (r.email) emails.push(r.email);
       (r.secondary_emails || []).forEach(function (s) { if (s && s.address) emails.push(s.address); });
-      var info = el('div', null, [
+      var who = el('div', null, [
         el('h3', { text: r.name || '' }),
-        r.role ? el('p', { class: 'role', text: r.role }) : null,
-        (r.affiliations || []).length ? el('p', { class: 'small affil' }, (r.affiliations || []).map(function (a) { return el('span', { text: a }); })) : null
+        r.role ? el('p', { class: 'role', text: r.role }) : null
+      ]);
+      var where = el('div', null, [
+        (r.affiliations || []).length ? el('p', { class: 'affiliations' }, (r.affiliations || []).map(function (a) { return el('span', { text: a }); })) : null
       ]);
       var contact = el('p', { class: 'person-links' });
       emails.forEach(function (m) { contact.appendChild(el('a', { href: 'mailto:' + m, text: m })); });
-      if (!emails.length) contact.appendChild(el('span', { class: 'small muted', text: 'Email not shown' }));
-      if (r.phone) contact.appendChild(el('span', { class: 'small', text: r.phone }));
+      if (!emails.length) contact.appendChild(el('span', { class: 'muted', text: 'Email not shown' }));
+      if (r.phone) contact.appendChild(el('span', { text: r.phone }));
       if (r.orcid) contact.appendChild(el('a', { href: 'https://orcid.org/' + r.orcid, target: '_blank', rel: 'noopener', text: 'ORCID' }));
-      info.appendChild(contact);
-      box.appendChild(el('li', { class: 'person' }, [el('span', { class: 'avatar', 'aria-hidden': 'true', text: r.initials || '' }), info]));
+      box.appendChild(el('li', { class: 'row person' }, [who, where, el('div', null, [contact])]));
     });
   }
 

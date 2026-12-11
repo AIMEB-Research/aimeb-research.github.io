@@ -16,28 +16,32 @@ body_class: home
 
 <div class="wrap home-index">
   <section aria-labelledby="projects-title">
-    <h2 id="projects-title">Current projects</h2>
+    <div class="section-head">
+      <h2 id="projects-title">Current projects</h2>
+      <a class="more" href="{{ '/research/' | relative_url }}#projects">All projects <span aria-hidden="true">→</span></a>
+    </div>
     <ul class="record-list">
       {% for project in site.data.projects limit: 3 %}
       <li>
         <a href="{{ '/research/' | relative_url }}#project-{{ project.id }}">{{ project.title }}</a>
-        <p>{{ project.type }} · {{ site.data.labels.status[project.status] }}</p>
+        <p class="meta">{{ project.type }} · {{ site.data.labels.status[project.status] }}</p>
       </li>
       {% endfor %}
     </ul>
-    <a class="more" href="{{ '/research/' | relative_url }}#projects">All projects <span aria-hidden="true">→</span></a>
   </section>
   <section aria-labelledby="papers-title">
-    <h2 id="papers-title">Publications by members</h2>
+    <div class="section-head">
+      <h2 id="papers-title">Publications by members</h2>
+      <a class="more" href="{{ '/outputs/' | relative_url }}">All outputs <span aria-hidden="true">→</span></a>
+    </div>
     <ul class="record-list">
       {% assign papers = site.data.outputs | where: 'type', 'publication' | sort: 'date' | reverse %}
       {% for paper in papers limit: 3 %}
       <li>
         {% if paper.doi and paper.doi != '' %}<a href="https://doi.org/{{ paper.doi }}">{{ paper.title }}</a>{% elsif paper.url and paper.url != '' %}<a href="{{ paper.url }}">{{ paper.title }}</a>{% else %}{{ paper.title }}{% endif %}
-        <p><i>{{ paper.venue }}</i> · {{ paper.year }}{% if paper.origin == 'prior' %} · Prior member work{% endif %}</p>
+        <p class="meta">{{ paper.venue }} · {{ paper.year }}{% if paper.origin == 'prior' %} · Prior member work{% endif %}</p>
       </li>
       {% endfor %}
     </ul>
-    <a class="more" href="{{ '/outputs/' | relative_url }}">All research outputs <span aria-hidden="true">→</span></a>
   </section>
 </div>

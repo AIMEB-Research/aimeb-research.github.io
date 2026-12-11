@@ -8,99 +8,29 @@
     else document.addEventListener('DOMContentLoaded', fn);
   }
 
-  /* Justify all longer text, with the smallest possible gaps between words.
-     CSS justifies every longer passage (at all screen widths). Here each of
-     those paragraphs is measured with a few barely visible letter-spacing
-     values (LS_STEPS, in em). Slightly tighter letters can pull the next word
-     back onto a line; slightly looser letters let part of the spare space sit
-     between letters instead of only between words. The value that gives the
-     smallest worst word gap is kept. Text is never switched back to
-     left alignment. Re-checked when fonts load and when the window is resized. */
-  var LS_STEPS = [0, -0.01, -0.02, 0.01, 0.02, 0.03, 0.04];
-
-  function measureLines(el, fs) {
-    var cs = getComputedStyle(el);
-    var box = el.getBoundingClientRect();
-    var right = box.right - parseFloat(cs.paddingRight) - parseFloat(cs.borderRightWidth);
-    var lines = [];
-    var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
-    var range = document.createRange();
-    var node, m, re;
-    while ((node = walker.nextNode())) {
-      re = /\S+/g;
-      while ((m = re.exec(node.data))) {
-        range.setStart(node, m.index);
-        range.setEnd(node, m.index + m[0].length);
-        var rects = range.getClientRects();
-        for (var i = 0; i < rects.length; i++) {
-          var r = rects[i];
-          if (!r.width) continue;
-          var line = null;
-          for (var j = 0; j < lines.length; j++) {
-            if (Math.abs(lines[j].top - r.top) < fs * 0.6) { line = lines[j]; break; }
-          }
-          if (!line) { line = { top: r.top, right: r.right, words: 0, chars: 0 }; lines.push(line); }
-          line.right = Math.max(line.right, r.right);
-          line.words++;
-          line.chars += m[0].length / rects.length;
-        }
-      }
-    }
-    lines.sort(function (a, b) { return a.top - b.top; });
-    var worst = { gap: 0, slack: 0, gaps: 1, chars: 1 };
-    for (var k = 0; k < lines.length - 1; k++) {
-      var L = lines[k];
-      var gaps = L.words - 1;
-      var slack = right - L.right;
-      var gap = gaps > 0 ? slack / gaps : Infinity;
-      if (gap > worst.gap) worst = { gap: gap, slack: slack, gaps: gaps, chars: L.chars };
-    }
-    return worst;
-  }
-
-  function fitJustify() {
-    var els = document.querySelectorAll('main p, main li');
-    els.forEach(function (el) {
-      el.classList.remove('unjustify');
-      el.style.letterSpacing = '';
-    });
-    els.forEach(function (el) {
-      var cs = getComputedStyle(el);
-      if (cs.textAlign !== 'justify') return;
-      var fs = parseFloat(cs.fontSize);
-      el.classList.add('measuring');
-      var best = null;
-      for (var i = 0; i < LS_STEPS.length; i++) {
-        el.style.letterSpacing = LS_STEPS[i] ? (LS_STEPS[i] * fs).toFixed(2) + 'px' : '';
-        var gap = measureLines(el, fs).gap;
-        if (!isFinite(gap)) gap = 1e9;
-        if (best === null || gap < best.gap - 0.25) best = { gap: gap, ls: LS_STEPS[i] };
-        if (gap <= fs * 0.12) break;
-      }
-      el.style.letterSpacing = best && best.ls ? (best.ls * fs).toFixed(2) + 'px' : '';
-      el.classList.remove('measuring');
-    });
-  }
-
   /* ---------- Accessibility panel ----------
-     Text size, theme, colour vision, and motion. Saved in this browser only
-     (localStorage); applied to <html> as data-size / data-theme / data-cvd /
-     data-motion. The <head> script applies saved settings before first paint. */
+     Text size, contrast, colour vision, and motion. Saved in this browser only
+     (localStorage) and applied to <html> as data-size / data-contrast /
+     data-cvd / data-motion. This script runs in <head>, so saved settings
+     apply before first paint. */
   var A11Y_KEY = 'aimeb-a11y';
+  var A11Y_KEYS = ['size', 'contrast', 'cvd', 'motion'];
   function a11yLoad() {
     try {
       var prefs = JSON.parse(localStorage.getItem(A11Y_KEY));
-      if (prefs && typeof prefs === 'object' && !Array.isArray(prefs)) return prefs;
+      if (prefs && typeof prefs === 'object' && !Array.isArray(prefs)) {
+        /* Settings saved before the site had a single theme. */
+        if (prefs.theme === 'contrast' && !prefs.contrast) prefs.contrast = 'high';
+        delete prefs.theme;
+        return prefs;
+      }
     } catch (e) {}
     return {};
   }
   function a11ySave(p) { try { localStorage.setItem(A11Y_KEY, JSON.stringify(p)); return true; } catch (e) { return false; } }
   function a11yApply(p) {
     var d = document.documentElement;
-    var t = p.theme || 'light';
-    if (t === 'system') t = (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
-    d.setAttribute('data-theme', t);
-    ['size', 'cvd', 'motion'].forEach(function (k) {
+    A11Y_KEYS.forEach(function (k) {
       if (p[k]) d.setAttribute('data-' + k, p[k]); else d.removeAttribute('data-' + k);
     });
   }
@@ -115,8 +45,8 @@
     var saved = panel.querySelector('.a11y-saved');
     var prefs = a11yLoad();
     function sync() {
-      ['size', 'theme', 'cvd', 'motion'].forEach(function (k) {
-        var v = prefs[k] || (k === 'theme' ? 'light' : '');
+      A11Y_KEYS.forEach(function (k) {
+        var v = prefs[k] || '';
         form.querySelectorAll('input[name="' + k + '"]').forEach(function (i) { i.checked = i.value === v; });
       });
     }
@@ -148,29 +78,21 @@
       prefs[e.target.name] = e.target.value;
       a11yApply(prefs);
       saved.textContent = a11ySave(prefs) ? 'Saved on this device.' : 'Applied (this browser blocks saving).';
-      if (typeof fitJustify === 'function') setTimeout(fitJustify, 50);
     });
     panel.querySelector('[data-a11y-reset]').addEventListener('click', function () {
       prefs = {};
       a11ySave(prefs); a11yApply(prefs); sync();
       saved.textContent = 'Back to defaults.';
-      if (typeof fitJustify === 'function') setTimeout(fitJustify, 50);
     });
-    if (window.matchMedia) {
-      var mq = matchMedia('(prefers-color-scheme: dark)');
-      var onChange = function () { if ((prefs.theme || 'light') === 'system') a11yApply(prefs); };
-      if (mq.addEventListener) mq.addEventListener('change', onChange); else if (mq.addListener) mq.addListener(onChange);
-    }
     sync();
   }
 
-  /* "Log in" reads "Members" when this browser is signed in to the members area. */
+  /* The footer's Members link goes straight to the members area when this browser is signed in. */
   function setupLoginLink() {
     var signedIn = false;
     try { signedIn = !!(sessionStorage.getItem('aimeb-members-key') || localStorage.getItem('aimeb-members-key')); } catch (e) {}
     if (!signedIn) return;
     document.querySelectorAll('[data-login-link]').forEach(function (a) {
-      a.textContent = 'Members';
       a.setAttribute('href', document.body.getAttribute('data-home') || a.getAttribute('href').replace(/\/?$/, '/') + 'home/');
     });
   }
@@ -183,7 +105,7 @@
 
     hero.addEventListener('pointermove', function (event) {
       var settings = document.documentElement.dataset;
-      if (!pointer.matches || event.pointerType === 'touch' || settings.motion === 'reduce' || settings.theme === 'contrast') return;
+      if (!pointer.matches || event.pointerType === 'touch' || settings.motion === 'reduce' || settings.contrast === 'high') return;
       x = event.clientX;
       y = event.clientY;
       if (frame) return;
@@ -204,19 +126,10 @@
     hero.addEventListener('pointercancel', fadeOut);
   }
 
-  window.fitJustify = fitJustify;
-
   ready(function () {
     setupA11y();
     setupLoginLink();
     setupBannerLight();
-    fitJustify();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitJustify);
-    var fitTimer;
-    window.addEventListener('resize', function () {
-      clearTimeout(fitTimer);
-      fitTimer = setTimeout(fitJustify, 150);
-    });
 
     /* Mobile navigation */
     var toggle = document.querySelector('.nav-toggle');

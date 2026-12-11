@@ -4,13 +4,16 @@ heading: Research
 description: Current projects, research areas and programmes at AIMEB.
 body_class: research
 ---
-<nav class="wrap section-nav" aria-label="On this page">
-  <a href="#projects">Current projects</a>
-  <a href="#areas">Research areas</a>
-  <a href="#programmes">Programmes</a>
-</nav>
+{% assign progs = site.programmes | sort: 'order' %}
+<div class="wrap">
+  <nav class="section-nav" aria-label="On this page">
+    <a href="#projects">Current projects</a>
+    <a href="#areas">Research areas</a>
+    <a href="#programmes">Programmes</a>
+  </nav>
+</div>
 
-<section class="section section-tight" id="projects">
+<section class="section" id="projects">
   <div class="wrap">
     <h2>Current projects</h2>
     {% include project-list.html %}
@@ -39,13 +42,13 @@ body_class: research
             <button type="button" data-value="ml" aria-pressed="false">Machine learning</button>
             <button type="button" data-value="simulation" aria-pressed="false">Simulation</button>
             <button type="button" data-value="maths" aria-pressed="false">Mathematics</button>
-            <button type="button" data-value="process-modelling" aria-pressed="false">Process Modelling</button>
+            <button type="button" data-value="process-modelling" aria-pressed="false">Process modelling</button>
             <button type="button" data-value="data" aria-pressed="false">Data</button>
           </div>
         </div>
         <div class="filter-row">
           <span class="filter-label" id="f-scale">Scale</span>
-          <div class="filter-chips scale-chips" data-facet="scales" aria-labelledby="f-scale">
+          <div class="filter-chips" data-facet="scales" aria-labelledby="f-scale">
             <button type="button" data-value="molecule" aria-pressed="false">Molecule</button>
             <button type="button" data-value="material" aria-pressed="false">Material</button>
             <button type="button" data-value="device" aria-pressed="false">Device</button>
@@ -62,12 +65,13 @@ body_class: research
             data-problems="{{ pl.problems | join: ' ' }}"
             data-methods="{{ pl.methods | join: ' ' }}"
             data-scales="{{ pl.scales | join: ' ' }}">
-          <span class="num">{{ pl.id }}</span>
+          <span class="num" aria-hidden="true">{{ pl.id }}</span>
           <h3>{{ pl.title }}</h3>
           <p>{{ pl.summary }}</p>
+          {% comment %} A programme is linked once it has a public summary. {% endcomment %}
           {% assign linked = "" %}
-          {% for p in site.programmes %}{% if p.pillars contains pl.id %}{% capture linked %}{{ linked }}<a href="{{ p.url | relative_url }}">{{ p.acronym }}</a> {% endcapture %}{% endif %}{% endfor %}
-          {% if linked != "" %}<p class="pillar-progs"><span>Programmes:</span> {{ linked }}</p>{% endif %}
+          {% for p in progs %}{% if p.pillars contains pl.id %}{% capture linked %}{{ linked }}{% if linked != "" %} · {% endif %}{% if p.summary and p.summary != "" %}<a href="{{ p.url | relative_url }}">{{ p.acronym }}</a>{% else %}{{ p.acronym }}{% endif %}{% endcapture %}{% endif %}{% endfor %}
+          {% if linked != "" %}<p class="pillar-progs">Programmes: {{ linked }}</p>{% endif %}
         </li>
         {% endfor %}
       </ol>
@@ -76,19 +80,27 @@ body_class: research
   </div>
 </section>
 
-<section class="section" id="programmes">
+<section class="section page-end" id="programmes">
   <div class="wrap">
     <h2>Research programmes</h2>
-    <div class="cards cards-3">
-      {% assign progs = site.programmes | sort: 'order' %}
+    <ul class="rows">
       {% for p in progs %}
-      <a class="card card-link" href="{{ p.url | relative_url }}">
-        <span class="badge badge-{{ p.status }}">{{ site.data.labels.status[p.status] }}</span>
-        {% if p.acronym != p.title %}<p class="acronym">{{ p.acronym }}</p>{% endif %}
-        <h3>{{ p.title }}</h3>
-        {% if p.summary and p.summary != "" %}<p>{{ p.summary }}</p>{% endif %}
-      </a>
+      <li class="row">
+        <div class="row-meta">
+          {% if p.acronym != p.title %}<span>{{ p.acronym }}</span>{% endif %}
+          <span class="badge badge-{{ p.status }}">{{ site.data.labels.status[p.status] }}</span>
+        </div>
+        <div class="row-body">
+          {% if p.summary and p.summary != "" %}
+          <h3><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h3>
+          <p>{{ p.summary }}</p>
+          {% else %}
+          <h3>{{ p.title }}</h3>
+          <p>{{ p.status_note }}</p>
+          {% endif %}
+        </div>
+      </li>
       {% endfor %}
-    </div>
+    </ul>
   </div>
 </section>

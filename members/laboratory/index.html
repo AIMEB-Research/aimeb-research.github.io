@@ -1,6 +1,6 @@
 ---
 layout: members
-title: Laboratory – Members Area
+title: Laboratory – Members area
 heading: Laboratory
 lede: Research in progress, papers, and the people behind them.
 members: protected
@@ -10,20 +10,20 @@ body_class: members
 ---
 <nav class="members-tabs" aria-label="Laboratory sections">
   <a href="#research">Research</a>
-  <a href="#papers" class="sub">Papers</a>
+  <a href="#papers">Papers</a>
   <a href="#researchers">Researchers</a>
 </nav>
 
 <section id="research" class="members-section" aria-labelledby="research-title">
   <h2 id="research-title">Research</h2>
-  <h3 class="members-sub">Current Projects</h3>
+  <h3 class="members-sub">Current projects</h3>
   <div class="members-list" data-render="projects-full"></div>
 
   <h3 class="members-sub" id="papers">Papers</h3>
   <p class="small muted">Work that is under review, accepted, or published.</p>
   <div class="filter-chips paper-filter" role="group" aria-label="Filter papers by status">
     <button type="button" data-status="all" aria-pressed="true">All</button>
-    <button type="button" data-status="under-review" aria-pressed="false">Under Review</button>
+    <button type="button" data-status="under-review" aria-pressed="false">Under review</button>
     <button type="button" data-status="accepted" aria-pressed="false">Accepted</button>
     <button type="button" data-status="published" aria-pressed="false">Published</button>
   </div>
@@ -33,5 +33,5 @@ body_class: members
 <section id="researchers" class="members-section" aria-labelledby="researchers-title">
   <h2 id="researchers-title">Researchers</h2>
   <p class="small muted">Lab contacts. Email addresses appear only where the member has chosen to show them to the lab.</p>
-  <ul class="people-grid" data-render="researchers"></ul>
+  <ul class="rows" data-render="researchers"></ul>
 </section>
