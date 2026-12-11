@@ -14,6 +14,8 @@
 # Template – copy, remove the leading "# " and fill in:
 # - name: Firstname Lastname
 #   initials: FL
+#   cited_as: F. Lastname     # the name as written in _data/outputs.yml; links the
+#                             # profile to their papers and research areas
 #   groups: [member]
 #   role: ""
 #   affiliations:             # one line each, shown in this order
@@ -27,6 +29,7 @@
 #   photo: /assets/img/people/firstname-lastname.jpg
 
 - name: Dr Mehrdad Asgari
+  cited_as: M. Asgari
   initials: MA
   groups: [leadership, member]
   role: Founder & Scientific Lead
@@ -40,6 +43,7 @@
   programmes: [mcfd, carbon-intel, qmat]
 
 - name: Shayan Abaei
+  cited_as: S. Abaei
   initials: SA
   groups: [member]
   role: ""
@@ -53,6 +57,7 @@
   programmes: []
 
 - name: Uzair Abdullah
+  cited_as: U. Abdullah
   initials: UA
   groups: [member]
   role: ""
@@ -66,6 +71,7 @@
   programmes: []
 
 - name: Angelo Di Bella
+  cited_as: A. Di Bella
   initials: ADB
   groups: [member]
   role: ""
@@ -80,6 +86,7 @@
   programmes: []
 
 - name: Zeynep Defne Sezen
+  cited_as: Z. D. Sezen
   initials: ZDS
   groups: [member]
   role: ""

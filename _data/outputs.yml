@@ -10,6 +10,8 @@
 #         only the month is known, or "YYYY" if only the year is known. Partial
 #         dates sort at the start of their month or year.
 # themes: short lowercase key terms; each becomes a clickable tag and is searchable.
+# pillars: ids from _data/pillars.yml; the paper is then listed under those
+#         research areas on /research/.
 #
 # Template:
 # - type: preprint
@@ -20,6 +22,7 @@
 #   year: 2026
 #   origin: aimeb
 #   themes: [adsorption, machine learning]
+#   pillars: ["01", "06"]
 #   programme: mcfd           # optional, file name from _programmes/; a programme is
 #                             # shown on the site only once a project or output names it
 #   doi: 10.xxxx/xxxxx        # or `url:` if there is no DOI
@@ -42,6 +45,7 @@
   year: 2026
   origin: prior
   themes: [adsorption, machine learning, trust and uncertainty, descriptors, screening]
+  pillars: ["06", "01", "07"]
   doi: 10.1039/D6TA05505B
   code: https://github.com/Asgari-research/interpretable-mof-failure-maps
 
@@ -53,6 +57,7 @@
   year: 2026
   origin: prior
   themes: [adsorption, machine learning, benchmarking, reproducibility]
+  pillars: ["06"]
   doi: 10.1039/D6DD00351F
 
 - type: publication
@@ -63,6 +68,7 @@
   year: 2026
   origin: prior
   themes: [stability, water stability, descriptors, benchmarking, machine learning]
+  pillars: ["01", "06"]
   doi: 10.1039/D6TA03496A
 
 - type: publication
@@ -73,6 +79,7 @@
   year: 2026
   origin: prior
   themes: [adsorption, topology, descriptors, machine learning]
+  pillars: ["01", "06"]
   doi: 10.1016/j.seppur.2026.139617
 
 - type: publication
@@ -83,6 +90,7 @@
   year: 2026
   origin: prior
   themes: [anomaly detection, unsupervised learning, discovery, databases]
+  pillars: ["01", "06"]
   doi: 10.1039/D5SC06431G
 
 - type: publication
@@ -93,6 +101,7 @@
   year: 2025
   origin: prior
   themes: [shaping and structuring, industrial scale-up, energy, review]
+  pillars: ["08", "05", "04"]
   doi: 10.1039/D5CS00166H
 
 # ---------------------------------------------------------------------------
@@ -111,6 +120,7 @@
   year: 2026
   origin: prior
   themes: [carbon capture, CO₂/N₂ separation, CALF-20, process control, operability]
+  pillars: ["05", "04"]
   doi: 10.26434/chemrxiv.15012580/v1
 
 - type: preprint
@@ -121,6 +131,7 @@
   year: 2026
   origin: prior
   themes: [adsorption, linkers and metals, pore structure, simulation databases, matched comparison]
+  pillars: ["01", "02", "07"]
   doi: 10.26434/chemrxiv.15012262/v1
 
 - type: preprint
@@ -131,6 +142,7 @@
   year: 2026
   origin: prior
   themes: [operating conditions, screening, descriptors, interpretability, process]
+  pillars: ["08", "01", "07"]
   doi: 10.26434/chemrxiv.15006212/v2
   note: Version 2 (version 1 posted 17 July 2026)
 
@@ -142,6 +154,7 @@
   year: 2026
   origin: prior
   themes: [methane reforming, hydrogen, catalysis, explainable machine learning]
+  pillars: ["04", "05", "06", "07"]
   doi: 10.26434/chemrxiv.15003009/v3
   note: Version 3
 
@@ -153,6 +166,7 @@
   year: 2026
   origin: prior
   themes: [carbon capture, CO₂ adsorption, prediction error, isotherms, machine learning]
+  pillars: ["06", "04", "07"]
   doi: 10.26434/chemrxiv.15010251/v1
 
 - type: preprint
@@ -163,6 +177,7 @@
   year: 2026
   origin: prior
   themes: [adsorption, screening, data requirements, descriptors, CO₂/CH₄]
+  pillars: ["01", "06"]
   url: https://chemrxiv.org/toc/chemrxiv/2026/1012
 
 - type: preprint
@@ -173,6 +188,7 @@
   year: 2026
   origin: prior
   themes: [CO₂/CH₄ separation, membranes, adsorption, process comparison]
+  pillars: ["08", "05", "04"]
   doi: 10.26434/chemrxiv.15010238/v1
 
 - type: preprint
@@ -183,6 +199,7 @@
   year: 2026
   origin: prior
   themes: [transfer learning, adsorption, carbon capture, methane storage, descriptors]
+  pillars: ["06"]
   doi: 10.26434/chemrxiv.15007729/v1
 
 - type: preprint
@@ -193,5 +210,6 @@
   year: 2026
   origin: prior
   themes: [descriptors, adsorption, topology, benchmarking, machine learning]
+  pillars: ["01", "06"]
   url: https://chemrxiv.org/toc/chemrxiv/2026/0420
   code: https://github.com/alimardani76/MOF_enough

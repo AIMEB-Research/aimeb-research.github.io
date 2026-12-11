@@ -24,7 +24,8 @@ GitHub Actions runs the same check on pushes to `main` and on pull requests. Pag
 
 | Content | Location |
 | --- | --- |
-| Research pillars and explorer filters | `_data/pillars.yml` |
+| Research areas: focus, expertise, figure and filters | `_data/pillars.yml` |
+| Figures for the research areas (the group's own or openly licensed, credited in `_data/pillars.yml`) | `assets/img/research/` |
 | Programme pages | `_programmes/*.md` (one file per programme) |
 | Public project descriptions | `_data/projects.yml` |
 | Consented profiles and affiliations | `_data/people.yml` |

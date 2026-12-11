@@ -32,7 +32,10 @@ body_class: people
         </div>
         <div>
           {% if person.expertise.size > 0 %}<p class="expertise">{{ person.expertise | join: " · " }}</p>{% endif %}
+          {% assign paper_count = 0 %}
+          {% if person.cited_as and person.cited_as != "" %}{% assign needle = person.cited_as | prepend: ", " | append: "," %}{% for o in site.data.outputs %}{% assign names = o.authors | prepend: ", " | append: "," %}{% if names contains needle %}{% assign paper_count = paper_count | plus: 1 %}{% endif %}{% endfor %}{% endif %}
           <p class="person-links">
+            {% if paper_count > 0 %}<a href="{{ '/outputs/' | relative_url }}?q={{ person.cited_as | url_encode }}">{{ paper_count }} {% if paper_count == 1 %}paper{% else %}papers{% endif %}</a>{% endif %}
             {% if person.orcid and person.orcid != "" %}<a href="https://orcid.org/{{ person.orcid }}">ORCID</a>{% endif %}
             {% if person.website and person.website != "" %}<a href="{{ person.website }}">Website</a>{% endif %}
             {% for slug in person.programmes %}{% for p in public_programmes %}{% if p.slug == slug %}<a href="{{ p.url | relative_url }}">{{ p.acronym }}</a>{% endif %}{% endfor %}{% endfor %}

@@ -1,6 +1,14 @@
 # The eight research pillars (blueprint page 2).
 # `problems`, `methods` and `scales` drive the filters on /research/.
 # The tags below are a first proposal by the web team – please check them.
+#
+# focus:     one or two sentences on what the group does in this area. Be specific.
+# expertise: the methods and topics the group has used in its own work, one per line.
+# figure:    one figure from the group's work. Give src (under /assets/img/research/),
+#            width, height, alt, caption, source, url, licence and licence_url.
+# focus and expertise were drafted from the abstracts of the listed papers – please
+# check them. Papers and projects appear under an area when their own `pillars`
+# names it. An area without focus, expertise or figure shows only its summary.
 #   problems: materials | energy | climate | health | industry
 #   methods:  simulation | ml | maths | data | process-modelling
 #   scales:   molecule | material | device | process | system
@@ -12,6 +20,22 @@
   problems: [materials, energy, climate]
   methods: [ml, simulation, data]
   scales: [molecule, material]
+  focus: Machine-learning screening of metal–organic frameworks for gas adsorption and stability, on databases of up to 278,000 structures.
+  expertise:
+    - Geometric, chemical and topological descriptors of pore structure
+    - Unsupervised anomaly detection with autoencoders, to find unusual frameworks and database errors
+    - Water and activation stability triage from transparent descriptors
+    - Matched-pair comparisons of frameworks that differ in chemistry but share topology and pore geometry
+  figure:
+    src: /assets/img/research/anomalous-frameworks.webp
+    width: 738
+    height: 407
+    alt: Ten crystal structures in two rows, each labelled with its rank, surface area and pore diameters.
+    caption: The ten highest-scoring anomalies among 26,025 frameworks scored by an autoencoder. Some look like database or parsing artefacts, and others are unusual but plausible structures.
+    source: "Alimardani, Abaei and Asgari, Chem. Sci., 2026, 17, 7967, Fig. 6"
+    url: https://doi.org/10.1039/D5SC06431G
+    licence: CC BY 3.0
+    licence_url: https://creativecommons.org/licenses/by/3.0/
 
 - id: "02"
   title: Molecular and quantum simulation
@@ -20,6 +44,10 @@
   problems: [materials, energy]
   methods: [simulation, ml]
   scales: [molecule]
+  focus: Molecular simulation of gas adsorption in frameworks, used to check data-driven findings under one common protocol.
+  expertise:
+    - Adsorption simulations in RASPA run under a common protocol
+    - Analysis of the ARC–MOF simulation database across gases, temperatures and pressures
 
 - id: "03"
   title: Biosciences and biotechnology
@@ -36,6 +64,12 @@
   problems: [energy, climate]
   methods: [simulation, process-modelling, ml]
   scales: [material, process, system]
+  focus: Carbon dioxide capture, biogas and natural-gas upgrading, methane storage and hydrogen-rich syngas, each assessed under the operating conditions of the process.
+  expertise:
+    - CO₂/N₂ separation by vacuum swing adsorption with CALF-20
+    - CO₂/CH₄ separation for biogas and natural gas, comparing adsorption with membranes
+    - Low-pressure CO₂ uptake, and where models underpredict it
+    - Operating windows for methane tri-reforming with low carbon formation
 
 - id: "05"
   title: Chemical and process engineering
@@ -44,6 +78,23 @@
   problems: [energy, industry, climate]
   methods: [process-modelling, simulation, maths]
   scales: [device, process]
+  focus: Process models that test whether a material still performs once the cycle, the feed and the economics are included.
+  expertise:
+    - Reduced-order models of vacuum swing adsorption cycles
+    - Operability and control-authority analysis under a changing feed composition
+    - Cost comparison of adsorption and membrane flowsheets on a common process boundary
+    - Gibbs-equilibrium simulation in Aspen Plus, with machine-learning models trained on the results and multi-objective optimisation
+    - Pelletisation and extrusion of framework powders, and the porosity lost under pressure
+  figure:
+    src: /assets/img/research/pelletisation.webp
+    width: 734
+    height: 544
+    alt: "Two rows of drawings. Top: powder particles are wetted, aggregate and break into granules. Bottom: a piston compresses the powder in three stages, and insets show the crystal lattices overlapping and losing order."
+    caption: Wet pelletisation of a framework powder (top), and the loss of crystallinity and porosity when the powder is pressed into pellets (bottom).
+    source: "Asgari, Albacete, Menon, Lyu, Chen and Fairen-Jimenez, Chem. Soc. Rev., 2025, 54, 4701, Fig. 17"
+    url: https://doi.org/10.1039/D5CS00166H
+    licence: CC BY 3.0
+    licence_url: https://creativecommons.org/licenses/by/3.0/
 
 - id: "06"
   title: Scientific machine learning
@@ -52,6 +103,23 @@
   problems: [materials, energy, health]
   methods: [ml, data, maths]
   scales: [molecule, material, process, system]
+  focus: Reliability of machine-learning predictions for materials. Which individual predictions can be trusted, and which conclusions survive a change of data, target or split?
+  expertise:
+    - Benchmarks of ridge regression, random forests, gradient boosting and neural networks under repeated and topology-held-out splits
+    - Maps of where predictions fail, by pore regime, chemistry and novelty
+    - Calibration, and analysis of the sign of prediction errors
+    - Transfer of models and candidate lists across gases and pressures
+    - Explanations with SHAP and permutation importance
+  figure:
+    src: /assets/img/research/prediction-failure-atlas.webp
+    width: 1400
+    height: 1090
+    alt: "Four panels: a heat map of prediction error by pore regime and metal family, a scatter plot of error against novelty, a bar chart of failure severity by structural domain, and error against novelty for three models."
+    caption: Where machine-learning predictions of CO₂ adsorption fail, resolved by pore regime, metal family and distance from the training data.
+    source: "Public repository of Abaei, Masoudi, Alimardani and Asgari, J. Mater. Chem. A, 2026, 14, 41247. © 2026 Shayan Abaei and Mehrdad Asgari"
+    url: https://github.com/Asgari-research/interpretable-mof-failure-maps
+    licence: MIT
+    licence_url: https://github.com/Asgari-research/interpretable-mof-failure-maps/blob/main/LICENSE
 
 - id: "07"
   title: Applied mathematics
@@ -60,6 +128,22 @@
   problems: [materials, energy, health, industry]
   methods: [maths]
   scales: [material, process, system]
+  focus: The optimisation, calibration and statistical comparison methods behind the screening and process studies.
+  expertise:
+    - Multi-objective optimisation with genetic algorithms and Pareto selection
+    - Calibrated prediction bounds for conservative candidate selection
+    - Matched-pair observational analysis against an empirical background
+    - Bootstrap confidence intervals, and warning scores that anticipate prediction error
+  figure:
+    src: /assets/img/research/prospective-warning.webp
+    width: 1400
+    height: 942
+    alt: "Four panels: mean absolute error with bootstrap confidence intervals for three models, the rank correlation between novelty and error, later error rising across warning quintiles, and the rate of large errors rising across warning quintiles."
+    caption: A warning score computed before the outcome is known anticipates prediction error. Both the mean error and the share of large errors rise from the lowest to the highest warning fifth.
+    source: "Public repository of Abaei, Masoudi, Alimardani and Asgari, J. Mater. Chem. A, 2026, 14, 41247. © 2026 Shayan Abaei and Mehrdad Asgari"
+    url: https://github.com/Asgari-research/interpretable-mof-failure-maps
+    licence: MIT
+    licence_url: https://github.com/Asgari-research/interpretable-mof-failure-maps/blob/main/LICENSE
 
 - id: "08"
   title: Multiscale engineering
@@ -68,3 +152,18 @@
   problems: [materials, energy, climate, industry]
   methods: [simulation, process-modelling, ml]
   scales: [molecule, material, device, process, system]
+  focus: Connecting material rankings to process decisions. Operating conditions, flowsheet and scale change which material is best.
+  expertise:
+    - Design rules for five gas-separation and storage applications, and where they conflict
+    - Technology-selection maps over 864 biogas and natural-gas scenarios
+    - Shaping framework powders into monoliths, pellets, films and beads for industrial use
+  figure:
+    src: /assets/img/research/structuring-routes.webp
+    width: 732
+    height: 892
+    alt: Diagram of seven shaping routes (sol-gel shaping, dip coating, chemical vapour deposition, spray drying, extrusion, 3D printing, and hydrogelation with phase inversion), each with its advantages, disadvantages and applications.
+    caption: Routes for shaping framework powders into industrial forms, with the advantages, drawbacks and applications of each.
+    source: "Asgari, Albacete, Menon, Lyu, Chen and Fairen-Jimenez, Chem. Soc. Rev., 2025, 54, 4701, Fig. 21"
+    url: https://doi.org/10.1039/D5CS00166H
+    licence: CC BY 3.0
+    licence_url: https://creativecommons.org/licenses/by/3.0/

@@ -1,26 +1,19 @@
 ---
 title: Research
 heading: Research
-description: Current projects and research areas at AIMEB.
+description: Research areas, the methods behind them and current projects at AIMEB.
 body_class: research
 ---
 {% include public-programmes.html %}
 <div class="wrap">
   <nav class="section-nav" aria-label="On this page">
-    <a href="#projects">Current projects</a>
     <a href="#areas">Research areas</a>
+    <a href="#projects">Current projects</a>
     {% if public_programmes.size > 0 %}<a href="#programmes">Programmes</a>{% endif %}
   </nav>
 </div>
 
-<section class="section" id="projects">
-  <div class="wrap">
-    <h2>Current projects</h2>
-    {% include project-list.html %}
-  </div>
-</section>
-
-<section class="section{% if public_programmes.size == 0 %} page-end{% endif %}" id="areas">
+<section class="section" id="areas">
   <div class="wrap">
     <h2>Research areas</h2>
     <div class="explorer" data-explorer>
@@ -59,23 +52,65 @@ body_class: research
         <p class="filter-status" aria-live="polite"><span data-count>{{ site.data.pillars.size }}</span> of {{ site.data.pillars.size }} areas shown <button type="button" class="link-btn" data-reset hidden>Clear filters</button></p>
       </details>
 
-      <ol class="pillar-grid">
+      <ol class="area-list">
         {% for pl in site.data.pillars %}
-        <li class="pillar" id="pillar-{{ pl.id }}"
+        {% assign area_outputs = site.data.outputs | where_exp: "o", "o.pillars contains pl.id" | sort: "date" | reverse %}
+        {% assign area_projects = site.data.projects | where_exp: "pr", "pr.pillars contains pl.id" %}
+        <li class="area pillar" id="pillar-{{ pl.id }}"
             data-problems="{{ pl.problems | join: ' ' }}"
             data-methods="{{ pl.methods | join: ' ' }}"
             data-scales="{{ pl.scales | join: ' ' }}">
           <span class="num" aria-hidden="true">{{ pl.id }}</span>
-          <h3>{{ pl.title }}</h3>
-          <p>{{ pl.summary }}</p>
-          {% assign linked = "" %}
-          {% for p in public_programmes %}{% if p.pillars contains pl.id %}{% capture linked %}{{ linked }}{% if linked != "" %} · {% endif %}<a href="{{ p.url | relative_url }}">{{ p.acronym }}</a>{% endcapture %}{% endif %}{% endfor %}
-          {% if linked != "" %}<p class="pillar-progs">Programmes: {{ linked }}</p>{% endif %}
+          <div class="area-text">
+            <h3>{{ pl.title }}</h3>
+            <p class="area-focus">{{ pl.focus | default: pl.summary }}</p>
+            {% if pl.expertise.size > 0 %}
+            <ul class="area-expertise">
+              {% for item in pl.expertise %}<li>{{ item }}</li>
+              {% endfor %}
+            </ul>
+            {% endif %}
+            {% if area_outputs.size > 0 %}
+            <details class="area-papers">
+              <summary>{{ area_outputs.size }} {% if area_outputs.size == 1 %}paper{% else %}papers{% endif %} by members</summary>
+              <ul class="plain">
+                {% for o in area_outputs %}
+                <li>{% if o.doi and o.doi != "" %}<a href="https://doi.org/{{ o.doi }}">{{ o.title }}</a>{% elsif o.url and o.url != "" %}<a href="{{ o.url }}">{{ o.title }}</a>{% else %}{{ o.title }}{% endif %} <span class="meta">{{ o.venue | split: "," | first }}, {{ o.year }}</span></li>
+                {% endfor %}
+              </ul>
+            </details>
+            {% endif %}
+            {% if area_projects.size > 0 %}
+            <p class="area-links">Current projects: {% for pr in area_projects %}<a href="#project-{{ pr.id }}">{{ pr.title }}</a>{% unless forloop.last %} · {% endunless %}{% endfor %}</p>
+            {% endif %}
+            {% assign area_authors = area_outputs | map: "authors" | join: ", " | prepend: ", " | append: "," %}
+            {% assign area_people = "" | split: "" %}
+            {% for person in site.data.people %}{% if person.cited_as and person.cited_as != "" %}{% assign needle = person.cited_as | prepend: ", " | append: "," %}{% if area_authors contains needle %}{% assign area_people = area_people | push: person %}{% endif %}{% endif %}{% endfor %}
+            {% if area_people.size > 0 %}
+            <p class="area-links">Members: {% for person in area_people %}<a href="{{ '/people/' | relative_url }}#{{ person.initials | downcase }}">{{ person.name }}</a>{% unless forloop.last %} · {% endunless %}{% endfor %}</p>
+            {% endif %}
+            {% assign linked = "" %}
+            {% for p in public_programmes %}{% if p.pillars contains pl.id %}{% capture linked %}{{ linked }}{% if linked != "" %} · {% endif %}<a href="{{ p.url | relative_url }}">{{ p.acronym }}</a>{% endcapture %}{% endif %}{% endfor %}
+            {% if linked != "" %}<p class="area-links">Programmes: {{ linked }}</p>{% endif %}
+          </div>
+          {% if pl.figure %}
+          <figure class="area-figure">
+            <a href="{{ pl.figure.src | relative_url }}"><img src="{{ pl.figure.src | relative_url }}" width="{{ pl.figure.width }}" height="{{ pl.figure.height }}" alt="{{ pl.figure.alt | escape }}" loading="lazy"></a>
+            <figcaption>{{ pl.figure.caption }} <span class="credit"><a href="{{ pl.figure.url }}">{{ pl.figure.source }}</a>. <a href="{{ pl.figure.licence_url }}">{{ pl.figure.licence }}</a>.</span></figcaption>
+          </figure>
+          {% endif %}
         </li>
         {% endfor %}
       </ol>
       <p class="empty-state" data-empty hidden>No research areas match those filters. Try removing one.</p>
     </div>
+  </div>
+</section>
+
+<section class="section{% if public_programmes.size == 0 %} page-end{% endif %}" id="projects">
+  <div class="wrap">
+    <h2>Current projects</h2>
+    {% include project-list.html %}
   </div>
 </section>
 
