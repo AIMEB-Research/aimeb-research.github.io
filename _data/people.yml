@@ -6,8 +6,9 @@
 #          (external = collaborator, not a member; the filter buttons on the
 #          People page use these)
 # role:    optional; if empty, the group names are shown instead
-# photo:   optional, path under /assets/img/people/ (square, ≥ 400 px); profiles
-#          without one show the person's initials
+# photo:   optional, path under /assets/img/people/ (square, 640 px, WebP or JPEG,
+#          saved without metadata: phone photos carry the place they were
+#          taken); profiles without one show the person's initials
 # bio:     optional; shown in the profile that opens from the person's card
 # Fields left empty are simply not shown. Affiliations and ORCID iDs below are
 # as given on the members' published papers – each person should confirm theirs.
@@ -27,7 +28,7 @@
 #   orcid: 0000-0000-0000-0000
 #   website: https://...
 #   programmes: [mcfd]        # file names from _programmes/
-#   photo: /assets/img/people/firstname-lastname.jpg
+#   photo: /assets/img/people/firstname-lastname.webp
 #   bio: >                    # two to four sentences, written or approved by the person;
 #     Text of the bio.        # shown in the profile that opens from their card
 
@@ -58,6 +59,7 @@
   orcid: 0009-0001-5794-0314
   website: ""
   programmes: []
+  photo: /assets/img/people/shayan-abaei.webp
 
 - name: Uzair Abdullah
   cited_as: U. Abdullah
@@ -87,6 +89,7 @@
   orcid: 0009-0005-5593-2993
   website: ""
   programmes: []
+  photo: /assets/img/people/angelo-di-bella.webp
 
 - name: Zeynep Defne Sezen
   cited_as: Z. D. Sezen
