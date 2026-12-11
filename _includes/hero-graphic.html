@@ -1,7 +1,8 @@
 {%- comment -%}
   Crystal structure in the homepage banner. assets/js/structure-viewer.js picks
-  one entry of _data/structures.yml on each visit, draws it on the canvas and
-  shows its caption. Every caption starts hidden so that none appears before
+  one entry of _data/structures.yml on each visit, draws it on each canvas and
+  shows its caption. For now there are two canvases, so that the earlier
+  drawing style can be compared with the current one. Every caption starts hidden so that none appears before
   the choice is made. Without JavaScript, or if the drawing cannot start, the
   still image of MOF-5 and the MOF-5 caption are shown.
 {%- endcomment -%}
@@ -12,7 +13,16 @@
 <figure class="crystal" data-structure-viewer data-src="{{ '/assets/structures/' | relative_url }}" data-version="{{ stamp }}">
   <div class="crystal-stage" data-still="{{ still }}" data-still-alt="{{ still_alt }}">
     <noscript><img src="{{ still }}" width="960" height="640" alt="{{ still_alt }}"></noscript>
-    <canvas hidden></canvas>
+  </div>
+  <div class="crystal-pair">
+    <div>
+      <div class="crystal-stage"><canvas data-style="before"></canvas></div>
+      <p>Before</p>
+    </div>
+    <div>
+      <div class="crystal-stage"><canvas data-style="now"></canvas></div>
+      <p>Now</p>
+    </div>
   </div>
   <figcaption>
     <noscript><span><a href="https://doi.org/{{ fallback.doi }}">{{ fallback.name }}</a> · {{ fallback.composition }}</span></noscript>
