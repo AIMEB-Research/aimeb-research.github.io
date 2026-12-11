@@ -3,6 +3,9 @@
    model on a canvas and turns it slowly about the vertical. Each visit shows
    a different structure from _data/structures.yml. Without JavaScript, or if
    the data cannot be loaded, a still image is shown instead.
+   Positions come from the published crystal structure. Each atom is drawn at
+   half its covalent radius and there is no perspective, so equal bonds are
+   drawn equal at any depth.
    scripts/structures/build.py writes the data files. */
 (function () {
   'use strict';
@@ -17,17 +20,20 @@
 
   var PERIOD = 160;                 // seconds for one full turn
   var TILT = 0.26;                  // radians: the view looks slightly down on the model
-  var CAMERA = 6;                   // viewing distance, in model radii
   var FRAME = 1000 / 30;            // the turn is slow, so 30 frames a second is enough
   var FADE = 0.62;                  // how far the back of the model fades into the banner
   var LEVELS = 14;                  // steps of that fade
   var HALO = 1.14;                  // dark rim around each atom, as a share of its radius
   var STICK = 0.115;                // bond radius in ångström
-  var RADIUS = { metal: 0.68, O: 0.42, N: 0.42, C: 0.38 };   // drawn radius in ångström
-  var COLOUR = {                    // defaults; the stylesheet can set --atom-… on the figure
-    metal: '#58c1b0', O: '#cf7443', N: '#8697d8', C: '#93a4ad', bg: '#0f2b35'
+  var BALL = 0.5;                   // drawn atom radius, as a share of the covalent radius
+  /* Each element: covalent radius in ångström (Cordero et al., 2008) and colour. The colours
+     are the usual element colours (Jmol), with the red and blue softened for the dark banner. */
+  var ELEMENT = {
+    C: [0.76, '#93a4ad'], N: [0.71, '#5f7fe6'], O: [0.66, '#d9544d'],
+    Cr: [1.39, '#8a99c7'], Cu: [1.32, '#c88033'], Zn: [1.22, '#7d80b0'], Zr: [1.75, '#94e0e0']
   };
-  var KINDS = ['metal', 'O', 'N', 'C'];
+  var OTHER = [0.76, '#909090'];    // an element missing from the table
+  var BANNER = '#0f2b35';           // used if the stylesheet's --hero-bg cannot be read
   var STORE = 'aimeb-structure';
 
   /* ---------- which structure ---------- */
@@ -76,18 +82,15 @@
     return 'rgba(' + Math.round(c[0]) + ',' + Math.round(c[1]) + ',' + Math.round(c[2]) + ',' + (alpha === undefined ? 1 : alpha) + ')';
   }
   var WHITE = [255, 255, 255], BLACK = [0, 0, 0];
-  var palette = {};
+  var palette = [], banner = [0, 0, 0];          // colour of each species, and of the banner behind
   function readPalette() {
-    var style = getComputedStyle(figure);
-    palette.bg = rgb(style.getPropertyValue('--hero-bg'), COLOUR.bg);
-    palette.metal = rgb(style.getPropertyValue('--atom-metal'), COLOUR.metal);
-    palette.O = rgb(style.getPropertyValue('--atom-oxygen'), COLOUR.O);
-    palette.N = rgb(style.getPropertyValue('--atom-nitrogen'), COLOUR.N);
-    palette.C = rgb(style.getPropertyValue('--atom-carbon'), COLOUR.C);
+    banner = rgb(getComputedStyle(figure).getPropertyValue('--hero-bg'), BANNER);
+    palette = species.map(function (symbol) { return rgb('', (ELEMENT[symbol] || OTHER)[1]); });
   }
 
   /* ---------- model ---------- */
-  var count = 0, ax, ay, az, kind, radius;       // atoms: position (Å), kind, drawn radius
+  var species = [], drawn = [];                  // element symbols in the data, and the radius drawn for each
+  var count = 0, ax, ay, az, kind, radius;       // atoms: position (Å), species, drawn radius
   var bondA, bondB, bondFrom;                    // bonds: the two atoms, and where each half leaves its atom
   var reach = 1, spanX = 1, minY = -1, maxY = 1; // model radius, and its extent over a full turn
   var rx, ry, rz;                                // atom positions in the current view
@@ -100,13 +103,14 @@
     ax = new Float32Array(count); ay = new Float32Array(count); az = new Float32Array(count);
     rx = new Float32Array(count); ry = new Float32Array(count); rz = new Float32Array(count);
     kind = new Uint8Array(count); radius = new Float32Array(count);
-    var i, k;
+    var i;
+    species = data.species || [];
+    drawn = species.map(function (symbol) { return BALL * (ELEMENT[symbol] || OTHER)[0]; });
     reach = 0;
     for (i = 0; i < count; i++) {
-      var symbol = data.species[a[4 * i]];
-      k = KINDS.indexOf(symbol);
-      kind[i] = k < 0 ? 0 : k;
-      radius[i] = RADIUS[KINDS[kind[i]]];
+      if (a[4 * i] >= species.length) throw new Error('structure data');
+      kind[i] = a[4 * i];
+      radius[i] = drawn[kind[i]];
       ax[i] = a[4 * i + 1] * unit; ay[i] = a[4 * i + 2] * unit; az[i] = a[4 * i + 3] * unit;
       reach = Math.max(reach, Math.sqrt(ax[i] * ax[i] + ay[i] * ay[i] + az[i] * az[i]) + radius[i]);
     }
@@ -129,10 +133,10 @@
     for (var step = 0; step < 180; step++) {
       place(step * Math.PI / 90);
       for (i = 0; i < count; i++) {
-        var s = reach * CAMERA / (reach * CAMERA - rz[i]), r = radius[i] * HALO * s;
-        spanX = Math.max(spanX, Math.abs(rx[i] * s) + r);
-        minY = Math.min(minY, ry[i] * s - r);
-        maxY = Math.max(maxY, ry[i] * s + r);
+        var r = radius[i] * HALO;
+        spanX = Math.max(spanX, Math.abs(rx[i]) + r);
+        minY = Math.min(minY, ry[i] - r);
+        maxY = Math.max(maxY, ry[i] + r);
       }
     }
   }
@@ -164,13 +168,12 @@
     centreX = width / 2;
     centreY = height / 2 + scale * (maxY + minY) / 2;
 
-    /* One picture of each kind of atom at each depth, scaled as it is drawn. */
+    /* One picture of each element at each depth. */
     readPalette();
-    var nearest = CAMERA / (CAMERA - 1);
     balls = []; sticks = []; ballSize = [];
-    KINDS.forEach(function (name, k) {
-      var base = palette[name];
-      var r = Math.max(2, RADIUS[name] * scale * nearest), size = Math.ceil(2 * r * HALO) + 2, mid = size / 2;
+    species.forEach(function (symbol, k) {
+      var base = palette[k];
+      var r = Math.max(2, drawn[k] * scale), size = Math.ceil(2 * r * HALO) + 2, mid = size / 2;
       ballSize[k] = size / (2 * r * HALO);
       balls[k] = []; sticks[k] = [];
       for (var level = 0; level < LEVELS; level++) {
@@ -178,16 +181,16 @@
         var sprite = document.createElement('canvas');
         sprite.width = sprite.height = size;
         var g = sprite.getContext('2d');
-        g.fillStyle = css(palette.bg, 0.7);
+        g.fillStyle = css(banner, 0.7);
         g.beginPath(); g.arc(mid, mid, r * HALO, 0, 2 * Math.PI); g.fill();
         var shade = g.createRadialGradient(mid - 0.34 * r, mid - 0.38 * r, 0.04 * r, mid, mid, r);
-        shade.addColorStop(0, css(mix(mix(base, WHITE, 0.34), palette.bg, far)));
-        shade.addColorStop(0.5, css(mix(base, palette.bg, far)));
-        shade.addColorStop(1, css(mix(mix(base, BLACK, 0.4), palette.bg, far)));
+        shade.addColorStop(0, css(mix(mix(base, WHITE, 0.34), banner, far)));
+        shade.addColorStop(0.5, css(mix(base, banner, far)));
+        shade.addColorStop(1, css(mix(mix(base, BLACK, 0.4), banner, far)));
         g.fillStyle = shade;
         g.beginPath(); g.arc(mid, mid, r, 0, 2 * Math.PI); g.fill();
         balls[k][level] = sprite;
-        sticks[k][level] = css(mix(mix(base, BLACK, 0.24), palette.bg, far));
+        sticks[k][level] = css(mix(mix(base, BLACK, 0.24), banner, far));
       }
     });
     return true;
@@ -197,7 +200,7 @@
   function draw() {
     if (!width) return;
     place(angle);
-    var eye = reach * CAMERA, bonds = bondA.length, i, j;
+    var bonds = bondA.length, i, j;
     for (i = 0; i < count; i++) depth[i] = rz[i];
     for (i = 0; i < bonds; i++) {
       var za = rz[bondA[i]], zb = rz[bondB[i]];
@@ -208,25 +211,24 @@
 
     ctx.clearRect(0, 0, width, height);
     ctx.lineCap = 'butt';
+    ctx.lineWidth = Math.max(1, 2 * STICK * scale);
     for (j = 0; j < order.length; j++) {
       var item = order[j], z = depth[item];
       var level = Math.round((reach - z) / (2 * reach) * (LEVELS - 1));
       level = level < 0 ? 0 : level >= LEVELS ? LEVELS - 1 : level;
       if (item < count) {
-        var s = eye / (eye - z), half = radius[item] * HALO * scale * s * ballSize[kind[item]];
-        ctx.drawImage(balls[kind[item]][level], centreX + rx[item] * s * scale - half, centreY - ry[item] * s * scale - half, 2 * half, 2 * half);
+        var half = radius[item] * HALO * scale * ballSize[kind[item]];
+        ctx.drawImage(balls[kind[item]][level], centreX + rx[item] * scale - half, centreY - ry[item] * scale - half, 2 * half, 2 * half);
       } else {
         var bond = (item - count) >> 1, end = (item - count) & 1;
         var from = end ? bondB[bond] : bondA[bond], to = end ? bondA[bond] : bondB[bond];
         var f = bondFrom[2 * bond + end], g = 0.51;
-        var x0 = rx[from] + (rx[to] - rx[from]) * f, y0 = ry[from] + (ry[to] - ry[from]) * f, z0 = rz[from] + (rz[to] - rz[from]) * f;
-        var x1 = rx[from] + (rx[to] - rx[from]) * g, y1 = ry[from] + (ry[to] - ry[from]) * g, z1 = rz[from] + (rz[to] - rz[from]) * g;
-        var s0 = eye / (eye - z0), s1 = eye / (eye - z1);
+        var x0 = rx[from] + (rx[to] - rx[from]) * f, y0 = ry[from] + (ry[to] - ry[from]) * f;
+        var x1 = rx[from] + (rx[to] - rx[from]) * g, y1 = ry[from] + (ry[to] - ry[from]) * g;
         ctx.strokeStyle = sticks[kind[from]][level];
-        ctx.lineWidth = Math.max(1, 2 * STICK * scale * (s0 + s1) / 2);
         ctx.beginPath();
-        ctx.moveTo(centreX + x0 * s0 * scale, centreY - y0 * s0 * scale);
-        ctx.lineTo(centreX + x1 * s1 * scale, centreY - y1 * s1 * scale);
+        ctx.moveTo(centreX + x0 * scale, centreY - y0 * scale);
+        ctx.lineTo(centreX + x1 * scale, centreY - y1 * scale);
         ctx.stroke();
       }
     }

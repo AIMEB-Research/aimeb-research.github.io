@@ -6,12 +6,12 @@
   still image of MOF-5 and the MOF-5 caption are shown.
 {%- endcomment -%}
 {%- assign still = '/assets/img/mof-5.webp' | relative_url -%}
-{%- assign still_alt = 'Ball-and-stick model of MOF-5 showing two open pores between zinc clusters and organic linkers.' -%}
 {%- assign stamp = site.time | date: '%Y%m%d%H%M%S' -%}
 {%- assign fallback = site.data.structures | where: 'id', 'mof-5' | first -%}
+{%- assign still_alt = fallback.description | escape -%}
 <figure class="crystal" data-structure-viewer data-src="{{ '/assets/structures/' | relative_url }}" data-version="{{ stamp }}">
   <div class="crystal-stage" data-still="{{ still }}" data-still-alt="{{ still_alt }}">
-    <noscript><img src="{{ still }}" width="960" height="622" alt="{{ still_alt }}"></noscript>
+    <noscript><img src="{{ still }}" width="960" height="640" alt="{{ still_alt }}"></noscript>
     <canvas hidden></canvas>
   </div>
   <figcaption>
