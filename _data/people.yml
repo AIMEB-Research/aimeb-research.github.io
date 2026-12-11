@@ -41,7 +41,7 @@
 
 - name: Shayan Abaei
   initials: SA
-  groups: [leadership, member]
+  groups: [member]
   role: ""
   affiliations:
     - School of Chemical Engineering, University of Tehran
@@ -74,7 +74,7 @@
     - Centre for Scientific Computing, Department of Physics, University of Cambridge
     - Lucy Cavendish College, University of Cambridge
   location: Cambridge, UK
-  expertise: [Majorana physics, Quantum computing, Scientific computing, Artificial intelligence]
+  expertise: [Quantum many-body theory, Quantum computing, Statistical physics, Scientific computing]
   orcid: 0009-0005-5593-2993
   website: ""
   programmes: []
