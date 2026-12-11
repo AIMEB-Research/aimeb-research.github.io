@@ -1,8 +1,7 @@
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="{{ '/' | relative_url }}" aria-label="AIMEB home">
+    <a class="brand" href="{{ '/' | relative_url }}" aria-label="AIMEB home"{% if page.url == '/' %} aria-current="page"{% endif %}>
       <span class="brand-mark">AIMEB</span>
-      <span class="brand-tag">{{ site.tagline }}</span>
     </a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
       <span class="sr-only">Menu</span>
@@ -10,14 +9,13 @@
     </button>
     <nav id="site-nav" class="site-nav" aria-label="Main">
       <ul>
-        <li><a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>Home</a></li>
         {% for item in site.nav %}
         {% assign item_url = item.url | relative_url %}
         <li><a href="{{ item_url }}"{% if page.url contains item.url %} aria-current="page"{% endif %}>{{ item.title }}</a></li>
         {% endfor %}
-        <li class="nav-tools"><button class="a11y-toggle" type="button" aria-label="Accessibility options" aria-haspopup="dialog" aria-controls="a11y-panel" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="4.5" r="2" fill="currentColor"/><path d="M4 8.5l8 1.5 8-1.5M12 10v5m0 0l-3.5 6.5M12 15l3.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Accessibility</span></button></li>
-        <li><a class="btn btn-small" href="{{ '/contact/' | relative_url }}"{% if page.url contains '/contact/' %} aria-current="page"{% endif %}>Contact</a></li>
+        <li><a href="{{ '/contact/' | relative_url }}"{% if page.url contains '/contact/' %} aria-current="page"{% endif %}>Contact</a></li>
         <li><a class="btn btn-small btn-outline" data-login-link href="{{ '/members/' | relative_url }}"{% if page.url contains '/members/' %} aria-current="page"{% endif %}>Log in</a></li>
+        <li class="nav-tools"><button class="a11y-toggle" type="button" aria-label="Accessibility options" aria-haspopup="dialog" aria-controls="a11y-panel" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="4.5" r="2" fill="currentColor"/><path d="M4 8.5l8 1.5 8-1.5M12 10v5m0 0l-3.5 6.5M12 15l3.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Accessibility</span></button></li>
       </ul>
     </nav>
   </div>

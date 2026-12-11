@@ -1,133 +1,46 @@
 ---
 layout: default
-title: AIMEB – Adaptive Intelligence for Materials, Energy, and Biosystems
+title: AIMEB
 body_class: home
 ---
 <section class="hero">
   <div class="wrap hero-grid">
-    <div class="hero-text">
-      <p class="eyebrow eyebrow-light">Independent international research initiative</p>
-      <h1>Can we predict which molecules, materials and processes will work?</h1>
-      <p class="hero-name">{{ site.long_title }}</p>
-      <p class="hero-lede">We combine physically grounded AI, simulation and mathematics to test predictions and quantify their uncertainty.</p>
-      <div class="actions">
-        <a class="btn" href="{{ '/research/' | relative_url }}">Explore our research</a>
-        <a class="btn btn-ghost" href="{{ '/collaborations/' | relative_url }}">Collaborate with us</a>
-      </div>
+    <div>
+      <h1>{{ site.long_title }}</h1>
+      <p class="hero-lede">We are an independent research network. Our current projects examine how the structure of porous materials affects gas adsorption and how reliably models predict it.</p>
+      <a class="more" href="{{ '/research/' | relative_url }}">Research areas and programmes <span aria-hidden="true">→</span></a>
     </div>
     <figure class="hero-figure">
       {% include hero-graphic.html %}
-      <figcaption>Molecules <span aria-hidden="true">→</span> Materials <span aria-hidden="true">→</span> Systems</figcaption>
+      <figcaption><span>Molecule</span><span>Crystal lattice</span><span>Process network</span></figcaption>
     </figure>
   </div>
 </section>
 
-<section class="section">
-  <div class="wrap">
-    <p class="eyebrow">Explore AIMEB</p>
-    <div class="cards cards-3">
-      <a class="card card-link" href="{{ '/research/' | relative_url }}">
-        <h2 class="h3">Research Landscape</h2>
-        <p>Eight pillars and the flagship programmes that connect them.</p>
-      </a>
-      <a class="card card-link" href="{{ '/outputs/' | relative_url }}">
-        <h2 class="h3">Discover the Evidence</h2>
-        <p>Papers, software, and datasets – verifiable and reusable.</p>
-      </a>
-      <a class="card card-link" href="{{ '/collaborations/' | relative_url }}">
-        <h2 class="h3">AI Across Disciplines</h2>
-        <p>New questions, shaped together with domain experts.</p>
-      </a>
-    </div>
-  </div>
-</section>
-
-<section class="section section-tint">
-  <div class="wrap">
-    <div class="section-head">
-      <div>
-        <p class="eyebrow">Research landscape</p>
-        <h2>Eight Pillars. Shared Methods.</h2>
-      </div>
-      <a class="more" href="{{ '/research/' | relative_url }}">Open the research explorer →</a>
-    </div>
-    <ul class="pillar-strip">
-      {% for pl in site.data.pillars %}
-      <li><a href="{{ '/research/' | relative_url }}#pillar-{{ pl.id }}"><span class="num">{{ pl.id }}</span><span>{{ pl.title }}</span></a></li>
+<div class="wrap home-index">
+  <section aria-labelledby="projects-title">
+    <h2 id="projects-title">Current projects</h2>
+    <ul class="record-list">
+      {% for project in site.data.projects limit: 3 %}
+      <li>
+        <a href="{{ '/research/' | relative_url }}#project-{{ project.id }}">{{ project.title }}</a>
+        <p>{{ project.type }} · {{ site.data.labels.status[project.status] }}</p>
+      </li>
       {% endfor %}
     </ul>
-  </div>
-</section>
-
-<section class="section">
-  <div class="wrap">
-    <div class="section-head">
-      <div>
-        <p class="eyebrow">Current projects</p>
-        <h2>Work in Progress.</h2>
-      </div>
-      <a class="more" href="{{ '/research/' | relative_url }}#projects">All projects →</a>
-    </div>
-    {% include project-list.html %}
-  </div>
-</section>
-
-<section class="section section-tint">
-  <div class="wrap">
-    <p class="eyebrow">How we work</p>
-    <h2>Intelligence That Respects the Science.</h2>
-    <div class="principles">
-      <div><h3>Physically Grounded</h3><p>Models that know the physics and chemistry they are meant to describe.</p></div>
-      <div><h3>Honest About Uncertainty</h3><p>Every prediction comes with a measure of how far it can be trusted.</p></div>
-      <div><h3>Validated at Scale</h3><p>From molecule to process: a result counts when it holds where it is used.</p></div>
-      <div><h3>Open and Reproducible</h3><p>Code, data, and methods released so others can check and build on them.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="wrap">
-    <div class="section-head">
-      <div>
-        <p class="eyebrow">Flagship programmes</p>
-        <h2>Where the Pillars Meet.</h2>
-      </div>
-      <a class="more" href="{{ '/research/' | relative_url }}#programmes">All programmes →</a>
-    </div>
-    <div class="cards cards-3">
-      {% assign progs = site.programmes | sort: 'order' %}
-      {% for p in progs %}
-      <a class="card card-link" href="{{ p.url | relative_url }}">
-        <span class="badge badge-{{ p.status }}">{{ site.data.labels.status[p.status] }}</span>
-        {% if p.acronym != p.title %}<p class="acronym">{{ p.acronym }}</p>{% endif %}
-        <h3>{{ p.title }}</h3>
-        <p>{{ p.summary }}</p>
-      </a>
+    <a class="more" href="{{ '/research/' | relative_url }}#projects">All projects <span aria-hidden="true">→</span></a>
+  </section>
+  <section aria-labelledby="papers-title">
+    <h2 id="papers-title">Publications by members</h2>
+    <ul class="record-list">
+      {% assign papers = site.data.outputs | where: 'type', 'publication' | sort: 'date' | reverse %}
+      {% for paper in papers limit: 3 %}
+      <li>
+        {% if paper.doi and paper.doi != '' %}<a href="https://doi.org/{{ paper.doi }}">{{ paper.title }}</a>{% elsif paper.url and paper.url != '' %}<a href="{{ paper.url }}">{{ paper.title }}</a>{% else %}{{ paper.title }}{% endif %}
+        <p><i>{{ paper.venue }}</i> · {{ paper.year }}{% if paper.origin == 'prior' %} · Prior member work{% endif %}</p>
+      </li>
       {% endfor %}
-    </div>
-  </div>
-</section>
-
-<section class="section section-tint">
-  <div class="wrap split">
-    <div>
-      <p class="eyebrow">Latest</p>
-      <ul class="news-list">
-        {% for item in site.data.news limit: 3 %}
-        <li>
-          <time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: '%-d %B %Y' }}</time>
-          <h3>{{ item.title }}</h3>
-          <p>{{ item.summary }}</p>
-        </li>
-        {% endfor %}
-      </ul>
-      <a class="more" href="{{ '/news/' | relative_url }}">All news →</a>
-    </div>
-    <div class="cta-panel">
-      <p class="eyebrow eyebrow-light">Have a research question?</p>
-      <h2>Bring a Problem. We Bring Adaptive Intelligence.</h2>
-      <p>We welcome excellent researchers from any discipline with a question, data, or a method that could benefit from rigorous AI and modelling.</p>
-      <a class="btn" href="{{ '/collaborations/' | relative_url }}#propose">Propose a collaboration</a>
-    </div>
-  </div>
-</section>
+    </ul>
+    <a class="more" href="{{ '/outputs/' | relative_url }}">All research outputs <span aria-hidden="true">→</span></a>
+  </section>
+</div>
