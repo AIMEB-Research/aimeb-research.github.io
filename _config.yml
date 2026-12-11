@@ -22,7 +22,7 @@ location: Coordinated from Cambridge, UK
 
 # Members area (password-locked pages, see README → Members area).
 # Access requests, password recovery, and profile changes are emailed here.
-members_admin_email: contact@aimeb.org
+members_admin_email: ujaira02@gmail.com
 # Email domains treated as authorised when someone requests access.
 members_authorised_domains: [cam.ac.uk, aimeb.org]
 
