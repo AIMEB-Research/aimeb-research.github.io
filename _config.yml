@@ -42,7 +42,9 @@ nav:
   - title: News
     url: /news/
 
-# Flagship programme pages live in _programmes/ and appear at /research/<name>/
+# Flagship programme pages live in _programmes/ and appear at /research/<name>/.
+# A programme is shown only once it has a summary, a lead and a linked project
+# or output: see _includes/public-programmes.html.
 collections:
   programmes:
     output: true
@@ -54,10 +56,10 @@ defaults:
   - scope: { path: "", type: programmes }
     values: { layout: programme }
 
-# Both plugins are supported by GitHub Pages out of the box.
+# Supported by GitHub Pages out of the box. sitemap.xml is a template in this
+# folder, so that it lists only the programmes that are public.
 plugins:
   - jekyll-seo-tag
-  - jekyll-sitemap
 
 social:
   name: AIMEB

@@ -4,7 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="base-uri 'none'; object-src 'none'; form-action 'none'{% if jekyll.environment == 'production' %}; script-src 'self'; connect-src 'self'{% endif %}">
+  {% assign hidden_programme = false %}
+  {% if page.collection == 'programmes' %}{% include public-programmes.html %}{% unless public_programme_ids contains page.slug %}{% assign hidden_programme = true %}{% endunless %}{% endif %}
+  {% if hidden_programme %}
+  {% comment %} A programme that is not public yet: send visitors to the Research page. {% endcomment %}
+  <title>{{ site.title }}</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta http-equiv="refresh" content="0; url={{ '/research/' | relative_url }}">
+  {% else %}
   {% seo %}
+  {% endif %}
   {% if page.noindex %}<meta name="robots" content="noindex, nofollow">{% endif %}
   <meta name="theme-color" content="#0f2b35">
   <link rel="icon" href="{{ '/assets/img/favicon.svg' | relative_url }}" type="image/svg+xml">

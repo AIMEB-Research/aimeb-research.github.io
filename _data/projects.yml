@@ -8,6 +8,8 @@
 # type:   Research article | Analysis | Review
 # pillars: ids from _data/pillars.yml
 # Add `url:` (preprint/DOI) and `code:` (public repository) once public.
+# programme: optional, a file name from _programmes/ (for example mcfd). A
+#            programme is shown on the site only once a project or output names it.
 
 - id: database-provenance
   title: Database Provenance and the Reliability of Materials Machine Learning

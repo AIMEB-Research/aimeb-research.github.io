@@ -1,0 +1,21 @@
+{%- comment -%}
+  Sets `public_programmes` (in page order) and `public_programme_ids`: the
+  programmes that may be shown on the site. A programme qualifies when it has
+  a `summary`, a `lead`, and at least one project (_data/projects.yml) or
+  output (_data/outputs.yml) whose `programme` is its file name.
+
+  Every list of programmes, every link to one, the programme layout and
+  sitemap.xml use this, so a programme without backing appears nowhere.
+{%- endcomment -%}
+{%- assign public_programmes = "" | split: "" -%}
+{%- assign public_programme_ids = "" | split: "" -%}
+{%- assign programme_candidates = site.programmes | sort: "order" -%}
+{%- for candidate in programme_candidates -%}
+  {%- assign backing_projects = site.data.projects | where: "programme", candidate.slug -%}
+  {%- assign backing_outputs = site.data.outputs | where: "programme", candidate.slug -%}
+  {%- assign backing = backing_projects.size | plus: backing_outputs.size -%}
+  {%- if candidate.summary and candidate.summary != "" and candidate.lead and candidate.lead != "" and backing > 0 -%}
+    {%- assign public_programmes = public_programmes | push: candidate -%}
+    {%- assign public_programme_ids = public_programme_ids | push: candidate.slug -%}
+  {%- endif -%}
+{%- endfor -%}

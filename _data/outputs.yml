@@ -20,7 +20,8 @@
 #   year: 2026
 #   origin: aimeb
 #   themes: [adsorption, machine learning]
-#   programme: mcfd           # optional, file name from _programmes/
+#   programme: mcfd           # optional, file name from _programmes/; a programme is
+#                             # shown on the site only once a project or output names it
 #   doi: 10.xxxx/xxxxx        # or `url:` if there is no DOI
 #   url: ""
 #   code: ""                  # optional link to code/data repository

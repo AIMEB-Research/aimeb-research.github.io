@@ -1,15 +1,15 @@
 ---
 title: Research
 heading: Research
-description: Current projects, research areas and programmes at AIMEB.
+description: Current projects and research areas at AIMEB.
 body_class: research
 ---
-{% assign progs = site.programmes | sort: 'order' %}
+{% include public-programmes.html %}
 <div class="wrap">
   <nav class="section-nav" aria-label="On this page">
     <a href="#projects">Current projects</a>
     <a href="#areas">Research areas</a>
-    <a href="#programmes">Programmes</a>
+    {% if public_programmes.size > 0 %}<a href="#programmes">Programmes</a>{% endif %}
   </nav>
 </div>
 
@@ -20,7 +20,7 @@ body_class: research
   </div>
 </section>
 
-<section class="section" id="areas">
+<section class="section{% if public_programmes.size == 0 %} page-end{% endif %}" id="areas">
   <div class="wrap">
     <h2>Research areas</h2>
     <div class="explorer" data-explorer>
@@ -68,9 +68,8 @@ body_class: research
           <span class="num" aria-hidden="true">{{ pl.id }}</span>
           <h3>{{ pl.title }}</h3>
           <p>{{ pl.summary }}</p>
-          {% comment %} A programme is linked once it has a public summary. {% endcomment %}
           {% assign linked = "" %}
-          {% for p in progs %}{% if p.pillars contains pl.id %}{% capture linked %}{{ linked }}{% if linked != "" %} · {% endif %}{% if p.summary and p.summary != "" %}<a href="{{ p.url | relative_url }}">{{ p.acronym }}</a>{% else %}{{ p.acronym }}{% endif %}{% endcapture %}{% endif %}{% endfor %}
+          {% for p in public_programmes %}{% if p.pillars contains pl.id %}{% capture linked %}{{ linked }}{% if linked != "" %} · {% endif %}<a href="{{ p.url | relative_url }}">{{ p.acronym }}</a>{% endcapture %}{% endif %}{% endfor %}
           {% if linked != "" %}<p class="pillar-progs">Programmes: {{ linked }}</p>{% endif %}
         </li>
         {% endfor %}
@@ -80,27 +79,24 @@ body_class: research
   </div>
 </section>
 
+{% if public_programmes.size > 0 %}
 <section class="section page-end" id="programmes">
   <div class="wrap">
     <h2>Research programmes</h2>
     <ul class="rows">
-      {% for p in progs %}
+      {% for p in public_programmes %}
       <li class="row">
         <div class="row-meta">
           {% if p.acronym != p.title %}<span>{{ p.acronym }}</span>{% endif %}
           <span class="badge badge-{{ p.status }}">{{ site.data.labels.status[p.status] }}</span>
         </div>
         <div class="row-body">
-          {% if p.summary and p.summary != "" %}
           <h3><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h3>
           <p>{{ p.summary }}</p>
-          {% else %}
-          <h3>{{ p.title }}</h3>
-          <p>{{ p.status_note }}</p>
-          {% endif %}
         </div>
       </li>
       {% endfor %}
     </ul>
   </div>
 </section>
+{% endif %}

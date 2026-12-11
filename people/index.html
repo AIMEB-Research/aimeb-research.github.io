@@ -4,6 +4,7 @@ heading: People
 description: AIMEB members and external collaborators, with their affiliations, research interests and ORCID profiles.
 body_class: people
 ---
+{% include public-programmes.html %}
 <section class="section page-end">
   <div class="wrap">
     {% comment %} A filter button appears for each group that has at least one profile. {% endcomment %}
@@ -34,7 +35,7 @@ body_class: people
           <p class="person-links">
             {% if person.orcid and person.orcid != "" %}<a href="https://orcid.org/{{ person.orcid }}">ORCID</a>{% endif %}
             {% if person.website and person.website != "" %}<a href="{{ person.website }}">Website</a>{% endif %}
-            {% for slug in person.programmes %}{% for p in site.programmes %}{% assign pslug = p.slug | default: p.name %}{% if pslug == slug and p.summary and p.summary != "" %}<a href="{{ p.url | relative_url }}">{{ p.acronym }}</a>{% endif %}{% endfor %}{% endfor %}
+            {% for slug in person.programmes %}{% for p in public_programmes %}{% if p.slug == slug %}<a href="{{ p.url | relative_url }}">{{ p.acronym }}</a>{% endif %}{% endfor %}{% endfor %}
           </p>
         </div>
       </li>

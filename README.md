@@ -35,7 +35,7 @@ GitHub Actions runs the same check on pushes to `main` and on pull requests. Pag
 | Navigation, contact details and site settings | `_config.yml` |
 | Shared templates and styles | `_layouts/`, `_includes/`, `assets/css/main.css` |
 
-Follow the examples in the data files. Use approved public descriptions, label the status of work in progress, and distinguish members’ earlier work with `origin: prior`. Give outputs a quoted date, themes and a public source. Programme pages cover the question, approach, evidence, people and outputs.
+Follow the examples in the data files. Use approved public descriptions, label the status of work in progress, and distinguish members’ earlier work with `origin: prior`. Give outputs a quoted date, themes and a public source. Programme pages cover the question, approach, evidence, people and outputs. A programme is shown on the site only when it has a `summary`, a `lead`, and at least one project or output whose `programme` is its file name. Until then it appears in no list and its page sends visitors to the Research page.
 
 ## Homepage structure
 

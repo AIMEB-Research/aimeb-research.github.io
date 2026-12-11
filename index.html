@@ -3,12 +3,13 @@ layout: default
 title: AIMEB
 body_class: home
 ---
+{% include public-programmes.html %}
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
       <h1>{{ site.long_title }}</h1>
       <p class="hero-lede">We are an independent research network. Our current projects examine how the structure of porous materials affects gas adsorption and how reliably models predict it.</p>
-      <a class="more" href="{{ '/research/' | relative_url }}#areas">Research areas and programmes <span aria-hidden="true">→</span></a>
+      <a class="more" href="{{ '/research/' | relative_url }}#areas">Research areas{% if public_programmes.size > 0 %} and programmes{% endif %} <span aria-hidden="true">→</span></a>
     </div>
     {% include hero-graphic.html %}
   </div>

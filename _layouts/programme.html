@@ -2,8 +2,20 @@
 layout: default
 ---
 {% assign p = page %}
-{% assign prog_name = p.slug | default: p.name %}
+{% assign prog_name = p.slug %}
+{% include public-programmes.html %}
+{% unless public_programme_ids contains prog_name %}
+{% comment %} Not public yet (see _includes/public-programmes.html). The page head sends visitors to the Research page. {% endcomment %}
+<header class="page-head">
+  <div class="wrap">
+    <h1>Research</h1>
+    <p class="lede">This page is not available yet. See <a href="{{ '/research/' | relative_url }}">current research</a>.</p>
+  </div>
+</header>
+{% else %}
 {% assign papers = site.data.outputs | where: 'programme', prog_name %}
+{% assign projects = site.data.projects | where: 'programme', prog_name %}
+{% assign lead = site.data.people | where: 'name', p.lead | first %}
 {% assign team = site.data.people | where_exp: 'person', 'person.programmes contains prog_name' %}
 <header class="page-head">
   <div class="wrap">
@@ -39,6 +51,18 @@ layout: default
       <div class="row-body"><p>{{ p.evidence }}</p></div>
     </section>
     {% endif %}
+    {% if projects.size > 0 %}
+    <section class="row" id="projects">
+      <h2 class="row-label">Projects</h2>
+      <div class="row-body">
+        <ul class="plain">
+          {% for project in projects %}
+          <li><a href="{{ '/research/' | relative_url }}#project-{{ project.id }}">{{ project.title }}</a> · {{ site.data.labels.status[project.status] }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </section>
+    {% endif %}
     {% if papers.size > 0 %}
     <section class="row" id="outputs">
       <h2 class="row-label">Outputs</h2>
@@ -51,18 +75,17 @@ layout: default
       </div>
     </section>
     {% endif %}
-    {% if team.size > 0 %}
     <section class="row" id="people">
       <h2 class="row-label">People</h2>
       <div class="row-body">
         <ul class="plain">
-          {% for person in team %}
+          <li>{% if lead %}<a href="{{ '/people/' | relative_url }}#{{ lead.initials | downcase }}">{{ p.lead }}</a>{% else %}{{ p.lead }}{% endif %} · Programme lead</li>
+          {% for person in team %}{% unless person.name == p.lead %}
           <li><a href="{{ '/people/' | relative_url }}#{{ person.initials | downcase }}">{{ person.name }}</a>{% if person.role and person.role != '' %} · {{ person.role }}{% endif %}</li>
-          {% endfor %}
+          {% endunless %}{% endfor %}
         </ul>
       </div>
     </section>
-    {% endif %}
     <section class="row" id="areas">
       <h2 class="row-label">Research areas</h2>
       <div class="row-body">
@@ -76,3 +99,4 @@ layout: default
   </div>
   {{ content }}
 </div>
+{% endunless %}
