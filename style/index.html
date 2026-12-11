@@ -255,7 +255,11 @@ sitemap: false
       </li>
       <li>
         <span>Structure drawing</span>
-        <div><p>The banner draws a framework from its published crystal structure. Atom positions are exact; sizes and colours are schematic and use the four atom colours above. It turns once in 160 seconds and stops for visitors who ask for reduced motion.</p></div>
+        <div><p>The banner draws a framework from its published crystal structure as lit spheres and rods. Atom positions are exact; sizes and colours are schematic and use the four atom colours above. It turns once in 160 seconds and stops for visitors who ask for reduced motion.</p></div>
+      </li>
+      <li>
+        <span>Banner background</span>
+        <div><p>A lattice of dots, 26 px apart, with a faint glow. Under a mouse pointer the lattice bends away from the pointer and a soft light follows it. The light is dithered so that it shows no bands. Touch, reduced motion and the high-contrast setting leave the lattice still.</p></div>
       </li>
     </ul>
   </div>
@@ -281,6 +285,7 @@ sitemap: false
     <ul class="sg-list">
       <li><span>Tokens and styles</span><div><p><code>assets/css/main.css</code>. Colours, fonts and layout values are custom properties in <code>:root</code>. Change a value there and the whole site follows.</p></div></li>
       <li><span>Fonts</span><div><p><code>assets/fonts/</code>, each with its licence. To change the serif, replace the file, the <code>@font-face</code> rule and <code>--display</code>.</p></div></li>
+      <li><span>Banner</span><div><p><code>assets/js/structure-viewer.js</code> draws the structure and <code>assets/js/hero-field.js</code> the background. Without scripts the banner shows a still image, <code>assets/img/mof-5.webp</code>, on a lattice drawn by the stylesheet.</p></div></li>
       <li><span>This page</span><div><p><code>style/index.html</code>, with the names and uses of the colours in <code>_data/style.yml</code>. It is not linked from the navigation and is hidden from search engines.</p></div></li>
     </ul>
   </div>

@@ -296,17 +296,11 @@ time { font-variant-numeric: tabular-nums; }
 }
 .crystal a { color: inherit; text-decoration-color: color-mix(in srgb, currentColor 55%, transparent); }
 .crystal a:hover { color: var(--hero-fg); }
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  html:not([data-motion="reduce"]):not([data-contrast="high"]) .hero::after {
-    content: ""; position: absolute; top: 0; left: 0; pointer-events: none;
-    width: clamp(24rem, 52vw, 52rem); aspect-ratio: 1.6;
-    background: radial-gradient(ellipse closest-side, rgb(76 174 161 / 19%), transparent);
-    opacity: 0;
-    transform: translate(var(--light-x, 0px), var(--light-y, 0px)) translate(-50%, -50%);
-    transition: opacity .45s ease, transform .32s cubic-bezier(.2, .65, .3, 1);
-  }
-  html:not([data-motion="reduce"]):not([data-contrast="high"]) .hero.has-pointer::after { opacity: 1; }
-}
+/* With scripts, assets/js/hero-field.js draws the lattice and the glow on a canvas, where the
+   lattice bends round the pointer; the two rules above are what is left without it. */
+.hero-field { position: absolute; inset: 0; z-index: 0; display: block; width: 100%; height: 100%; pointer-events: none; }
+.hero.has-field { background: var(--hero-bg); }
+.hero.has-field::before { content: none; }
 
 /* Featured paper: its figure beside the title and a short account of the finding. */
 .feature { padding-top: 3.25rem; }
@@ -590,7 +584,7 @@ html:has(dialog[open]) { overflow: hidden; }
 @media (max-width: 44rem) { .sg-list > li { grid-template-columns: minmax(0, 1fr); row-gap: .4rem; } }
 
 @media print {
-  .site-header, .site-footer, .crystal, .filters, .profile-close, .hero::before, .hero::after { display: none; }
+  .site-header, .site-footer, .crystal, .filters, .profile-close, .hero-field, .hero::before { display: none; }
   .hero { background: white; color: black; }
   .hero-grid { display: block; }
   .hero .hero-lede, .hero a { color: black; }

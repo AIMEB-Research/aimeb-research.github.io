@@ -97,39 +97,9 @@
     });
   }
 
-  function setupBannerLight() {
-    var hero = document.querySelector('.hero');
-    if (!hero) return;
-    var pointer = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
-    var frame = 0, x, y;
-
-    hero.addEventListener('pointermove', function (event) {
-      var settings = document.documentElement.dataset;
-      if (!pointer.matches || event.pointerType === 'touch' || settings.motion === 'reduce' || settings.contrast === 'high') return;
-      x = event.clientX;
-      y = event.clientY;
-      if (frame) return;
-      frame = requestAnimationFrame(function () {
-        frame = 0;
-        var box = hero.getBoundingClientRect();
-        hero.style.setProperty('--light-x', (x - box.left) + 'px');
-        hero.style.setProperty('--light-y', (y - box.top) + 'px');
-        hero.classList.add('has-pointer');
-      });
-    });
-    function fadeOut() {
-      cancelAnimationFrame(frame);
-      frame = 0;
-      hero.classList.remove('has-pointer');
-    }
-    hero.addEventListener('pointerleave', fadeOut);
-    hero.addEventListener('pointercancel', fadeOut);
-  }
-
   ready(function () {
     setupA11y();
     setupLoginLink();
-    setupBannerLight();
 
     /* Mobile navigation */
     var toggle = document.querySelector('.nav-toggle');

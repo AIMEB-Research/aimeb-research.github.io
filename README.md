@@ -51,6 +51,8 @@ To add or change a structure, edit its entry in `_data/structures.yml` and its r
 
 Without JavaScript the banner shows `assets/img/mof-5.webp`, a still of the MOF-5 drawing saved from the canvas. Save it again if the drawing style changes.
 
+The model is drawn with WebGL 2 as lit spheres and rods with a depth buffer, so atoms and bonds overlap correctly from every angle. A browser without WebGL 2, or without a graphics card, draws it on a 2D canvas instead, back to front. Behind the model, `assets/js/hero-field.js` draws a lattice of dots that bends round a mouse pointer; it stays still for touch, for reduced motion and in the high-contrast setting.
+
 ## Members area
 
 The public repository holds an encrypted vault at `assets/members/vault.json`. Members use a shared lab password to decrypt it in their browser. Keep the password and the private YAML source outside the checkout.
