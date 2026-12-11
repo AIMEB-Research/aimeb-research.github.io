@@ -1,9 +1,7 @@
 ---
-title: Outputs
-description: Publications, preprints, software, and datasets from AIMEB members – searchable by theme and key term, sortable by date.
-eyebrow: Research outputs
-heading: Discover. Reproduce. Build on.
-lede: A curated catalogue of papers, preprints, software, and datasets. Search by theme or key term, filter by type, and sort by date. Peer-reviewed work, preprints, and members' earlier work are labelled as such.
+title: Research outputs
+heading: Research outputs
+description: Publications, preprints, software and datasets by AIMEB members.
 body_class: outputs
 ---
 {% assign outs = site.data.outputs | sort: 'date' | reverse %}
@@ -40,7 +38,7 @@ body_class: outputs
       <li class="output" data-type="{{ o.type }}" data-date="{{ o.date }}" data-search="{{ search_text | strip_newlines | downcase | escape }}">
         <div class="output-meta">
           <span class="badge{% if o.type == 'preprint' %} badge-in-preparation{% endif %}">{{ site.data.labels.output_type[o.type] }}</span>
-          {% if o.origin == 'prior' %}<span class="badge badge-muted">Prior member work</span>{% else %}<span class="badge badge-active">AIMEB</span>{% endif %}
+          {% if o.origin == 'prior' %}<span class="badge badge-muted">Prior member work</span>{% elsif o.origin == 'aimeb' %}<span class="badge badge-active">AIMEB</span>{% endif %}
           <time datetime="{{ o.date }}">{% if o.date.size == 10 %}{{ o.date | date: '%-d %b %Y' }}{% elsif o.date.size == 7 %}{{ o.date | append: '-01' | date: '%b %Y' }}{% else %}{{ o.date }}{% endif %}</time>
         </div>
         <h2 class="h3">{{ o.title }}</h2>
@@ -62,22 +60,9 @@ body_class: outputs
     <p class="empty-state" data-empty hidden>No outputs match your search. Try a broader term, or <button type="button" class="link-btn" data-clear-inline>clear the search</button>.</p>
     {% else %}
     <div class="empty-state empty-big">
-      <h2 class="h3">The Catalogue Opens With Our First Approved Outputs.</h2>
-      <p>Each entry will show its type, authors, licence, and a persistent identifier (DOI, GitHub, or Zenodo), so every claim on this site links to something you can check.</p>
+      <h2 class="h3">No research outputs listed yet</h2>
       <p><a href="{{ site.github_org }}">Follow AIMEB on GitHub →</a></p>
     </div>
     {% endif %}
-  </div>
-</section>
-
-<section class="section section-tint">
-  <div class="wrap">
-    <p class="eyebrow">Our standard for outputs</p>
-    <div class="principles">
-      <div><h3>Persistent</h3><p>DOIs for papers and archived releases for code and data.</p></div>
-      <div><h3>Reproducible</h3><p>Documentation, versions, and licences that let others rerun the work.</p></div>
-      <div><h3>Attributed</h3><p>Clear authorship, ORCID links, and AIMEB's contribution stated.</p></div>
-      <div><h3>Honest</h3><p>Preprints, prior work, and peer-reviewed results labelled as such.</p></div>
-    </div>
   </div>
 </section>

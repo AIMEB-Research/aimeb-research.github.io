@@ -1,58 +1,34 @@
 ---
 title: Collaborations
-description: AI across disciplines – how researchers in other fields can propose new interdisciplinary work with AIMEB.
-eyebrow: External collaborations / AI across disciplines
-heading: New questions. Shared intelligence.
-lede: The methods we build for materials, energy, and biosystems – reliable learning, uncertainty, inverse problems – travel well. We want to combine them with deep domain expertise in other fields.
+heading: Collaborations
+description: How to propose a research collaboration with AIMEB.
 body_class: collaborations
 ---
-<section class="section section-tight">
-  <div class="wrap">
-    <div class="cards cards-3">
-      {% for t in site.data.collaborations.themes %}
-      <div class="card">
-        <span class="badge badge-{{ t.status }}">{{ site.data.labels.status[t.status] }}</span>
-        <h2 class="h3">{{ t.title }}</h2>
-        <p>{{ t.text }}</p>
-      </div>
+<div class="wrap collaboration-body">
+  <section id="propose">
+    <h2>Propose a project</h2>
+    <p>Send a short note about your research question, the data available, where current methods fall short and how you would validate the result. A description of the data is enough for a first enquiry. Keep confidential material with your team.</p>
+    {% capture body %}Name and affiliation:%0D%0A%0D%0AResearch question:%0D%0A%0D%0AAvailable data:%0D%0A%0D%0ACurrent methods:%0D%0A%0D%0AProposed validation:%0D%0A{% endcapture %}
+    <a class="more" href="mailto:{{ site.contact_email }}?subject=Collaboration%20proposal&amp;body={{ body | strip | replace: ' ', '%20' }}">Email {{ site.contact_email }}</a>
+  </section>
+  <section>
+    <h2>Collaboration topics</h2>
+    <ul class="topic-list">
+      {% for theme in site.data.collaborations.themes %}
+      <li>
+        <h3>{{ theme.title }}</h3>
+        <span class="small muted">{{ site.data.labels.status[theme.status] }}</span>
+        <p>{{ theme.text }}</p>
+      </li>
       {% endfor %}
-    </div>
-    <p class="small muted">Themes marked ‘Example theme’ illustrate where our methods could contribute; they are not confirmed partnerships.</p>
-  </div>
-</section>
-
-<section class="section">
-  <div class="wrap">
-    <div class="flow-band">
-      <p class="eyebrow eyebrow-light">How a new interdisciplinary project begins</p>
-      <ol class="flow">
-        {% for s in site.data.collaborations.steps %}
-        <li><span class="num">{{ s.n }}</span><h3>{{ s.title }}</h3><p>{{ s.text }}</p></li>
-        {% endfor %}
-      </ol>
-    </div>
-  </div>
-</section>
-
-<section class="section section-tint" id="propose">
-  <div class="wrap split">
-    <div>
-      <p class="eyebrow">Propose a collaboration</p>
-      <h2>Have a Research Question?</h2>
-      <p>Send us a short note – half a page is plenty. The most compelling proposals usually answer four things:</p>
-      <ol class="checklist">
-        <li><strong>The question.</strong> What do you want to know, and why does it matter in your field?</li>
-        <li><strong>The data.</strong> What exists, how much, and can it be shared?</li>
-        <li><strong>The method gap.</strong> Where do current approaches fall short?</li>
-        <li><strong>Validation.</strong> How would we know the answer is right?</li>
-      </ol>
-    </div>
-    <div class="side-card">
-      <h3>Start the Conversation</h3>
-      <p>Email us with ‘Collaboration proposal’ in the subject line. We reply to every serious enquiry.</p>
-      {% capture body %}Name and affiliation:%0D%0A%0D%0AResearch question:%0D%0A%0D%0AAvailable data:%0D%0A%0D%0AMethod gap:%0D%0A%0D%0AHow we would validate the result:%0D%0A{% endcapture %}
-      <a class="btn" href="mailto:{{ site.contact_email }}?subject=Collaboration%20proposal&amp;body={{ body | strip | replace: ' ', '%20' }}">Propose a collaboration</a>
-      <p class="small muted">Please do not send confidential or unpublished data by email at this stage.</p>
-    </div>
-  </div>
-</section>
+    </ul>
+  </section>
+  <section>
+    <h2>Project stages</h2>
+    <ol class="stages">
+      {% for step in site.data.collaborations.steps %}
+      <li>{{ step.text }}</li>
+      {% endfor %}
+    </ol>
+  </section>
+</div>

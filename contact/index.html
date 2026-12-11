@@ -1,43 +1,24 @@
 ---
-title: Contact & governance
-description: Contact AIMEB, and read how the initiative is governed – independence, research integrity, privacy, and accessibility.
-eyebrow: Contact & governance
-heading: Get in touch.
-lede: For research enquiries, collaboration proposals, and media, email us. AIMEB is coordinated from Cambridge, UK, and works with researchers internationally.
+title: Contact
+heading: Contact
+description: Research enquiries, collaboration proposals and AIMEB governance policies.
 body_class: contact
 ---
-<section class="section section-tight">
-  <div class="wrap cards cards-3">
-    <div class="card">
-      <h2 class="h3">General Enquiries</h2>
-      <p><a href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a></p>
-    </div>
-    <div class="card">
-      <h2 class="h3">Collaboration Proposals</h2>
-      <p>See <a href="{{ '/collaborations/' | relative_url }}#propose">how to propose a project</a> – a short note is enough.</p>
-    </div>
-    <div class="card">
-      <h2 class="h3">Code &amp; Data</h2>
-      <p>Open repositories on <a href="{{ site.github_org }}">GitHub</a>{% if site.zenodo_community != "" %} and <a href="{{ site.zenodo_community }}">Zenodo</a>{% endif %}.</p>
-    </div>
-  </div>
-</section>
-
-<section class="section section-tint" id="governance">
-  <div class="wrap prose">
-    <p class="eyebrow">Governance</p>
-    <h2>How AIMEB Works</h2>
-
+<div class="wrap contact-body">
+  <p>For research and media enquiries, email <a href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a>.</p>
+  <p>For joint projects, see <a href="{{ '/collaborations/' | relative_url }}#propose">how to propose a collaboration</a>.</p>
+  <section class="prose" id="governance">
+    <h2>Governance and policies</h2>
     <h3 id="independence">Independence</h3>
-    <p>AIMEB is an independent collaborative research initiative. Members take part in a personal research capacity; unless stated otherwise, their participation does not imply endorsement by their employing institutions. Affiliations shown on this site are those of the individual researchers.</p>
+    <p>AIMEB is independent. Members participate in a personal capacity. The affiliations on their profiles identify where they work. Institutional endorsement is stated explicitly when it applies.</p>
 
-    <h3 id="integrity">Research Integrity</h3>
-    <p>We publish only work that has been approved for public release, label its status honestly (concept, preprint, peer-reviewed), credit every contributor, and make code and data available wherever we can. Example themes and programme concepts are identified as such and are not presented as results or partnerships.</p>
+    <h3 id="integrity">Research integrity</h3>
+    <p>We publish work approved for public release, credit contributors and link to code and data where available. The catalogue distinguishes preprints from peer-reviewed papers. Proposed programmes and example collaborations carry their own status labels.</p>
 
     <h3 id="privacy">Privacy</h3>
     <p>This website does not use cookies, analytics, or tracking. It is hosted on GitHub Pages, which may record standard technical information (such as IP addresses) in server logs for security purposes. If you email us, we use your details only to reply and do not share them.</p>
 
     <h3 id="accessibility">Accessibility</h3>
     <p>We aim for this site to meet WCAG 2.2 AA: responsive layout, sufficient colour contrast, text alternatives for graphics, keyboard navigation, and respect for reduced-motion settings. If something does not work for you, please <a href="mailto:{{ site.contact_email }}?subject=Accessibility">tell us</a>.</p>
-  </div>
-</section>
+  </section>
+</div>
