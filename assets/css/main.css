@@ -41,6 +41,18 @@
   --atom-oxygen: #cf7443;
   --atom-nitrogen: #8697d8;
   --atom-carbon: #93a4ad;
+  /* Research filters: one hue per row (Topic teal, Method periwinkle, Scale copper,
+     taken from the banner's atoms), one shade per option. Text is 9:1 or more on
+     every tint and white is 5:1 or more on every fill, in all colour-vision types. */
+  --topic-text: #003730; --topic-edge: #028779; --topic-stripe: #006559;
+  --topic-tint-1: #e0fcf6; --topic-tint-2: #d1f7ef; --topic-tint-3: #c2f1e8; --topic-tint-4: #b5ece1; --topic-tint-5: #a7e6db;
+  --topic-fill-1: #007467; --topic-fill-2: #00695c; --topic-fill-3: #005d51; --topic-fill-4: #005246; --topic-fill-5: #00473c;
+  --method-text: #2b294b; --method-edge: #6f6bad; --method-stripe: #514d85;
+  --method-tint-1: #f2f2ff; --method-tint-2: #eaeaff; --method-tint-3: #e2e2ff; --method-tint-4: #dadaff; --method-tint-5: #d2d2ff;
+  --method-fill-1: #5e5b97; --method-fill-2: #534f8b; --method-fill-3: #48447e; --method-fill-4: #3e3972; --method-fill-5: #342e66;
+  --scale-text: #44250c; --scale-edge: #a16336; --scale-stripe: #7b461e;
+  --scale-tint-1: #fff0e2; --scale-tint-2: #ffe7d4; --scale-tint-3: #ffdec7; --scale-tint-4: #fed5bb; --scale-tint-5: #fbcdaf;
+  --scale-fill-1: #8c5329; --scale-fill-2: #80481c; --scale-fill-3: #743d0e; --scale-fill-4: #673200; --scale-fill-5: #5b2700;
   --radius: 5px;
   --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --display: "AIMEB Serif", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
@@ -192,6 +204,31 @@ time { font-variant-numeric: tabular-nums; }
 }
 .filter-chips button:hover, .seg label:hover span { border-color: var(--ink); }
 .filter-chips button[aria-pressed="true"], .seg input:checked + span { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+/* Research filters, colour-coded by row (tokens in :root) */
+.filter-chips[data-facet="problems"] { --c-text: var(--topic-text); --c-edge: var(--topic-edge); --c-stripe: var(--topic-stripe); }
+.filter-chips[data-facet="problems"] > :nth-child(1) { --c-tint: var(--topic-tint-1); --c-fill: var(--topic-fill-1); }
+.filter-chips[data-facet="problems"] > :nth-child(2) { --c-tint: var(--topic-tint-2); --c-fill: var(--topic-fill-2); }
+.filter-chips[data-facet="problems"] > :nth-child(3) { --c-tint: var(--topic-tint-3); --c-fill: var(--topic-fill-3); }
+.filter-chips[data-facet="problems"] > :nth-child(4) { --c-tint: var(--topic-tint-4); --c-fill: var(--topic-fill-4); }
+.filter-chips[data-facet="problems"] > :nth-child(5) { --c-tint: var(--topic-tint-5); --c-fill: var(--topic-fill-5); }
+.filter-chips[data-facet="methods"] { --c-text: var(--method-text); --c-edge: var(--method-edge); --c-stripe: var(--method-stripe); }
+.filter-chips[data-facet="methods"] > :nth-child(1) { --c-tint: var(--method-tint-1); --c-fill: var(--method-fill-1); }
+.filter-chips[data-facet="methods"] > :nth-child(2) { --c-tint: var(--method-tint-2); --c-fill: var(--method-fill-2); }
+.filter-chips[data-facet="methods"] > :nth-child(3) { --c-tint: var(--method-tint-3); --c-fill: var(--method-fill-3); }
+.filter-chips[data-facet="methods"] > :nth-child(4) { --c-tint: var(--method-tint-4); --c-fill: var(--method-fill-4); }
+.filter-chips[data-facet="methods"] > :nth-child(5) { --c-tint: var(--method-tint-5); --c-fill: var(--method-fill-5); }
+.filter-chips[data-facet="scales"] { --c-text: var(--scale-text); --c-edge: var(--scale-edge); --c-stripe: var(--scale-stripe); }
+.filter-chips[data-facet="scales"] > :nth-child(1) { --c-tint: var(--scale-tint-1); --c-fill: var(--scale-fill-1); }
+.filter-chips[data-facet="scales"] > :nth-child(2) { --c-tint: var(--scale-tint-2); --c-fill: var(--scale-fill-2); }
+.filter-chips[data-facet="scales"] > :nth-child(3) { --c-tint: var(--scale-tint-3); --c-fill: var(--scale-fill-3); }
+.filter-chips[data-facet="scales"] > :nth-child(4) { --c-tint: var(--scale-tint-4); --c-fill: var(--scale-fill-4); }
+.filter-chips[data-facet="scales"] > :nth-child(5) { --c-tint: var(--scale-tint-5); --c-fill: var(--scale-fill-5); }
+.filter-chips[data-facet] button { background: var(--c-tint); border-color: var(--c-edge); color: var(--c-text); font-weight: 500; }
+.filter-chips[data-facet] button:hover { border-color: var(--c-stripe); box-shadow: inset 0 0 0 1px var(--c-stripe); }
+.filter-chips[data-facet] button[aria-pressed="true"] { background: var(--c-fill); border-color: var(--c-fill); color: #ffffff; box-shadow: none; }
+/* High contrast: black on white, with a solid stripe in the row colour */
+html[data-contrast="high"] .filter-chips[data-facet] button { background: #ffffff; border-color: #000000; border-left: 5px solid var(--c-stripe); color: #000000; }
+html[data-contrast="high"] .filter-chips[data-facet] button[aria-pressed="true"] { background: #000000; border-color: #000000; border-left-color: var(--c-stripe); color: #ffffff; }
 .link-btn { font: inherit; background: none; border: 0; padding: 0; color: var(--accent); text-decoration: underline; text-decoration-thickness: .06em; text-underline-offset: .2em; cursor: pointer; }
 .filter-status { margin: .75rem 0; font-size: .8125rem; color: var(--ink-2); }
 .filter-status .link-btn { margin-left: .5rem; }
