@@ -38,6 +38,7 @@ body_class: home
       <p class="feature-summary">{{ featured.summary }}</p>
       <p class="feature-links">
         <a class="more" href="{{ featured_url }}">Read the paper <span aria-hidden="true">→</span></a>
+        {% capture arrow %} <span aria-hidden="true">→</span>{% endcapture %}{% include output-links.html output=featured class="more" after=arrow %}
         {% if featured_area %}<a class="more" href="{{ '/research/' | relative_url }}#pillar-{{ featured_area.id }}">{{ featured_area.title }} <span aria-hidden="true">→</span></a>{% endif %}
       </p>
     </div>

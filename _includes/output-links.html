@@ -1,0 +1,17 @@
+{%- comment -%}
+  The links a paper has besides its own: its preprint (arXiv or ChemRxiv), its code and
+  data repository (GitHub) and its archived release (Zenodo). `class` is optional.
+{%- endcomment -%}
+{%- assign o = include.output -%}
+{%- if o.preprint and o.preprint != "" -%}
+  {%- assign where = o.preprint | downcase -%}
+  {%- assign first_four = o.preprint | slice: 0, 4 -%}
+  <a{% if include.class %} class="{{ include.class }}"{% endif %} href="{% if first_four == 'http' %}{{ o.preprint }}{% else %}https://doi.org/{{ o.preprint }}{% endif %}">Preprint{% if where contains 'chemrxiv' %} on ChemRxiv{% elsif where contains 'arxiv' %} on arXiv{% endif %}{{ include.after }}</a>
+{% endif -%}
+{%- if o.code and o.code != "" -%}
+  {%- assign where = o.code | downcase -%}
+  <a{% if include.class %} class="{{ include.class }}"{% endif %} href="{{ o.code }}">{% if where contains 'github.com' %}Code on GitHub{% elsif where contains 'zenodo' %}Code on Zenodo{% else %}Code{% endif %}{{ include.after }}</a>
+{% endif -%}
+{%- if o.archive and o.archive != "" -%}
+  <a{% if include.class %} class="{{ include.class }}"{% endif %} href="{{ o.archive }}">Archive on Zenodo{{ include.after }}</a>
+{% endif -%}

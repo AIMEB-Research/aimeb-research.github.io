@@ -30,7 +30,9 @@
 #                             # shown on the site only once a project or output names it
 #   doi: 10.xxxx/xxxxx        # or `url:` if there is no DOI
 #   url: ""
-#   code: ""                  # optional link to code/data repository
+#   preprint: 10.xxxx/xxxxx   # journal papers: DOI (or URL) of the arXiv or ChemRxiv version
+#   code: ""                  # link to the code and data repository (GitHub)
+#   archive: ""               # link to the archived release (Zenodo DOI)
 #   licence: ""               # software / datasets
 #   note: ""                  # e.g. "Version 2, 26 Nov 2026"
 
@@ -38,6 +40,9 @@
 # Peer-reviewed publications (members' work before AIMEB).
 # Titles are written exactly as on the publisher's page. Dates are the
 # first-published dates (month only where the publisher page gave no day).
+# `preprint`, `code` and `archive` were matched on 2026-12-12: preprints from
+# Crossref (its own preprint links, or the same authors and subject), and
+# repositories from the paper title or subject in each repository's README.
 # ---------------------------------------------------------------------------
 
 - type: publication
@@ -50,6 +55,7 @@
   themes: [adsorption, machine learning, trust and uncertainty, descriptors, screening]
   pillars: ["06", "01", "07"]
   doi: 10.1039/D6TA05505B
+  preprint: 10.26434/chemrxiv.15003753/v2
   code: https://github.com/Asgari-research/interpretable-mof-failure-maps
 
 - type: publication
@@ -62,6 +68,9 @@
   themes: [adsorption, machine learning, benchmarking, reproducibility]
   pillars: ["06"]
   doi: 10.1039/D6DD00351F
+  preprint: 10.26434/chemrxiv.15003455/v2
+  code: https://github.com/Asgari-research/mof-ml-benchmark-maturity
+  archive: https://doi.org/10.5281/zenodo.22080791
 
 - type: publication
   title: "How far can simple descriptors go? A chemistry-led benchmark for MOF water and activation stability"
@@ -73,6 +82,7 @@
   themes: [stability, water stability, descriptors, benchmarking, machine learning]
   pillars: ["01", "06"]
   doi: 10.1039/D6TA03496A
+  preprint: 10.26434/chemrxiv.15002010/v3
 
 - type: publication
   title: When does framework topology matter beyond pore metrics in MOF adsorption prediction?
@@ -84,6 +94,8 @@
   themes: [adsorption, topology, descriptors, machine learning]
   pillars: ["01", "06"]
   doi: 10.1016/j.seppur.2026.139617
+  preprint: 10.26434/chemrxiv.15005002/v1
+  code: https://github.com/Asgari-research/mof-topology-geometry-benchmark
 
 - type: publication
   title: "Decoding the unseen: unsupervised anomaly detection in metal–organic frameworks for discovery beyond the norm"
@@ -95,6 +107,8 @@
   themes: [anomaly detection, unsupervised learning, discovery, databases]
   pillars: ["01", "06"]
   doi: 10.1039/D5SC06431G
+  preprint: 10.26434/chemrxiv-2025-hhr97-v3
+  code: https://github.com/alimardani76/Anomaly_Detection_CHEM_AD
   featured: true
   summary: >-
     CHEM-AD is an unsupervised pipeline that finds unusual metal–organic frameworks. An autoencoder
@@ -123,12 +137,24 @@
   pillars: ["08", "05", "04"]
   doi: 10.1039/D5CS00166H
 
+- type: publication
+  title: "Explainable machine learning for low-emission methane tri-reforming: Carbon formation, hydrogen production, and operating-window optimization"
+  authors: Z. Yaghoubi, M. Mansouri, H. Alimardani, A. Fazeli, M. Asgari
+  venue: International Journal of Hydrogen Energy, 287, 158010
+  date: "2026-11"   # issue date in Crossref; the publisher page was not checked
+  year: 2026
+  origin: prior
+  themes: [methane reforming, hydrogen, catalysis, explainable machine learning]
+  pillars: ["04", "05", "06", "07"]
+  doi: 10.1016/j.ijhydene.2026.158010
+  preprint: 10.26434/chemrxiv.15003009/v3
+  code: https://github.com/alimardani76/Tri_Reforming_Analysis
+
 # ---------------------------------------------------------------------------
 # Preprints (ChemRxiv, not peer reviewed) with M. Asgari as an author, 2026.
 # Preprints that have since appeared as journal papers above are not repeated.
 # Titles are written exactly as on ChemRxiv (capitalisation included).
 # `date` is the posting date of the version linked.
-# Two entries still link to ChemRxiv's daily listing because no DOI was found.
 # ---------------------------------------------------------------------------
 
 - type: preprint
@@ -141,6 +167,7 @@
   themes: [carbon capture, CO₂/N₂ separation, CALF-20, process control, operability]
   pillars: ["05", "04"]
   doi: 10.26434/chemrxiv.15012580/v1
+  code: https://github.com/Asgari-research/feed-operability-control-authority
 
 - type: preprint
   title: Matched Metal–Organic Frameworks Reveal How Chemistry and Pore Structure Shape Gas Adsorption
@@ -163,19 +190,8 @@
   themes: [operating conditions, screening, descriptors, interpretability, process]
   pillars: ["08", "01", "07"]
   doi: 10.26434/chemrxiv.15006212/v2
+  code: https://github.com/alimardani76/Rule_MOF
   note: Version 2 (version 1 posted 17 July 2026)
-
-- type: preprint
-  title: "Explainable Machine Learning for Low-Emission Methane Tri-Reforming: Carbon Formation, Hydrogen Production, and Operating-Window Optimization"
-  authors: Z. Yaghoubi, M. Mansouri, H. Alimardani, A. Fazeli, M. Asgari
-  venue: ChemRxiv
-  date: "2026-11-26"
-  year: 2026
-  origin: prior
-  themes: [methane reforming, hydrogen, catalysis, explainable machine learning]
-  pillars: ["04", "05", "06", "07"]
-  doi: 10.26434/chemrxiv.15003009/v3
-  note: Version 3
 
 - type: preprint
   title: Directional Prediction Errors Reveal Systematic Underprediction of Low-Pressure Carbon Dioxide Adsorption in Compact Metal–Organic Frameworks
@@ -187,6 +203,7 @@
   themes: [carbon capture, CO₂ adsorption, prediction error, isotherms, machine learning]
   pillars: ["06", "04", "07"]
   doi: 10.26434/chemrxiv.15010251/v1
+  code: https://github.com/Asgari-research/MOF-Adsorption-Regimes
 
 - type: preprint
   title: Adsorption regime changes the information needed for data-driven metal–organic framework screening
@@ -197,7 +214,7 @@
   origin: prior
   themes: [adsorption, screening, data requirements, descriptors, CO₂/CH₄]
   pillars: ["01", "06"]
-  url: https://chemrxiv.org/toc/chemrxiv/2026/1012
+  doi: 10.26434/chemrxiv.15010304/v1
 
 - type: preprint
   title: "Beyond Materials Rankings: When Adsorption or Membranes Win for CO₂/CH₄ Separation"
@@ -209,6 +226,7 @@
   themes: [CO₂/CH₄ separation, membranes, adsorption, process comparison]
   pillars: ["08", "05", "04"]
   doi: 10.26434/chemrxiv.15010238/v1
+  code: https://github.com/Asgari-research/co2-ch4-technology-crossover
 
 - type: preprint
   title: "Stable Models, Unstable Candidates: Target Transferability in MOF Machine Learning for Gas Uptake Prediction"
@@ -220,6 +238,7 @@
   themes: [transfer learning, adsorption, carbon capture, methane storage, descriptors]
   pillars: ["06"]
   doi: 10.26434/chemrxiv.15007729/v1
+  code: https://github.com/Asgari-research/mof-target-transferability
 
 - type: preprint
   title: When Are Simple Descriptors Enough in MOF Adsorption Machine Learning?
@@ -230,5 +249,6 @@
   origin: prior
   themes: [descriptors, adsorption, topology, benchmarking, machine learning]
   pillars: ["01", "06"]
-  url: https://chemrxiv.org/toc/chemrxiv/2026/0420
+  doi: 10.26434/chemrxiv.15002252/v1
   code: https://github.com/alimardani76/MOF_enough
+  note: Version 1 (version 2 is titled “Descriptor Adequacy as a Materials-Regime Principle in MOF Adsorption Machine Learning”)

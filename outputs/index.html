@@ -54,7 +54,7 @@ body_class: outputs
           <p class="output-links">
             {% if o.doi and o.doi != "" %}<a class="doi" href="https://doi.org/{{ o.doi }}">doi:{{ o.doi }}</a>{% endif %}
             {% if o.url and o.url != "" %}<a href="{{ o.url }}">{% if o.type == 'software' %}Code{% elsif o.type == 'dataset' %}Data{% elsif o.type == 'preprint' %}ChemRxiv listing{% else %}Link{% endif %}</a>{% endif %}
-            {% if o.code and o.code != "" %}<a href="{{ o.code }}">Code</a>{% endif %}
+            {% include output-links.html output=o %}
           </p>
         </div>
       </li>
