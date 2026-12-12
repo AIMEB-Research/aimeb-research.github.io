@@ -23,7 +23,7 @@ why: >-
   membrane or reactor. This programme examines which material properties predict
   performance under the conditions of the process.
 approach: >-
-  The proposed work combines molecular simulation, machine learning and
+  The proposed work combines molecular simulation, machine learning, and
   uncertainty quantification. Validation would assess each material under
   the operating conditions of the process.
 pathway:

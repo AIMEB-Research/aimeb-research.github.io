@@ -1,7 +1,7 @@
 ---
 layout: members
-title: Log in – Members area
-heading: Log in
+title: Log In – Members Area
+heading: Log In
 lede: The members area holds AIMEB's current projects, papers in progress, and lab contacts. It is locked with the lab password.
 members: signin
 noindex: true
@@ -10,7 +10,7 @@ body_class: members
 ---
 <div class="members-signin">
   <section class="side-card" aria-labelledby="signin-title">
-    <h2 id="signin-title" class="h3">Lab password</h2>
+    <h2 id="signin-title" class="h3">Lab Password</h2>
     <div class="signin-done" data-signed-in hidden>
       <p>You're signed in on this device.</p>
       <p class="actions"><a class="btn" href="{{ '/members/home/' | relative_url }}">Go to the members area</a> <button type="button" class="btn btn-outline" data-signout>Sign out</button></p>
@@ -27,7 +27,7 @@ body_class: members
   </section>
 
   <section class="side-card" id="request-access" aria-labelledby="request-title">
-    <h2 id="request-title" class="h3">Request access</h2>
+    <h2 id="request-title" class="h3">Request Access</h2>
     <p>Members and invited collaborators can request the lab password. Requests from an authorised address ({% for d in site.members_authorised_domains %}@{{ d }}{% unless forloop.last %}, {% endunless %}{% endfor %}) or from a listed lab member are approved by the administrator, who sends the password privately.</p>
     <form class="form-stack" method="post" data-request-form hidden data-domains="{{ site.members_authorised_domains | join: ' ' }}">
       <label for="rq-name">Full name</label>
@@ -46,7 +46,7 @@ body_class: members
   </section>
 
   <section class="side-card" id="recovery" aria-labelledby="recovery-title">
-    <h2 id="recovery-title" class="h3">Forgotten the password?</h2>
+    <h2 id="recovery-title" class="h3">Forgotten the Password?</h2>
     <p>Ask the administrator to send it again. Write from the email address the lab has on record for you, so they can confirm it's you.</p>
     <p><a class="btn btn-outline" data-recovery-link href="mailto:{{ site.members_admin_email | default: site.contact_email }}?subject=AIMEB%20members%3A%20password%20reminder">Email the administrator</a></p>
     <p class="small muted">If you think the password has been shared with someone who shouldn't have it, say so in your email: the administrator will change it for everyone.</p>

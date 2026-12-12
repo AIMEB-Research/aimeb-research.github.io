@@ -1,8 +1,8 @@
 ---
-title: Style guide
-heading: Style guide
-lede: The fonts, colours, layout and components of this site. The values shown are read from the stylesheet when the page loads, so they are the ones in use.
-description: Fonts, colours, layout and components of the AIMEB website.
+title: Style Guide
+heading: Style Guide
+lede: The fonts, colours, layout, and components of this site. The values shown are read from the stylesheet when the page loads, so they are the ones in use.
+description: Fonts, colours, layout, and components of the AIMEB website.
 body_class: style
 noindex: true
 sitemap: false
@@ -28,7 +28,7 @@ sitemap: false
       <li>Everything on a page has a purpose. Decoration that carries no information is left out.</li>
       <li>One light theme, one accent colour, two typefaces.</li>
       <li>Hairlines and white space separate things. Boxes and shadows are for overlays only.</li>
-      <li>Every claim links to its evidence: a paper, a project or a person.</li>
+      <li>Every claim links to its evidence: a paper, a project, or a person.</li>
       <li>Accessibility settings and the members' sign-in stay in the footer.</li>
     </ul>
   </div>
@@ -65,7 +65,7 @@ sitemap: false
         <span>Serif</span>
         <div>
           <p class="h2">AIMEB Serif</p>
-          <p>Page titles, section headings, and the names of people, research areas and the featured paper, at weight 500. The AIMEB wordmark in the header uses it at weight 600 with wide letter-spacing. It is a Latin subset of Lora, under the SIL Open Font License.</p>
+          <p>Page titles, section headings, and the names of people, research areas, and the featured paper, at weight 500. The AIMEB wordmark in the header uses it at weight 600 with wide letter-spacing. It is a Latin subset of Lora, under the SIL Open Font License.</p>
           <span class="sg-code">var(--display)</span>
         </div>
       </li>
@@ -90,13 +90,13 @@ sitemap: false
     <h3 class="spec-title">Scale</h3>
     <ul class="sg-list">
       <li><span>Page title</span><div><p class="h1" data-spec>Research</p><span class="sg-code" data-spec-out></span><span class="sg-code">h1</span></div></li>
-      <li><span>Section heading</span><div><p class="h2" data-spec>Research areas</p><span class="sg-code" data-spec-out></span><span class="sg-code">h2 without a class</span></div></li>
-      <li><span>Name or area</span><div><p class="person-name" data-spec>Materials discovery</p><span class="sg-code" data-spec-out></span><span class="sg-code">.person-name, .area h3</span></div></li>
+      <li><span>Section heading</span><div><p class="h2" data-spec>Research Areas</p><span class="sg-code" data-spec-out></span><span class="sg-code">h2 without a class</span></div></li>
+      <li><span>Name or area</span><div><p class="person-name" data-spec>Materials Discovery</p><span class="sg-code" data-spec-out></span><span class="sg-code">.person-name, .area h3</span></div></li>
       <li><span>Item title</span><div><p class="h3" data-spec>Database Provenance and the Reliability of Materials Machine Learning</p><span class="sg-code" data-spec-out></span><span class="sg-code">h3, .h3</span></div></li>
       <li><span>Lead</span><div><p class="area-focus" data-spec>Machine-learning screening of metal–organic frameworks for gas adsorption and stability.</p><span class="sg-code" data-spec-out></span><span class="sg-code">.area-focus</span></div></li>
       <li><span>Text</span><div><p data-spec>An autoencoder learns what typical frameworks look like and scores each structure by how poorly it is reconstructed.</p><span class="sg-code" data-spec-out></span><span class="sg-code">p</span></div></li>
       <li><span>Secondary</span><div><p class="meta" data-spec>Chemical Science, 17, 7967–7985 · 2026</p><span class="sg-code" data-spec-out></span><span class="sg-code">.meta</span></div></li>
-      <li><span>Label</span><div><p class="row-label" data-spec>Under review</p><span class="sg-code" data-spec-out></span><span class="sg-code">.row-label</span></div></li>
+      <li><span>Label</span><div><p class="row-label" data-spec>Under Review</p><span class="sg-code" data-spec-out></span><span class="sg-code">.row-label</span></div></li>
     </ul>
   </div>
 </section>
@@ -114,8 +114,8 @@ sitemap: false
           <p>The basic pattern: a label column and a content column, with a hairline above. Rows stack into one column below 44rem.</p>
           <div class="sg-demo">
             <ul class="rows">
-              <li class="row"><div class="row-meta"><span>Analysis</span><span class="badge">Under review</span></div><div class="row-body"><h3>Title of the item</h3><p>One or two sentences on what it is.</p></div></li>
-              <li class="row"><div class="row-meta"><span>Review</span><span class="badge">In preparation</span></div><div class="row-body"><h3>Title of the next item</h3><p>Each row has the same two columns.</p></div></li>
+              <li class="row"><div class="row-meta"><span>Analysis</span><span class="badge">Under Review</span></div><div class="row-body"><h3>Title of the Item</h3><p>One or two sentences on what it is.</p></div></li>
+              <li class="row"><div class="row-meta"><span>Review</span><span class="badge">In Preparation</span></div><div class="row-body"><h3>Title of the Next Item</h3><p>Each row has the same two columns.</p></div></li>
             </ul>
           </div>
           <span class="sg-code">ul.rows &gt; li.row &gt; .row-meta + .row-body</span>
@@ -125,7 +125,7 @@ sitemap: false
         <span>Widths at which the layout changes</span>
         <div>
           <ul class="marked">
-            <li>44rem: rows, the banner and the landing-page columns stack; the navigation becomes a menu.</li>
+            <li>44rem: rows, the banner, and the landing-page columns stack; the navigation becomes a menu.</li>
             <li>52rem: people and the featured paper go to one column.</li>
             <li>56rem: a research area's figure moves under its text.</li>
           </ul>
@@ -160,7 +160,7 @@ sitemap: false
       <li>
         <span>Status</span>
         <div>
-          <div class="sg-row-inline"><span class="badge badge-in-preparation">In preparation</span><span class="badge badge-under-review">Under review</span><span class="badge badge-published">Published</span></div>
+          <div class="sg-row-inline"><span class="badge badge-in-preparation">In Preparation</span><span class="badge badge-under-review">Under Review</span><span class="badge badge-published">Published</span></div>
           <span class="sg-code">.badge, .badge-published</span>
         </div>
       </li>
@@ -174,14 +174,14 @@ sitemap: false
       <li>
         <span>Disclosure</span>
         <div>
-          <details class="filters"><summary>Filter by topic, method or scale</summary><p class="meta">The content that opens.</p></details>
+          <details class="filters"><summary>Filter by Topic, Method, or Scale</summary><p class="meta">The content that opens.</p></details>
           <span class="sg-code">details.filters, details.area-papers</span>
         </div>
       </li>
       <li>
         <span>Marked list</span>
         <div>
-          <ul class="marked"><li>Geometric, chemical and topological descriptors of pore structure</li><li>Unsupervised anomaly detection with autoencoders</li></ul>
+          <ul class="marked"><li>Geometric, chemical, and topological descriptors of pore structure</li><li>Unsupervised anomaly detection with autoencoders</li></ul>
           <span class="sg-code">ul.marked</span>
         </div>
       </li>
@@ -259,7 +259,7 @@ sitemap: false
       </li>
       <li>
         <span>Banner background</span>
-        <div><p>A lattice of dots, 26 px apart, with a faint glow. Under a mouse pointer the lattice bends away from the pointer and a soft light follows it. The light is dithered so that it shows no bands. Touch, reduced motion and the high-contrast setting leave the lattice still.</p></div>
+        <div><p>A lattice of dots, 26 px apart, with a faint glow. Under a mouse pointer the lattice bends away from the pointer and a soft light follows it. The light is dithered so that it shows no bands. Touch, reduced motion, and the high-contrast setting leave the lattice still.</p></div>
       </li>
     </ul>
   </div>
@@ -269,11 +269,11 @@ sitemap: false
   <div class="wrap">
     <h2>Writing</h2>
     <ul class="marked">
-      <li>British English.</li>
-      <li>Headings name what follows: “Research areas”, “Current projects”. No slogans and no questions as headings.</li>
+      <li>British English, with the Oxford comma (“methods, data, and code”).</li>
+      <li>Headings name what follows, in title case: “Research Areas”, “Current Projects”. Short words (a, an, the, and, or, of, in, on, to, by, for) stay lower case. Paper titles keep the capitalisation their publisher uses. No slogans as headings.</li><li>Longer passages of text are justified, with hyphenation and the smallest word gaps the browser can find.</li>
       <li>Say what was done, with what method, on how much data. Give numbers with their units.</li>
-      <li>Claim only what a linked paper or project supports. Work that is not finished is labelled “In preparation” or “Under review”.</li>
-      <li>Papers written before AIMEB existed are labelled “Prior member work”.</li>
+      <li>Claim only what a linked paper or project supports. Work that is not finished is labelled “In Preparation” or “Under Review”.</li>
+      <li>Papers written before AIMEB existed are labelled “Prior Member Work”.</li>
       <li>A profile is published only with the person's agreement to its text.</li>
     </ul>
   </div>
@@ -283,7 +283,7 @@ sitemap: false
   <div class="wrap">
     <h2>Files</h2>
     <ul class="sg-list">
-      <li><span>Tokens and styles</span><div><p><code>assets/css/main.css</code>. Colours, fonts and layout values are custom properties in <code>:root</code>. Change a value there and the whole site follows.</p></div></li>
+      <li><span>Tokens and styles</span><div><p><code>assets/css/main.css</code>. Colours, fonts, and layout values are custom properties in <code>:root</code>. Change a value there and the whole site follows.</p></div></li>
       <li><span>Fonts</span><div><p><code>assets/fonts/</code>, each with its licence. To change the serif, replace the file, the <code>@font-face</code> rule and <code>--display</code>.</p></div></li>
       <li><span>Banner</span><div><p><code>assets/js/structure-viewer.js</code> draws the structure and <code>assets/js/hero-field.js</code> the background. Without scripts the banner shows a still image, <code>assets/img/mof-5.webp</code>, on a lattice drawn by the stylesheet.</p></div></li>
       <li><span>This page</span><div><p><code>style/index.html</code>, with the names and uses of the colours in <code>_data/style.yml</code>. It is not linked from the navigation and is hidden from search engines.</p></div></li>

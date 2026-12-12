@@ -1,16 +1,16 @@
 ---
 title: Research
 heading: Research
-description: Research areas, the methods behind them and current projects at AIMEB.
+description: Research areas, the methods behind them, and current projects at AIMEB.
 body_class: research
 ---
 {% include public-programmes.html %}
 <section class="section" id="areas">
   <div class="wrap">
-    <h2>Research areas</h2>
+    <h2>Research Areas</h2>
     <div class="explorer" data-explorer>
       <details class="filters">
-        <summary>Filter by topic, method or scale</summary>
+        <summary>Filter by Topic, Method, or Scale</summary>
         <div class="filter-row">
           <span class="filter-label" id="f-problem">Topic</span>
           <div class="filter-chips" data-facet="problems" aria-labelledby="f-problem">
@@ -24,10 +24,10 @@ body_class: research
         <div class="filter-row">
           <span class="filter-label" id="f-method">Method</span>
           <div class="filter-chips" data-facet="methods" aria-labelledby="f-method">
-            <button type="button" data-value="ml" aria-pressed="false">Machine learning</button>
+            <button type="button" data-value="ml" aria-pressed="false">Machine Learning</button>
             <button type="button" data-value="simulation" aria-pressed="false">Simulation</button>
             <button type="button" data-value="maths" aria-pressed="false">Mathematics</button>
-            <button type="button" data-value="process-modelling" aria-pressed="false">Process modelling</button>
+            <button type="button" data-value="process-modelling" aria-pressed="false">Process Modelling</button>
             <button type="button" data-value="data" aria-pressed="false">Data</button>
           </div>
         </div>
@@ -75,7 +75,7 @@ body_class: research
                 <dt>Papers</dt>
                 <dd>
                   <details class="area-papers">
-                    <summary>{{ area_outputs.size }} by members</summary>
+                    <summary>{{ area_outputs.size }} by Members</summary>
                     <ul class="plain">
                       {% for o in area_outputs %}
                       <li>{% if o.doi and o.doi != "" %}<a href="https://doi.org/{{ o.doi }}">{{ o.title }}</a>{% elsif o.url and o.url != "" %}<a href="{{ o.url }}">{{ o.title }}</a>{% else %}{{ o.title }}{% endif %} <span class="meta">{{ o.venue | split: "," | first }}, {{ o.year }}</span></li>
@@ -122,7 +122,7 @@ body_class: research
 
 <section class="section{% if public_programmes.size == 0 %} page-end{% endif %}" id="projects">
   <div class="wrap">
-    <h2>Current projects</h2>
+    <h2>Current Projects</h2>
     {% include project-list.html %}
   </div>
 </section>

@@ -7,9 +7,9 @@ body_class: collaborations
 <div class="wrap page-end">
   <div class="rows">
     <section class="row" id="propose">
-      <h2 class="row-label">Propose a project</h2>
+      <h2 class="row-label">Propose a Project</h2>
       <div class="row-body">
-        <p>Send a short note about your research question, the data available, where current methods fall short and how you would validate the result. A description of the data is enough for a first enquiry. Keep confidential material with your team.</p>
+        <p>Send a short note about your research question, the data available, where current methods fall short, and how you would validate the result. A description of the data is enough for a first enquiry. Keep confidential material with your team.</p>
         {% capture body %}Name and affiliation:%0D%0A%0D%0AResearch question:%0D%0A%0D%0AAvailable data:%0D%0A%0D%0ACurrent methods:%0D%0A%0D%0AProposed validation:%0D%0A{% endcapture %}
         <p><a href="mailto:{{ site.contact_email }}?subject=Collaboration%20proposal&amp;body={{ body | strip | replace: ' ', '%20' }}">Email {{ site.contact_email }}</a></p>
       </div>

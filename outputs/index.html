@@ -1,7 +1,7 @@
 ---
-title: Research outputs
-heading: Research outputs
-description: Publications, preprints, software and datasets by AIMEB members.
+title: Research Outputs
+heading: Research Outputs
+description: Publications, preprints, software, and datasets by AIMEB members.
 body_class: outputs
 ---
 {% assign outs = site.data.outputs | sort: 'date' | reverse %}
@@ -10,7 +10,7 @@ body_class: outputs
     <div class="catalogue-tools" role="search">
       <div class="search-field">
         <label for="output-search">Search</label>
-        <input id="output-search" name="q" type="search" placeholder="Theme, title, author or journal" autocomplete="off" data-search>
+        <input id="output-search" name="q" type="search" placeholder="Theme, title, author, or journal" autocomplete="off" data-search>
       </div>
       <div class="sort-field">
         <label for="output-sort">Sort by date</label>
@@ -41,7 +41,7 @@ body_class: outputs
         <div class="row-meta">
           <span class="badge">{{ site.data.labels.output_type[o.type] }}</span>
           <time datetime="{{ o.date }}">{% if o.date.size == 10 %}{{ o.date | date: '%-d %b %Y' }}{% elsif o.date.size == 7 %}{{ o.date | append: '-01' | date: '%b %Y' }}{% else %}{{ o.date }}{% endif %}</time>
-          {% if o.origin == 'prior' %}<span>Prior member work</span>{% elsif o.origin == 'aimeb' %}<span>AIMEB</span>{% endif %}
+          {% if o.origin == 'prior' %}<span>Prior Member Work</span>{% elsif o.origin == 'aimeb' %}<span>AIMEB</span>{% endif %}
         </div>
         <div class="row-body">
           <h2 class="h3">{{ o.title }}</h2>

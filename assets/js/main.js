@@ -51,6 +51,7 @@
       });
     }
     function open(btn) {
+      panel.classList.toggle('a11y-panel-top', !!(btn && btn.closest('.site-header')));
       panel.hidden = false;
       toggles.forEach(function (t) { t.setAttribute('aria-expanded', 'true'); });
       panel._opener = btn;
@@ -78,13 +79,118 @@
       prefs[e.target.name] = e.target.value;
       a11yApply(prefs);
       saved.textContent = a11ySave(prefs) ? 'Saved on this device.' : 'Applied (this browser blocks saving).';
+      if (e.target.name === 'size') fitJustify();
     });
     panel.querySelector('[data-a11y-reset]').addEventListener('click', function () {
       prefs = {};
       a11ySave(prefs); a11yApply(prefs); sync();
       saved.textContent = 'Back to defaults.';
+      fitJustify();
     });
     sync();
+  }
+
+  /* ---------- Justified text ----------
+     Longer passages (paragraphs, list items, definitions, and captions that
+     wrap onto more than one line) are justified, with hyphenation. To keep
+     the gaps between words small, each passage is tried at a few letter-spacing
+     values too slight to notice (LS_STEPS, in em) and keeps the one whose
+     widest-spaced line has the smallest gaps. */
+  var JUSTIFY_MIN = 90;      /* shortest passage that is justified when it wraps */
+  var JUSTIFY_LONG = 160;    /* passages this long are always justified */
+  var JUSTIFY_SEL = 'main p, main li, main dd, main figcaption, .a11y-note';
+  var JUSTIFY_SKIP = 'nav, .meta, .more, .crumb, .row-label, .filter-status, .feature-links, .output-links, .members-links, .badge, button, label, summary, form';
+  var LS_STEPS = [0, -0.01, -0.02, 0.01, 0.02, 0.03, 0.04];
+
+  function markJustify(root) {
+    (root || document).querySelectorAll(JUSTIFY_SEL).forEach(function (el) {
+      if (el.closest(JUSTIFY_SKIP)) { el.classList.remove('jt'); return; }
+      if (el.querySelector('p, ul, ol, dl, div, figure, table, pre, h2, h3, h4, .more, .btn, code')) { el.classList.remove('jt'); return; }
+      var text = (el.innerText || '').replace(/\s+/g, ' ').trim();
+      /* Lists of links (paper titles, for example) and lists of terms ("A · B · C") stay ragged. */
+      var linked = 0;
+      el.querySelectorAll('a').forEach(function (a) { linked += (a.innerText || '').trim().length; });
+      var terms = (text.match(/ · /g) || []).length >= 2;
+      var ok = text.length >= JUSTIFY_MIN && linked < text.length * 0.6 && !terms;
+      if (ok && text.length < JUSTIFY_LONG) {
+        /* Shorter passages are justified only when they wrap onto a second line. */
+        el.classList.remove('jt');
+        var lh = parseFloat(getComputedStyle(el).lineHeight) || parseFloat(getComputedStyle(el).fontSize) * 1.5;
+        ok = el.getBoundingClientRect().height > lh * 1.5;
+      }
+      el.classList.toggle('jt', ok);
+    });
+  }
+
+  /* Widest gap between words on any line but the last, in px. */
+  function worstGap(el, fs) {
+    var cs = getComputedStyle(el);
+    var box = el.getBoundingClientRect();
+    var right = box.right - parseFloat(cs.paddingRight) - parseFloat(cs.borderRightWidth);
+    var lines = [];
+    var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    var range = document.createRange();
+    var node, m, re;
+    while ((node = walker.nextNode())) {
+      if (node.parentElement && node.parentElement.closest('.credit')) continue;
+      re = /\S+/g;
+      while ((m = re.exec(node.data))) {
+        range.setStart(node, m.index);
+        range.setEnd(node, m.index + m[0].length);
+        var rects = range.getClientRects();
+        for (var i = 0; i < rects.length; i++) {
+          var r = rects[i];
+          if (!r.width) continue;
+          var line = null;
+          for (var j = 0; j < lines.length; j++) {
+            if (Math.abs(lines[j].top - r.top) < fs * 0.6) { line = lines[j]; break; }
+          }
+          if (!line) { line = { top: r.top, right: r.right, words: 0 }; lines.push(line); }
+          line.right = Math.max(line.right, r.right);
+          line.words++;
+        }
+      }
+    }
+    lines.sort(function (a, b) { return a.top - b.top; });
+    var worst = 0;
+    for (var k = 0; k < lines.length - 1; k++) {
+      var gaps = lines[k].words - 1;
+      var gap = gaps > 0 ? (right - lines[k].right) / gaps : 1e9;
+      if (gap > worst) worst = gap;
+    }
+    return worst;
+  }
+
+  function fitJustify(root) {
+    markJustify(root);
+    (root || document).querySelectorAll('.jt').forEach(function (el) {
+      el.style.letterSpacing = '';
+      if (!el.getClientRects().length) return;
+      var fs = parseFloat(getComputedStyle(el).fontSize);
+      el.classList.add('jt-measure');
+      var best = null;
+      for (var i = 0; i < LS_STEPS.length; i++) {
+        el.style.letterSpacing = LS_STEPS[i] ? (LS_STEPS[i] * fs).toFixed(2) + 'px' : '';
+        var gap = worstGap(el, fs);
+        if (best === null || gap < best.gap - 0.25) best = { gap: gap, ls: LS_STEPS[i] };
+        if (gap <= fs * 0.12) break;
+      }
+      el.style.letterSpacing = best && best.ls ? (best.ls * fs).toFixed(2) + 'px' : '';
+      el.classList.remove('jt-measure');
+    });
+  }
+  window.fitJustify = fitJustify;
+
+  function setupJustify() {
+    fitJustify();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fitJustify(); });
+    var lastWidth = window.innerWidth, timer;
+    window.addEventListener('resize', function () {
+      if (window.innerWidth === lastWidth) return;
+      lastWidth = window.innerWidth;
+      clearTimeout(timer);
+      timer = setTimeout(function () { fitJustify(); }, 150);
+    });
   }
 
   /* The footer's Members link goes straight to the members area when this browser is signed in. */
@@ -100,6 +206,7 @@
   ready(function () {
     setupA11y();
     setupLoginLink();
+    setupJustify();
 
     /* Mobile navigation */
     var toggle = document.querySelector('.nav-toggle');
@@ -182,6 +289,7 @@
           if (!dialog || dialog.open) return;
           dialog.showModal();
           dialog.scrollTop = 0;
+          fitJustify(dialog);
         };
         cards.forEach(function (card) {
           var dialog = card.querySelector('dialog');

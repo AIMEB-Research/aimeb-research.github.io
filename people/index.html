@@ -1,7 +1,7 @@
 ---
 title: People
 heading: People
-description: AIMEB members and external collaborators, with their affiliations, research interests and papers.
+description: AIMEB members and external collaborators, with their affiliations, research interests, and papers.
 body_class: people
 ---
 {% include public-programmes.html %}
@@ -50,11 +50,11 @@ body_class: people
               <dd>{{ person.expertise | join: " · " }}</dd>
               {% endif %}
               {% if person_areas.size > 0 %}
-              <dt>Research areas</dt>
+              <dt>Research Areas</dt>
               <dd><ul class="plain">{% for pl in person_areas %}<li><a href="{{ '/research/' | relative_url }}#pillar-{{ pl.id }}">{{ pl.title }}</a></li>{% endfor %}</ul></dd>
               {% endif %}
               {% if papers.size > 0 %}
-              <dt>{% if papers.size > 3 %}Recent papers{% else %}Papers{% endif %}</dt>
+              <dt>{% if papers.size > 3 %}Recent Papers{% else %}Papers{% endif %}</dt>
               <dd>
                 <ul class="plain">
                   {% for o in papers limit: 3 %}
