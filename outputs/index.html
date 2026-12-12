@@ -31,13 +31,29 @@ body_class: outputs
       {% endif %}{% endfor %}
     </div>
 
+    {% comment %} Theme filter: every theme used in the catalogue, most used first. Themes keep their own (lower) case. {% endcomment %}
+    {% assign all_themes = "" | split: "" %}
+    {% for o in outs %}{% for t in o.themes %}{% assign all_themes = all_themes | push: t %}{% endfor %}{% endfor %}
+    {% assign uniq_themes = all_themes | uniq | sort_natural %}
+    {% assign keyed = "" | split: "" %}
+    {% for t in uniq_themes %}{% assign n = 0 %}{% for x in all_themes %}{% if x == t %}{% assign n = n | plus: 1 %}{% endif %}{% endfor %}{% assign rank = 1000 | minus: n %}{% capture key %}{{ rank }}|{{ forloop.index | plus: 1000 }}|{{ n }}|{{ t }}{% endcapture %}{% assign keyed = keyed | push: key %}{% endfor %}
+    {% assign keyed = keyed | sort %}
+    {% if keyed.size > 0 %}
+    <details class="filters theme-filter" data-theme-filter>
+      <summary>Filter by Theme</summary>
+      <div class="filter-chips theme-chips" role="group" aria-label="Filter outputs by theme">
+        {% for k in keyed %}{% assign parts = k | split: "|" %}<button type="button" data-theme="{{ parts[3] | escape }}" aria-pressed="false">{{ parts[3] }} <span class="chip-count" aria-label="{{ parts[2] }} outputs">{{ parts[2] }}</span></button>{% endfor %}
+      </div>
+    </details>
+    {% endif %}
+
     <p class="filter-status" aria-live="polite"><span data-count>{{ outs.size }}</span> of {{ outs.size }} outputs shown <button type="button" class="link-btn" data-clear hidden>Clear search and filters</button></p>
 
     {% if outs.size > 0 %}
     <ul class="rows output-catalogue" data-list>
       {% for o in outs %}
       {% capture search_text %}{{ o.title }} {{ o.authors }} {{ o.venue }} {{ o.themes | join: ' ' }} {{ o.note }} {{ o.year }} {{ site.data.labels.output_type[o.type] }}{% endcapture %}
-      <li class="row output cat-{{ site.data.labels.colour.output_type[o.type] | default: 'teal' }}" data-type="{{ o.type }}" data-date="{{ o.date }}" data-search="{{ search_text | strip_newlines | downcase | escape }}">
+      <li class="row output cat-{{ site.data.labels.colour.output_type[o.type] | default: 'teal' }}" data-type="{{ o.type }}" data-themes="{{ o.themes | join: '|' | escape }}" data-date="{{ o.date }}" data-search="{{ search_text | strip_newlines | downcase | escape }}">
         <div class="row-meta">
           <span class="badge cat">{{ site.data.labels.output_type[o.type] }}</span>
           <time datetime="{{ o.date }}">{% if o.date.size == 10 %}{{ o.date | date: '%-d %b %Y' }}{% elsif o.date.size == 7 %}{{ o.date | append: '-01' | date: '%b %Y' }}{% else %}{{ o.date }}{% endif %}</time>

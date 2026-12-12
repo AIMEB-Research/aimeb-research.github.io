@@ -27,7 +27,7 @@
 #     - Department, University
 #     - College, University
 #   location: City, Country
-#   expertise: [Topic one, Topic two]
+#   expertise: [Topic One, Topic Two]   # title case: Materials Discovery, MOF Machine Learning
 #   email: firstname@aimeb.org
 #   orcid: 0000-0000-0000-0000
 #   website: https://...
@@ -44,7 +44,7 @@
   affiliations:
     - Lucy Cavendish College, University of Cambridge
   location: Cambridge, UK
-  expertise: [Materials discovery, Molecular simulation, Scientific machine learning, Process modelling]
+  expertise: [Materials Discovery, Molecular Simulation, Scientific Machine Learning, Process Modelling]
   email: mehrdad@aimeb.org
   orcid: 0000-0002-5427-1610
   website: ""
@@ -59,7 +59,7 @@
     - School of Chemical Engineering, University of Tehran
   location: Tehran, Iran
   # TODO: confirm – drafted from Shayan's published papers
-  expertise: [MOF machine learning, Descriptor benchmarking, Adsorption, Materials stability]
+  expertise: [MOF Machine Learning, Descriptor Benchmarking, Adsorption, Materials Stability]
   email: shayan@aimeb.org
   orcid: 0009-0001-5794-0314
   website: ""
@@ -74,7 +74,7 @@
   affiliations:
     - Lucy Cavendish College, University of Cambridge
   location: Cambridge, UK
-  expertise: [Nuclear fusion, Computational fluid dynamics, Plasma physics, Scientific computing, Artificial intelligence]
+  expertise: [Nuclear Fusion, Computational Fluid Dynamics, Plasma Physics, Scientific Computing, Artificial Intelligence]
   email: uzair@aimeb.org
   orcid: 0009-0000-1417-6638
   website: ""
@@ -89,7 +89,7 @@
     - Qubitera
     - Lucy Cavendish College, University of Cambridge
   location: Cambridge, UK
-  expertise: [Quantum many-body theory, Quantum computing, Statistical physics, Condensed matter theory, Scientific computing]
+  expertise: [Quantum Many-Body Theory, Quantum Computing, Statistical Physics, Condensed Matter Theory, Scientific Computing]
   email: angelo@aimeb.org
   orcid: 0009-0005-5593-2993
   website: ""
@@ -104,7 +104,7 @@
   affiliations:
     - Lucy Cavendish College, University of Cambridge
   location: Cambridge, UK
-  expertise: [Artificial intelligence, Materials, Engineering, Energy technologies]
+  expertise: [Artificial Intelligence, Materials, Engineering, Energy Technologies]
   email: zeynep@aimeb.org
   orcid: 0009-0003-3724-2775
   website: ""
