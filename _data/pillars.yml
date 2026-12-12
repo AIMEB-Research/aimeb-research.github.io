@@ -28,8 +28,8 @@
     - Matched-pair comparisons of frameworks that differ in chemistry but share topology and pore geometry
   figure:
     src: /assets/img/research/anomalous-frameworks.webp
-    width: 738
-    height: 407
+    width: 2042
+    height: 1130
     alt: Ten crystal structures in two rows, each labelled with its rank, surface area, and pore diameters.
     caption: The ten highest-scoring anomalies among 26,025 frameworks scored by an autoencoder. Some look like database or parsing artefacts, and others are unusual but plausible structures.
     source: "Alimardani, Abaei, and Asgari, Chem. Sci., 2026, 17, 7967, Fig. 6"
