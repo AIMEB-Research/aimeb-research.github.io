@@ -118,8 +118,8 @@
     database curation, and runs in under six minutes on a standard CPU.
   figure:
     src: /assets/img/research/anomalous-frameworks.webp
-    width: 738
-    height: 407
+    width: 2042
+    height: 1130
     alt: Ten crystal structures in two rows, each labelled with its rank, surface area, and pore diameters.
     caption: The ten highest-scoring anomalies, each drawn as one unit cell.
     credit: Fig. 6 of the paper
