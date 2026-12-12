@@ -32,6 +32,7 @@
   --accent: #0b7a75;           /* 5.1:1 on white */
   --accent-ink: #ffffff;
   --accent-soft: #d8eeea;
+  --on-fill: #ffffff;          /* text on a selected category chip or tag */
   --hero-bg: #0f2b35;
   --hero-fg: #ffffff;
   --hero-muted: #b9d6d6;
@@ -86,6 +87,39 @@ html[data-contrast="high"] {
 }
 html[data-contrast="high"] main a:not(.btn),
 html[data-contrast="high"] .site-footer :is(a, button) { text-decoration: underline; }
+
+/* Dark theme (Accessibility → Theme: Dark, or Match Device on a device set to dark).
+   Text 15:1, secondary text 9:1, links 9.3:1 on the page; category text 7.8:1 or more
+   on every tint and 6.6:1 on every fill, in all colour-vision types. The banner keeps its colours. */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0e1b20;
+  --line: #24393f;
+  --ink: #e7f0f1;
+  --ink-2: #a9bdc1;
+  --accent: #5fcfbd;
+  --accent-ink: #06201b;
+  --accent-soft: #1a3b3c;
+  --line-strong: #557079;      /* 3.3:1 on the page */
+  --on-fill: #0e1b20;
+  --teal-text: #c9eee6; --teal-edge: #3aa697; --teal-stripe: #48c1b0;
+  --teal-tint-1: #112824; --teal-tint-2: #13302b; --teal-tint-3: #153933; --teal-tint-4: #17413b; --teal-tint-5: #194a43;
+  --teal-fill-1: #80e7d6; --teal-fill-2: #76ddcc; --teal-fill-3: #6bd3c2; --teal-fill-4: #61c9b9; --teal-fill-5: #57bfaf;
+  --periwinkle-text: #e1e1ff; --periwinkle-edge: #8c89cd; --periwinkle-stripe: #a4a1ee;
+  --periwinkle-tint-1: #212131; --periwinkle-tint-2: #28283b; --periwinkle-tint-3: #2f2f46; --periwinkle-tint-4: #363651; --periwinkle-tint-5: #3e3d5d;
+  --periwinkle-fill-1: #cac8ff; --periwinkle-fill-2: #c0bfff; --periwinkle-fill-3: #b7b5fc; --periwinkle-fill-4: #adabf2; --periwinkle-fill-5: #a4a2e8;
+  --copper-text: #fbdecc; --copper-edge: #c18154; --copper-stripe: #e09865;
+  --copper-tint-1: #2e1f15; --copper-tint-2: #382518; --copper-tint-3: #422c1c; --copper-tint-4: #4d3220; --copper-tint-5: #573924;
+  --copper-fill-1: #ffc091; --copper-fill-2: #fab688; --copper-fill-3: #f0ad7f; --copper-fill-4: #e6a375; --copper-fill-5: #dc9a6c;
+}
+/* High contrast in the dark theme: white on black */
+html[data-theme="dark"][data-contrast="high"] {
+  --bg: #000000; --line: #ffffff; --line-strong: #ffffff; --ink: #ffffff; --ink-2: #ffffff;
+  --accent: #7fe9d6;           /* 15:1 on black */
+  --accent-ink: #000000; --accent-soft: #000000;
+}
+html[data-theme="dark"] .lightbox::backdrop, html[data-theme="dark"] .profile::backdrop { background: rgb(0 0 0 / .72); }
+html[data-theme="dark"] .person-card::before { background: color-mix(in srgb, var(--line) 70%, var(--bg)); }
 
 /* Colour-blind-safe mode: nothing relies on colour alone */
 html[data-cvd="safe"] main a:not(.btn),
@@ -220,18 +254,18 @@ time { font-variant-numeric: tabular-nums; }
 /* Filter chips in a family */
 .filter-chips button.cat { background: var(--c-tint); border-color: var(--c-edge); color: var(--c-text); font-weight: 500; }
 .filter-chips button.cat:hover { border-color: var(--c-stripe); box-shadow: inset 0 0 0 1px var(--c-stripe); }
-.filter-chips button.cat[aria-pressed="true"] { background: var(--c-fill); border-color: var(--c-fill); color: #ffffff; box-shadow: none; }
+.filter-chips button.cat[aria-pressed="true"] { background: var(--c-fill); border-color: var(--c-fill); color: var(--on-fill); box-shadow: none; }
 /* Badges in a family */
 .badge.cat { background: var(--c-tint); border-color: var(--c-edge); color: var(--c-text); }
 /* Tags in a family: each tag takes its row's family, in its own shade */
 .tag { display: inline-block; padding: .1rem .5rem; border: 1px solid transparent; border-radius: 3px; background: var(--c-tint, transparent); color: var(--c-text, var(--ink-2)); line-height: 1.45; text-decoration: none; }
 a.tag:hover { border-color: var(--c-edge, var(--line-strong)); color: var(--c-text, var(--ink)); text-decoration: underline; }
-a.tag[aria-current="true"] { background: var(--c-fill, var(--ink)); border-color: var(--c-fill, var(--ink)); color: #ffffff; font-weight: 500; text-decoration: none; }
+a.tag[aria-current="true"] { background: var(--c-fill, var(--ink)); border-color: var(--c-fill, var(--ink)); color: var(--on-fill); font-weight: 500; text-decoration: none; }
 /* High contrast: black on white, with a solid stripe in the family colour */
-html[data-contrast="high"] :is(.filter-chips button.cat, .badge.cat) { background: #ffffff; border-color: #000000; border-left: 5px solid var(--c-stripe); color: #000000; }
-html[data-contrast="high"] .filter-chips button.cat[aria-pressed="true"] { background: #000000; border-color: #000000; border-left-color: var(--c-stripe); color: #ffffff; }
-html[data-contrast="high"] .tag { background: #ffffff; border-color: #000000; color: #000000; }
-html[data-contrast="high"] a.tag[aria-current="true"] { background: #000000; color: #ffffff; }
+html[data-contrast="high"] :is(.filter-chips button.cat, .badge.cat) { background: var(--bg); border-color: var(--ink); border-left: 5px solid var(--c-stripe); color: var(--ink); }
+html[data-contrast="high"] .filter-chips button.cat[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); border-left-color: var(--c-stripe); color: var(--bg); }
+html[data-contrast="high"] .tag { background: var(--bg); border-color: var(--ink); color: var(--ink); }
+html[data-contrast="high"] a.tag[aria-current="true"] { background: var(--ink); color: var(--bg); }
 .link-btn { font: inherit; background: none; border: 0; padding: 0; color: var(--accent); text-decoration: underline; text-decoration-thickness: .06em; text-underline-offset: .2em; cursor: pointer; }
 .theme-filter { margin: .9rem 0 0; }
 .theme-chips button { text-transform: none; }
@@ -306,7 +340,7 @@ html[data-contrast="high"] a.tag[aria-current="true"] { background: #000000; col
 .lightbox-close { position: absolute; top: .45rem; right: .45rem; display: grid; place-items: center; width: 2.1rem; height: 2.1rem; padding: 0; border: 1px solid var(--line-strong); border-radius: 50%; background: var(--bg); color: var(--ink); cursor: pointer; }
 .lightbox-close:hover { border-color: var(--ink); }
 .lightbox-close:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-html[data-contrast="high"] .lightbox-bubble { border: 2px solid #000; }
+html[data-contrast="high"] .lightbox-bubble { border: 2px solid var(--ink); }
 @media print { .lightbox { display: none !important; } }
 
 /* ---------- Footer ---------- */
@@ -482,8 +516,8 @@ a.crumb:hover { color: var(--ink); text-decoration: underline; }
 .area-papers .plain li { margin: 0 0 .65rem; }
 .area-papers .meta { display: block; margin-top: .1rem; }
 .area-figure { margin: .35rem 0 0; }
-/* Figures from papers: white ground, hairline frame, caption and credit beneath. */
-:is(.area-figure, .feature-figure) img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
+/* Figures from papers: white ground, no frame, caption and credit beneath. */
+:is(.area-figure, .feature-figure) img { display: block; width: 100%; height: auto; border-radius: var(--radius); background: #fff; }
 :is(.area-figure, .feature-figure) figcaption { margin-top: .5rem; color: var(--ink-2); font-size: .8125rem; line-height: 1.45; }
 .area-figure .credit { display: block; margin-top: .2rem; }
 @media (max-width: 56rem) {
