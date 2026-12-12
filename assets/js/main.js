@@ -14,14 +14,15 @@
      data-cvd / data-motion. This script runs in <head>, so saved settings
      apply before first paint. */
   var A11Y_KEY = 'aimeb-a11y';
-  var A11Y_KEYS = ['size', 'contrast', 'cvd', 'motion'];
+  var A11Y_KEYS = ['theme', 'size', 'contrast', 'cvd', 'motion'];
+  var darkQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
   function a11yLoad() {
     try {
       var prefs = JSON.parse(localStorage.getItem(A11Y_KEY));
       if (prefs && typeof prefs === 'object' && !Array.isArray(prefs)) {
-        /* Settings saved before the site had a single theme. */
+        /* Settings saved by earlier versions of the panel. */
         if (prefs.theme === 'contrast' && !prefs.contrast) prefs.contrast = 'high';
-        delete prefs.theme;
+        if (prefs.theme !== 'dark' && prefs.theme !== 'system') delete prefs.theme;
         return prefs;
       }
     } catch (e) {}
@@ -31,10 +32,17 @@
   function a11yApply(p) {
     var d = document.documentElement;
     A11Y_KEYS.forEach(function (k) {
-      if (p[k]) d.setAttribute('data-' + k, p[k]); else d.removeAttribute('data-' + k);
+      var v = p[k];
+      /* Theme: "dark", or "system" resolved from the device setting; light has no attribute. */
+      if (k === 'theme') v = (v === 'dark' || (v === 'system' && darkQuery && darkQuery.matches)) ? 'dark' : '';
+      if (v) d.setAttribute('data-' + k, v); else d.removeAttribute('data-' + k);
     });
   }
   a11yApply(a11yLoad());
+  if (darkQuery) {
+    var onScheme = function () { var p = a11yLoad(); if (p.theme === 'system') a11yApply(p); };
+    if (darkQuery.addEventListener) darkQuery.addEventListener('change', onScheme); else if (darkQuery.addListener) darkQuery.addListener(onScheme);
+  }
   document.documentElement.classList.remove('no-js');
 
   function setupA11y() {
@@ -419,8 +427,6 @@
           if (ok) shown++;
         });
         if (countEl) countEl.textContent = shown;
-        var emptyEl = box.querySelector('[data-chip-empty]');
-        if (emptyEl) emptyEl.hidden = shown !== 0;
         if (resetBtn) resetBtn.hidden = !any;
         if (emptyEl) emptyEl.hidden = shown !== 0;
       };
