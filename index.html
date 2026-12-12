@@ -27,7 +27,7 @@ body_class: home
   <div class="feature-grid">
     {% if featured.figure %}
     <figure class="feature-figure">
-      <a href="{{ featured_url }}"><img src="{{ featured.figure.src | relative_url }}" width="{{ featured.figure.width }}" height="{{ featured.figure.height }}" alt="{{ featured.figure.alt | escape }}"></a>
+      <a href="{{ featured.figure.src | relative_url }}"><img src="{{ featured.figure.src | relative_url }}" width="{{ featured.figure.width }}" height="{{ featured.figure.height }}" alt="{{ featured.figure.alt | escape }}"></a>
       <figcaption>{{ featured.figure.caption }} <span class="credit">{{ featured.figure.credit }}. <a href="{{ featured.figure.licence_url }}">{{ featured.figure.licence }}</a>.</span></figcaption>
     </figure>
     {% endif %}

@@ -193,6 +193,136 @@
     });
   }
 
+  /* ---------- Figure viewer ----------
+     Clicking a figure opens it over the page, as large as the window allows
+     (up to its full height), with a close button at the top right. The figure
+     grows out of its place on the page and shrinks back when closed. Escape,
+     the close button, or a click outside the image closes it. Without
+     JavaScript, the link still opens the image file. */
+  function setupFigureViewer() {
+    var figs = document.querySelectorAll('main figure:not(.crystal) img');
+    if (!figs.length || typeof HTMLDialogElement !== 'function') return;
+
+    var dlg = document.createElement('dialog');
+    dlg.className = 'lightbox';
+    dlg.setAttribute('aria-label', 'Figure');
+    dlg.innerHTML = '<figure class="lightbox-bubble"><button type="button" class="lightbox-close" aria-label="Close figure">' +
+      '<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' +
+      '</button><img alt=""><figcaption></figcaption></figure>';
+    document.body.appendChild(dlg);
+    var bubble = dlg.querySelector('.lightbox-bubble');
+    var big = dlg.querySelector('img');
+    var cap = dlg.querySelector('figcaption');
+    var closeBtn = dlg.querySelector('.lightbox-close');
+    var source = null, closing = false;
+
+    function reduced() {
+      return document.documentElement.getAttribute('data-motion') === 'reduce' ||
+        (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    }
+    /* Transform that maps the large image back onto the thumbnail. */
+    function fromThumb() {
+      var a = source.getBoundingClientRect(), b = big.getBoundingClientRect();
+      if (!a.width || !b.width) return null;
+      var s = a.width / b.width;
+      return 'translate(' + (a.left - b.left) + 'px,' + (a.top - b.top) + 'px) scale(' + s + ')';
+    }
+
+    /* Scale the image to fill the window (height or width, whichever runs out
+       first), leaving room for the close button and the caption. */
+    function fit() {
+      var natW = source.naturalWidth || source.width, natH = source.naturalHeight || source.height;
+      if (!natW || !natH) return;
+      var cs = getComputedStyle(bubble), ds = getComputedStyle(dlg);
+      var padX = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) + parseFloat(ds.paddingLeft) + parseFloat(ds.paddingRight);
+      var padY = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + parseFloat(ds.paddingTop) + parseFloat(ds.paddingBottom);
+      var availW = dlg.clientWidth - padX;
+      var w = natW, h = natH;
+      for (var i = 0; i < 3; i++) {
+        cap.style.width = Math.floor(w) + 'px';
+        var capH = cap.hidden ? 0 : cap.getBoundingClientRect().height + parseFloat(getComputedStyle(cap).marginTop);
+        var availH = dlg.clientHeight - padY - capH;
+        var s = Math.min(availW / natW, availH / natH);
+        w = natW * s; h = natH * s;
+      }
+      big.style.width = Math.floor(w) + 'px';
+      big.style.height = Math.floor(h) + 'px';
+      cap.style.width = Math.floor(w) + 'px';
+    }
+    window.addEventListener('resize', function () { if (dlg.open && !closing) fit(); });
+
+    function open(img) {
+      source = img;
+      big.src = img.currentSrc || img.src;
+      big.alt = img.alt;
+      big.width = img.naturalWidth || img.width;
+      big.height = img.naturalHeight || img.height;
+      var fc = img.closest('figure').querySelector('figcaption');
+      cap.innerHTML = fc ? fc.innerHTML : '';
+      cap.hidden = !fc;
+      dlg.showModal();
+      fit();
+      closeBtn.focus({ preventScroll: true });
+      if (reduced() || !big.animate) return;
+      var t = fromThumb();
+      var ease = 'cubic-bezier(.2, .8, .2, 1)';
+      if (t) {
+        big.style.transformOrigin = '0 0';
+        big.animate([{ transform: t }, { transform: 'none' }], { duration: 320, easing: ease });
+      }
+      bubble.animate([{ backgroundColor: 'rgba(255,255,255,0)', boxShadow: 'none' }, {}], { duration: 320, easing: ease });
+      [cap, closeBtn].forEach(function (el) {
+        el.animate([{ opacity: 0 }, { opacity: 0, offset: .45 }, { opacity: 1 }], { duration: 320 });
+      });
+      dlg.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, pseudoElement: '::backdrop' });
+    }
+
+    function close() {
+      if (closing || !dlg.open) return;
+      var done = function () {
+        closing = false;
+        dlg.close();
+        big.style.transform = '';
+        if (source) source.closest('a, [tabindex]').focus({ preventScroll: true });
+      };
+      if (reduced() || !big.animate) { done(); return; }
+      closing = true;
+      var t = fromThumb();
+      var ease = 'cubic-bezier(.4, 0, .6, 1)';
+      [cap, closeBtn].forEach(function (el) { el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 120, fill: 'forwards' }); });
+      bubble.animate([{}, { backgroundColor: 'rgba(255,255,255,0)', boxShadow: 'none' }], { duration: 260, easing: ease, fill: 'forwards' });
+      try { dlg.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, pseudoElement: '::backdrop', fill: 'forwards' }); } catch (e) {}
+      var anim = big.animate([{ transform: 'none' }, { transform: t || 'scale(.96)', opacity: t ? 1 : 0 }], { duration: 260, easing: ease, fill: 'forwards' });
+      anim.onfinish = function () {
+        done();
+        dlg.getAnimations({ subtree: true }).forEach(function (a) { a.cancel(); });
+      };
+    }
+
+    closeBtn.addEventListener('click', close);
+    dlg.addEventListener('cancel', function (e) { e.preventDefault(); close(); });
+    dlg.addEventListener('click', function (e) {
+      if (e.target === dlg || e.target === bubble) close();
+    });
+
+    figs.forEach(function (img) {
+      var link = img.closest('a');
+      var trigger = link || img;
+      if (!link) {
+        img.setAttribute('tabindex', '0');
+        img.setAttribute('role', 'button');
+      }
+      trigger.classList.add('zoomable');
+      trigger.setAttribute('aria-label', 'Enlarge figure' + (img.alt ? ': ' + img.alt : ''));
+      trigger.addEventListener('click', function (e) { e.preventDefault(); open(img); });
+      if (!link) {
+        img.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(img); }
+        });
+      }
+    });
+  }
+
   /* The footer's Members link goes straight to the members area when this browser is signed in. */
   function setupLoginLink() {
     var signedIn = false;
@@ -207,6 +337,7 @@
     setupA11y();
     setupLoginLink();
     setupJustify();
+    setupFigureViewer();
 
     /* Mobile navigation */
     var toggle = document.querySelector('.nav-toggle');
@@ -366,9 +497,16 @@
       var clearInline = cat.querySelector('[data-clear-inline]');
       var emptyEl = cat.querySelector('[data-empty]');
       var type = 'all';
+      var themeBox = cat.querySelector('[data-theme-filter]');
+      var themeChips = themeBox ? Array.prototype.slice.call(themeBox.querySelectorAll('button[data-theme]')) : [];
+      var themes = [];
 
       var params = new URLSearchParams(location.search);
       if (params.get('q')) input.value = params.get('q');
+      params.getAll('theme').forEach(function (t) {
+        if (themeChips.some(function (b) { return b.dataset.theme === t; }) && themes.indexOf(t) === -1) themes.push(t);
+      });
+      if (themes.length && themeBox) themeBox.open = true;
       if (params.get('sort') === 'asc') sortSel.value = 'asc';
       typeBar.querySelectorAll('button').forEach(function (button) {
         if (button.dataset.type === params.get('type')) type = button.dataset.type;
@@ -378,7 +516,10 @@
         return (t || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
           .replace(/₂/g, '2').replace(/₄/g, '4');
       };
-      items.forEach(function (it) { it._search = norm(it.dataset.search); });
+      items.forEach(function (it) {
+        it._search = norm(it.dataset.search);
+        it._themes = (it.dataset.themes || '').split('|').filter(Boolean);
+      });
 
       var render = function () {
         var terms = norm(input.value).split(/\s+/).filter(Boolean);
@@ -392,22 +533,25 @@
           list.appendChild(it);
           var okType = type === 'all' || it.dataset.type === type;
           var okText = terms.every(function (t) { return it._search.indexOf(t) !== -1; });
-          it.hidden = !(okType && okText);
+          var okTheme = !themes.length || it._themes.some(function (t) { return themes.indexOf(t) !== -1; });
+          it.hidden = !(okType && okText && okTheme);
           if (!it.hidden) shown++;
         });
         typeBar.querySelectorAll('button').forEach(function (b) {
           b.setAttribute('aria-pressed', String(b.dataset.type === type));
         });
+        themeChips.forEach(function (b) { b.setAttribute('aria-pressed', String(themes.indexOf(b.dataset.theme) !== -1)); });
         cat.querySelectorAll('a[data-output-theme]').forEach(function (a) {
-          a.setAttribute('aria-current', String(norm(a.dataset.outputTheme) === norm(input.value.trim())));
+          a.setAttribute('aria-current', String(themes.indexOf(a.dataset.outputTheme) !== -1));
         });
         countEl.textContent = shown;
         emptyEl.hidden = shown !== 0;
-        clearBtn.hidden = !(terms.length || type !== 'all' || sortSel.value !== 'desc');
+        clearBtn.hidden = !(terms.length || themes.length || type !== 'all' || sortSel.value !== 'desc');
         var p = new URLSearchParams();
         if (input.value.trim()) p.set('q', input.value.trim());
         if (sortSel.value === 'asc') p.set('sort', 'asc');
         if (type !== 'all') p.set('type', type);
+        themes.forEach(function (t) { p.append('theme', t); });
         var qs = p.toString();
         history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
       };
@@ -421,16 +565,28 @@
           type = b.dataset.type;
           render();
         });
+        var toggleTheme = function (t) {
+          var i = themes.indexOf(t);
+          if (i === -1) themes.push(t); else themes.splice(i, 1);
+          render();
+        };
+        themeChips.forEach(function (b) {
+          b.addEventListener('click', function () { toggleTheme(b.dataset.theme); });
+        });
+        /* A theme tag on an output selects that theme in the filter above. */
         cat.addEventListener('click', function (e) {
           var a = e.target.closest('a[data-output-theme]');
           if (!a) return;
           e.preventDefault();
-          input.value = a.dataset.outputTheme;
-          render();
-          input.focus();
-          window.scrollTo({ top: cat.getBoundingClientRect().top + window.scrollY - 90 });
+          if (themeBox) themeBox.open = true;
+          toggleTheme(a.dataset.outputTheme);
+          if (themeBox) {
+            window.scrollTo({ top: themeBox.getBoundingClientRect().top + window.scrollY - 90 });
+            var chip = themeChips.filter(function (b) { return b.dataset.theme === a.dataset.outputTheme; })[0];
+            if (chip) chip.focus({ preventScroll: true });
+          }
         });
-        var reset = function () { input.value = ''; type = 'all'; sortSel.value = 'desc'; render(); input.focus(); };
+        var reset = function () { input.value = ''; type = 'all'; themes = []; sortSel.value = 'desc'; render(); input.focus(); };
         clearBtn.addEventListener('click', reset);
         if (clearInline) clearInline.addEventListener('click', reset);
         render();
