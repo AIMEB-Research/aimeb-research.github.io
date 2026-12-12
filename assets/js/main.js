@@ -245,6 +245,8 @@
         });
         chips.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.value === current)); });
         if (countEl) countEl.textContent = shown;
+        var emptyEl = box.querySelector('[data-chip-empty]');
+        if (emptyEl) emptyEl.hidden = shown !== 0;
         if (push) {
           var q = new URLSearchParams(location.search);
           if (current === 'all') q.delete('category'); else q.set('category', current);
@@ -286,6 +288,8 @@
           if (ok) shown++;
         });
         if (countEl) countEl.textContent = shown;
+        var emptyEl = box.querySelector('[data-chip-empty]');
+        if (emptyEl) emptyEl.hidden = shown !== 0;
         if (resetBtn) resetBtn.hidden = !any;
         if (emptyEl) emptyEl.hidden = shown !== 0;
       };

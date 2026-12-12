@@ -31,7 +31,7 @@ GitHub Actions runs the same check on pushes to `main` and on pull requests. Pag
 | Consented profiles: affiliations, email, interests, photo, and bio | `_data/people.yml` |
 | Fonts, colours, layout, and components (shown at `/style/`) | `assets/css/main.css`, `_data/style.yml`, `style/index.html` |
 | Papers, software, and datasets, each with its preprint, code, and archive links; `featured: true` puts one on the landing page | `_data/outputs.yml` |
-| News and events, newest first (peer-reviewed papers are added automatically as Publication news; `news_publications` in `_config.yml`) | `_data/news.yml` |
+| News and events, newest first (peer-reviewed papers published since the launch are added automatically as Publication news; `news_publications_since` in `_config.yml`) | `_data/news.yml` |
 | Labels for statuses, output types, people categories, and news categories, and the colour family of each | `_data/labels.yml` |
 | Collaboration themes and their status | `_data/collaborations.yml` |
 | Structures drawn in the homepage banner | `_data/structures.yml` |

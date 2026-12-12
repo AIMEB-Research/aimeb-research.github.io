@@ -1,7 +1,7 @@
 # News, research stories, and events shown on /news/.
 # Newest first. kind: internal | publication | story | note | event | announcement
-# Peer-reviewed papers in _data/outputs.yml are listed automatically as
-# Publication news (set news_publications: false in _config.yml to stop this).
+# Peer-reviewed papers in _data/outputs.yml published on or after
+# news_publications_since (_config.yml) are listed automatically as Publication news.
 # Template:
 # - date: 2027-01-15
 #   kind: story
