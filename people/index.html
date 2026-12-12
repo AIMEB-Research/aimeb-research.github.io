@@ -22,7 +22,7 @@ body_class: people
         <div>
           <h2 class="person-name"><button type="button" class="person-open" aria-haspopup="dialog">{{ person.name }}</button></h2>
           <p class="role">{{ role_line | strip }}</p>
-          {% if person.affiliations.size > 0 %}<p class="person-affiliation">{{ person.affiliations | first }}</p>{% endif %}
+          {% if person.affiliations.size > 0 %}<p class="person-affiliation">{{ person.affiliations | join: "<br>" }}</p>{% endif %}
           {% if person.expertise.size > 0 %}<p class="person-interests">{{ person.expertise | join: " · " }}</p>{% endif %}
         </div>
         <dialog class="profile" aria-labelledby="profile-{{ key }}-name">
@@ -63,6 +63,10 @@ body_class: people
                 </ul>
                 {% if papers.size > 3 %}<a class="more" href="{{ '/outputs/' | relative_url }}?q={{ person.cited_as | url_encode }}">All {{ papers.size }} papers</a>{% endif %}
               </dd>
+              {% endif %}
+              {% if person.email and person.email != "" %}
+              <dt>Email</dt>
+              <dd><a href="mailto:{{ person.email }}">{{ person.email }}</a></dd>
               {% endif %}
               {% capture links %}{% if person.orcid and person.orcid != "" %}<a href="https://orcid.org/{{ person.orcid }}">ORCID</a>{% endif %}{% if person.website and person.website != "" %}<a href="{{ person.website }}">Website</a>{% endif %}{% for slug in person.programmes %}{% for p in public_programmes %}{% if p.slug == slug %}<a href="{{ p.url | relative_url }}">{{ p.acronym }}</a>{% endif %}{% endfor %}{% endfor %}{% endcapture %}
               {% assign links = links | strip %}
