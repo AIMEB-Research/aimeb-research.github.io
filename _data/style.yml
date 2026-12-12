@@ -11,11 +11,11 @@ colours:
       - { token: --accent-soft, name: "Accent, soft", use: "Portrait placeholders and the focus ring of form fields.", fg: --ink, bg: --accent-soft }
       - { token: --line, name: Hairline, use: "Rules between rows and sections." }
       - { token: --line-strong, name: "Hairline, strong", use: "Borders of fields, badges, and outline buttons." }
-  - group: Research filters
+  - group: Category colours
     items:
-      - { token: --topic-edge, name: "Topic (teal)", use: "Border of the Topic filters. Each option has its own tint (--topic-tint-1 to -5) and its own fill when selected (--topic-fill-1 to -5).", fg: --topic-text, bg: --topic-tint-3 }
-      - { token: --method-edge, name: "Method (periwinkle)", use: "Border of the Method filters, with --method-tint-1 to -5 and --method-fill-1 to -5.", fg: --method-text, bg: --method-tint-3 }
-      - { token: --scale-edge, name: "Scale (copper)", use: "Border of the Scale filters, with --scale-tint-1 to -5 and --scale-fill-1 to -5.", fg: --scale-text, bg: --scale-tint-3 }
+      - { token: --teal-edge, name: "Teal: settled", use: "Published projects, publications, research members, and research Topics. Five tints (--teal-tint-1 to -5) and five fills (--teal-fill-1 to -5).", fg: --teal-text, bg: --teal-tint-3 }
+      - { token: --periwinkle-edge, name: "Periwinkle: under review", use: "Projects under review, preprints, leadership, research Methods. --periwinkle-tint-1 to -5 and --periwinkle-fill-1 to -5.", fg: --periwinkle-text, bg: --periwinkle-tint-3 }
+      - { token: --copper-edge, name: "Copper: early or internal", use: "Projects in preparation, internal news, research Scales. --copper-tint-1 to -5 and --copper-fill-1 to -5.", fg: --copper-text, bg: --copper-tint-3 }
   - group: Banner on the landing page
     items:
       - { token: --hero-bg, name: Banner, use: "Background of the banner. The same colour as the ink." }

@@ -4,20 +4,57 @@ heading: News
 description: Announcements, events, and research updates from AIMEB.
 body_class: news
 ---
+{% comment %}
+  News items come from _data/news.yml. When news_publications is true in
+  _config.yml, every peer-reviewed paper in _data/outputs.yml is also listed,
+  as Publication news. Both are merged newest first.
+{% endcomment %}
+{% assign pubs = "" | split: "" %}
+{% if site.news_publications %}{% assign pubs = site.data.outputs | where: "type", "publication" %}{% endif %}
+{% assign dates = "" | split: "" %}
+{% for item in site.data.news %}{% assign d = item.date | date: '%Y-%m-%d' %}{% assign dates = dates | push: d %}{% endfor %}
+{% for o in pubs %}{% assign d = o.date | append: "" %}{% assign dates = dates | push: d %}{% endfor %}
+{% assign dates = dates | uniq | sort | reverse %}
+{% assign kinds = "" | split: "" %}
+{% for item in site.data.news %}{% assign kinds = kinds | push: item.kind %}{% endfor %}
+{% if pubs.size > 0 %}{% assign kinds = kinds | push: "publication" %}{% endif %}
+{% assign kind_order = "internal,publication,story,note,event,announcement" | split: "," %}
+{% assign total = site.data.news.size | plus: pubs.size %}
 <section class="section page-end">
-  <div class="wrap">
+  <div class="wrap" data-chip-filter data-attr="kind" data-noun="items">
+    <div class="filter-chips news-filter" role="group" aria-label="Filter news by category">
+      <button type="button" data-value="all" aria-pressed="true">All</button>
+      {% for k in kind_order %}{% if kinds contains k %}
+      <button type="button" class="cat cat-{{ site.data.labels.colour.news_kind[k] }}" data-value="{{ k }}" aria-pressed="false">{{ site.data.labels.news_kind[k] }}</button>
+      {% endif %}{% endfor %}
+    </div>
+    <p class="filter-status" aria-live="polite"><span data-count>{{ total }}</span> of {{ total }} items shown</p>
     <ul class="rows">
-      {% for item in site.data.news %}
-      <li class="row">
+      {% for d in dates %}
+      {% for item in site.data.news %}{% assign id = item.date | date: '%Y-%m-%d' %}{% if id == d %}
+      <li class="row cat-{{ site.data.labels.colour.news_kind[item.kind] | default: 'copper' }}" data-chip-item data-kind="{{ item.kind }}">
         <div class="row-meta">
           <time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: '%-d %b %Y' }}</time>
-          <span>{{ site.data.labels.news_kind[item.kind] }}</span>
+          <span class="badge cat">{{ site.data.labels.news_kind[item.kind] }}</span>
         </div>
         <div class="row-body">
           <h2 class="h3">{% if item.url and item.url != "" %}<a href="{{ item.url }}">{{ item.title }}</a>{% else %}{{ item.title }}{% endif %}</h2>
           <p>{{ item.summary }}</p>
         </div>
       </li>
+      {% endif %}{% endfor %}
+      {% for o in pubs %}{% assign od = o.date | append: "" %}{% if od == d %}
+      <li class="row cat-{{ site.data.labels.colour.news_kind.publication }}" data-chip-item data-kind="publication">
+        <div class="row-meta">
+          <time datetime="{{ o.date }}">{% if o.date.size == 10 %}{{ o.date | date: '%-d %b %Y' }}{% elsif o.date.size == 7 %}{{ o.date | append: '-01' | date: '%b %Y' }}{% else %}{{ o.date }}{% endif %}</time>
+          <span class="badge cat">{{ site.data.labels.news_kind.publication }}</span>
+        </div>
+        <div class="row-body">
+          <h2 class="h3">{% if o.doi and o.doi != "" %}<a href="https://doi.org/{{ o.doi }}">{{ o.title }}</a>{% elsif o.url and o.url != "" %}<a href="{{ o.url }}">{{ o.title }}</a>{% else %}{{ o.title }}{% endif %}</h2>
+          <p>Published in {{ o.venue | split: "," | first }}{% if o.authors %} by {{ o.authors }}{% endif %}.</p>
+        </div>
+      </li>
+      {% endif %}{% endfor %}
       {% endfor %}
     </ul>
   </div>

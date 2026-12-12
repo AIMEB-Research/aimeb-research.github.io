@@ -1,5 +1,7 @@
 # News, research stories, and events shown on /news/.
-# Newest first. kind: story | note | event | announcement
+# Newest first. kind: internal | publication | story | note | event | announcement
+# Peer-reviewed papers in _data/outputs.yml are listed automatically as
+# Publication news (set news_publications: false in _config.yml to stop this).
 # Template:
 # - date: 2027-01-15
 #   kind: story
@@ -8,7 +10,7 @@
 #   url: ""        # optional link (paper, slides, event page)
 
 - date: 2026-12-10
-  kind: announcement
+  kind: internal
   title: AIMEB Website Launched
   summary: The AIMEB website is now online, with a directory of members, current projects, and a catalogue of publications.
   url: ""
