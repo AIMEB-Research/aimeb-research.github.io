@@ -71,6 +71,7 @@ image: /assets/img/og-image.png
 markdown: kramdown
 exclude:
   - README.md
+  - NOTES.md
   - CONTRIBUTING.md
   - Gemfile
   - Gemfile.lock
