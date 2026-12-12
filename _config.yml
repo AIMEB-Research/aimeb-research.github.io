@@ -8,8 +8,9 @@ title: AIMEB
 long_title: Adaptive Intelligence for Materials, Energy, and Biosystems
 # Home-page browser title: "AIMEB | <tagline>" (jekyll-seo-tag). Other pages: "<page title> | AIMEB".
 tagline: Adaptive Intelligence for Materials, Energy, and Biosystems
-# List peer-reviewed papers from _data/outputs.yml on the News page as Publication news.
-news_publications: true
+# Peer-reviewed papers from _data/outputs.yml dated on or after this day are listed
+# on the News page as Publication news. Earlier papers are not. Leave empty to list none.
+news_publications_since: "2026-12-10"
 description: >-
   AIMEB is an independent, international collaborative research initiative
   studying materials, energy, and biosystems through simulation, statistical

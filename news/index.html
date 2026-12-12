@@ -5,19 +5,20 @@ description: Announcements, events, and research updates from AIMEB.
 body_class: news
 ---
 {% comment %}
-  News items come from _data/news.yml. When news_publications is true in
-  _config.yml, every peer-reviewed paper in _data/outputs.yml is also listed,
-  as Publication news. Both are merged newest first.
+  News items come from _data/news.yml. Peer-reviewed papers in
+  _data/outputs.yml dated on or after news_publications_since (_config.yml)
+  are also listed, as Publication news. Both are merged newest first.
 {% endcomment %}
 {% assign pubs = "" | split: "" %}
-{% if site.news_publications %}{% assign pubs = site.data.outputs | where: "type", "publication" %}{% endif %}
+{% assign since = site.news_publications_since | append: "" %}
+{% if since != "" %}{% assign all_pubs = site.data.outputs | where: "type", "publication" %}{% for o in all_pubs %}{% assign od = o.date | append: "" %}{% if od >= since %}{% assign pubs = pubs | push: o %}{% endif %}{% endfor %}{% endif %}
 {% assign dates = "" | split: "" %}
 {% for item in site.data.news %}{% assign d = item.date | date: '%Y-%m-%d' %}{% assign dates = dates | push: d %}{% endfor %}
 {% for o in pubs %}{% assign d = o.date | append: "" %}{% assign dates = dates | push: d %}{% endfor %}
 {% assign dates = dates | uniq | sort | reverse %}
 {% assign kinds = "" | split: "" %}
 {% for item in site.data.news %}{% assign kinds = kinds | push: item.kind %}{% endfor %}
-{% if pubs.size > 0 %}{% assign kinds = kinds | push: "publication" %}{% endif %}
+{% assign kinds = kinds | push: "internal" | push: "publication" %}
 {% assign kind_order = "internal,publication,story,note,event,announcement" | split: "," %}
 {% assign total = site.data.news.size | plus: pubs.size %}
 <section class="section page-end">
@@ -57,5 +58,6 @@ body_class: news
       {% endif %}{% endfor %}
       {% endfor %}
     </ul>
+    <p class="empty-state" data-chip-empty hidden>No news in this category yet.</p>
   </div>
 </section>
