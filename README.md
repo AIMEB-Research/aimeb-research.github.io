@@ -10,12 +10,12 @@ Use Conventional Commits for both local commits and edits made on GitHub. For ex
 
 ## Local preview
 
-With Ruby, Bundler, Python 3 and make installed, run these commands from the repository. CI uses Ruby 3.3. On a fresh Linux or WSL machine, `./scripts/setup-linux.sh` installs the build tools and gems.
+With Ruby, Bundler, Python 3, and make installed, run these commands from the repository. CI uses Ruby 3.3. On a fresh Linux or WSL machine, `./scripts/setup-linux.sh` installs the build tools and gems.
 
 ```sh
 make setup   # Install the Ruby gems for this checkout
 make serve   # Preview at http://localhost:4000
-make check   # Build, test vault privacy rules and check internal links
+make check   # Build, test vault privacy rules, and check internal links
 ```
 
 GitHub Actions runs the same check on pushes to `main` and on pull requests. Pages publishes independently.
@@ -24,24 +24,24 @@ GitHub Actions runs the same check on pushes to `main` and on pull requests. Pag
 
 | Content | Location |
 | --- | --- |
-| Research areas: focus, expertise, figure and filters | `_data/pillars.yml` |
+| Research areas: focus, expertise, figure, and filters | `_data/pillars.yml` |
 | Figures for the research areas (the group's own or openly licensed, credited in `_data/pillars.yml`) | `assets/img/research/` |
 | Programme pages | `_programmes/*.md` (one file per programme) |
 | Public project descriptions | `_data/projects.yml` |
-| Consented profiles: affiliations, email, interests, photo and bio | `_data/people.yml` |
-| Fonts, colours, layout and components (shown at `/style/`) | `assets/css/main.css`, `_data/style.yml`, `style/index.html` |
-| Papers, software and datasets, each with its preprint, code and archive links; `featured: true` puts one on the landing page | `_data/outputs.yml` |
+| Consented profiles: affiliations, email, interests, photo, and bio | `_data/people.yml` |
+| Fonts, colours, layout, and components (shown at `/style/`) | `assets/css/main.css`, `_data/style.yml`, `style/index.html` |
+| Papers, software, and datasets, each with its preprint, code, and archive links; `featured: true` puts one on the landing page | `_data/outputs.yml` |
 | News and events, newest first | `_data/news.yml` |
 | Collaboration themes and their status | `_data/collaborations.yml` |
 | Structures drawn in the homepage banner | `_data/structures.yml` |
-| Navigation, contact details and site settings | `_config.yml` |
+| Navigation, contact details, and site settings | `_config.yml` |
 | Shared templates and styles | `_layouts/`, `_includes/`, `assets/css/main.css` |
 
-Follow the examples in the data files. Use approved public descriptions, label the status of work in progress, and distinguish members’ earlier work with `origin: prior`. Give outputs a quoted date, themes and a public source. Programme pages cover the question, approach, evidence, people and outputs. A programme is shown on the site only when it has a `summary`, a `lead`, and at least one project or output whose `programme` is its file name. Until then it appears in no list and its page sends visitors to the Research page.
+Follow the examples in the data files. Use approved public descriptions, label the status of work in progress, and distinguish members’ earlier work with `origin: prior`. Give outputs a quoted date, themes, and a public source. Programme pages cover the question, approach, evidence, people, and outputs. A programme is shown on the site only when it has a `summary`, a `lead`, and at least one project or output whose `programme` is its file name. Until then it appears in no list and its page sends visitors to the Research page.
 
 ## Homepage structure
 
-The homepage banner draws a metal–organic framework and turns it slowly. Each visit shows a different entry from `_data/structures.yml`: MOF-5, HKUST-1, ZIF-8, UiO-66 or MIL-53(Cr). The caption links to the paper that reported the structure.
+The homepage banner draws a metal–organic framework and turns it slowly. Each visit shows a different entry from `_data/structures.yml`: MOF-5, HKUST-1, ZIF-8, UiO-66, or MIL-53(Cr). The caption links to the paper that reported the structure.
 
 `scripts/structures/build.py` cuts each fragment from published crystal coordinates and writes `assets/structures/<id>.json`. The coordinate files come from a [pinned commit of RASPA2](https://github.com/iRASPA/RASPA2/tree/fd2398c807e0e0ec4d73c6dd9333539ffb11e98e/structures/mofs/cif) and are checked against the SHA-256 recorded for each entry. Hydrogen atoms are omitted. A linker that leaves the fragment is cut back to its carboxylate group. In ZIF-8 the rings that point out of the cage are left out.
 
@@ -58,7 +58,7 @@ The model is drawn with WebGL 2 as lit spheres and rods with a depth buffer, so 
 The public repository holds an encrypted vault at `assets/members/vault.json`. Members use a shared lab password to decrypt it in their browser. Keep the password and the private YAML source outside the checkout.
 
 1. Copy `scripts/members/members.example.yml` outside the repository. Only addresses explicitly marked visible belong in the vault. The builder exports the fields used by the member pages.
-2. With Python 3.9+, PyYAML and cryptography installed, run `make members-lock FILE=~/private/members.yml`. Enter the password at the prompt. Use `make members-password` when choosing a new password.
+2. With Python 3.9+, PyYAML, and cryptography installed, run `make members-lock FILE=~/private/members.yml`. Enter the password at the prompt. Use `make members-password` when choosing a new password.
 3. Check the encrypted file with `make members-check`, then commit and push `assets/members/vault.json`.
 
 Publishing a new vault asks members to sign in again when they next open it. Changing the password protects the new vault. Older copies in Git history still open with their original password. For a shared draft that needs revocation, manage access at the document host.
@@ -68,6 +68,6 @@ Access and recovery requests open an email to `members_admin_email` in `_config.
 ## Publication follow-up
 
 - Confirm the public contact mailbox and enable **Enforce HTTPS** in the repository’s Pages settings.
-- Confirm programme summaries, pillar tags, project descriptions and profile details with Mehrdad and the people named.
-- Verify publication records with their publishers and add DOI, ORCID and Zenodo links as available.
+- Confirm programme summaries, pillar tags, project descriptions, and profile details with Mehrdad and the people named.
+- Verify publication records with their publishers and add DOI, ORCID, and Zenodo links as available.
 - Check keyboard navigation and colour contrast when changing the design. Submit the sitemap to Google Search Console.
