@@ -5,10 +5,10 @@
 # focus:     one or two sentences on what the group does in this area. Be specific.
 # expertise: the methods and topics the group has used in its own work, one per line.
 # figure:    one figure from the group's work. Give src (under /assets/img/research/),
-#            width, height, alt, caption, source, url, licence and licence_url.
+#            width, height, alt, caption, source, url, licence, and licence_url.
 # focus and expertise were drafted from the abstracts of the listed papers – please
 # check them. Papers and projects appear under an area when their own `pillars`
-# names it. An area without focus, expertise or figure shows only its summary.
+# names it. An area without focus, expertise, or figure shows only its summary.
 #   problems: materials | energy | climate | health | industry
 #   methods:  simulation | ml | maths | data | process-modelling
 #   scales:   molecule | material | device | process | system
@@ -32,7 +32,7 @@
     height: 407
     alt: Ten crystal structures in two rows, each labelled with its rank, surface area, and pore diameters.
     caption: The ten highest-scoring anomalies among 26,025 frameworks scored by an autoencoder. Some look like database or parsing artefacts, and others are unusual but plausible structures.
-    source: "Alimardani, Abaei and Asgari, Chem. Sci., 2026, 17, 7967, Fig. 6"
+    source: "Alimardani, Abaei, and Asgari, Chem. Sci., 2026, 17, 7967, Fig. 6"
     url: https://doi.org/10.1039/D5SC06431G
     licence: CC BY 3.0
     licence_url: https://creativecommons.org/licenses/by/3.0/
@@ -91,7 +91,7 @@
     height: 544
     alt: "Two rows of drawings. Top: powder particles are wetted, aggregate, and break into granules. Bottom: a piston compresses the powder in three stages, and insets show the crystal lattices overlapping and losing order."
     caption: Wet pelletisation of a framework powder (top), and the loss of crystallinity and porosity when the powder is pressed into pellets (bottom).
-    source: "Asgari, Albacete, Menon, Lyu, Chen and Fairen-Jimenez, Chem. Soc. Rev., 2025, 54, 4701, Fig. 17"
+    source: "Asgari, Albacete, Menon, Lyu, Chen, and Fairen-Jimenez, Chem. Soc. Rev., 2025, 54, 4701, Fig. 17"
     url: https://doi.org/10.1039/D5CS00166H
     licence: CC BY 3.0
     licence_url: https://creativecommons.org/licenses/by/3.0/
@@ -116,7 +116,7 @@
     height: 1090
     alt: "Four panels: a heat map of prediction error by pore regime and metal family, a scatter plot of error against novelty, a bar chart of failure severity by structural domain, and error against novelty for three models."
     caption: Where machine-learning predictions of CO₂ adsorption fail, resolved by pore regime, metal family, and distance from the training data.
-    source: "Public repository of Abaei, Masoudi, Alimardani and Asgari, J. Mater. Chem. A, 2026, 14, 41247. © 2026 Shayan Abaei and Mehrdad Asgari"
+    source: "Public repository of Abaei, Masoudi, Alimardani, and Asgari, J. Mater. Chem. A, 2026, 14, 41247. © 2026 Shayan Abaei and Mehrdad Asgari"
     url: https://github.com/Asgari-research/interpretable-mof-failure-maps
     licence: MIT
     licence_url: https://github.com/Asgari-research/interpretable-mof-failure-maps/blob/main/LICENSE
@@ -140,7 +140,7 @@
     height: 942
     alt: "Four panels: mean absolute error with bootstrap confidence intervals for three models, the rank correlation between novelty and error, later error rising across warning quintiles, and the rate of large errors rising across warning quintiles."
     caption: A warning score computed before the outcome is known anticipates prediction error. Both the mean error and the share of large errors rise from the lowest to the highest warning fifth.
-    source: "Public repository of Abaei, Masoudi, Alimardani and Asgari, J. Mater. Chem. A, 2026, 14, 41247. © 2026 Shayan Abaei and Mehrdad Asgari"
+    source: "Public repository of Abaei, Masoudi, Alimardani, and Asgari, J. Mater. Chem. A, 2026, 14, 41247. © 2026 Shayan Abaei and Mehrdad Asgari"
     url: https://github.com/Asgari-research/interpretable-mof-failure-maps
     licence: MIT
     licence_url: https://github.com/Asgari-research/interpretable-mof-failure-maps/blob/main/LICENSE
@@ -163,7 +163,7 @@
     height: 892
     alt: Diagram of seven shaping routes (sol-gel shaping, dip coating, chemical vapour deposition, spray drying, extrusion, 3D printing, and hydrogelation with phase inversion), each with its advantages, disadvantages, and applications.
     caption: Routes for shaping framework powders into industrial forms, with the advantages, drawbacks, and applications of each.
-    source: "Asgari, Albacete, Menon, Lyu, Chen and Fairen-Jimenez, Chem. Soc. Rev., 2025, 54, 4701, Fig. 21"
+    source: "Asgari, Albacete, Menon, Lyu, Chen, and Fairen-Jimenez, Chem. Soc. Rev., 2025, 54, 4701, Fig. 21"
     url: https://doi.org/10.1039/D5CS00166H
     licence: CC BY 3.0
     licence_url: https://creativecommons.org/licenses/by/3.0/

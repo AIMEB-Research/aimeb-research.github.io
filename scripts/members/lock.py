@@ -66,7 +66,7 @@ def clean(data: dict) -> dict:
         "researchers": "name initials role orcid phone",
     }
     if not isinstance(data, dict) or not any(name in data for name in sections):
-        raise ValueError("Expected projects, papers or researchers in the members file.")
+        raise ValueError("Expected projects, papers, or researchers in the members file.")
     out = fields(data, "updated admin_email")
     for section, names in sections.items():
         out[section] = []

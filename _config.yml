@@ -43,7 +43,7 @@ nav:
     url: /news/
 
 # Flagship programme pages live in _programmes/ and appear at /research/<name>/.
-# A programme is shown only once it has a summary, a lead and a linked project
+# A programme is shown only once it has a summary, a lead, and a linked project
 # or output: see _includes/public-programmes.html.
 collections:
   programmes:

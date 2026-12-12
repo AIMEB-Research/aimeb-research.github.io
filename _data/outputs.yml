@@ -40,7 +40,7 @@
 # Peer-reviewed publications (members' work before AIMEB).
 # Titles are written exactly as on the publisher's page. Dates are the
 # first-published dates (month only where the publisher page gave no day).
-# `preprint`, `code` and `archive` were matched on 2026-12-12: preprints from
+# `preprint`, `code`, and `archive` were matched on 2026-12-12: preprints from
 # Crossref (its own preprint links, or the same authors and subject), and
 # repositories from the paper title or subject in each repository's README.
 # ---------------------------------------------------------------------------

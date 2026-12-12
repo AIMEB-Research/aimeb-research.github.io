@@ -6,7 +6,7 @@
 # at least one project (_data/projects.yml) or output (_data/outputs.yml) whose
 # `programme` is this file's name. Until then it appears in no list and this
 # page sends visitors to the Research page.
-title: From material to process
+title: From Material to Process
 acronym: MCFD
 order: 1
 # status: concept | in-preparation | active – shown publicly, keep it honest

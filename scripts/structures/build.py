@@ -186,7 +186,7 @@ def parse_cif(text):
         elif reading and (line.startswith(("_", "loop_")) or (not line and sites)):
             break
     if len(cell) != 6 or not operators or not sites:
-        fail("the coordinate file lacks a cell, symmetry operators or atom sites")
+        fail("the coordinate file lacks a cell, symmetry operators, or atom sites")
     return cell, operators, sites
 
 
