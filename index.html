@@ -9,7 +9,7 @@ body_class: home
     <div>
       <h1>{{ site.long_title }}</h1>
       <p class="hero-lede">We are an independent research network. Our current projects examine how the structure of porous materials affects gas adsorption and how reliably models predict it.</p>
-      <a class="more" href="{{ '/research/' | relative_url }}#areas">Research areas{% if public_programmes.size > 0 %} and programmes{% endif %} <span aria-hidden="true">→</span></a>
+      <a class="more" href="{{ '/research/' | relative_url }}#areas">Research Areas{% if public_programmes.size > 0 %} and Programmes{% endif %} <span aria-hidden="true">→</span></a>
     </div>
     {% include hero-graphic.html %}
   </div>
@@ -22,7 +22,7 @@ body_class: home
 {% assign featured_area = site.data.pillars | where: "id", featured.pillars[0] | first %}
 <section class="wrap feature" aria-labelledby="featured-title">
   <div class="section-head">
-    <h2 id="featured-title">Featured paper</h2>
+    <h2 id="featured-title">Featured Paper</h2>
   </div>
   <div class="feature-grid">
     {% if featured.figure %}
@@ -34,7 +34,7 @@ body_class: home
     <div class="feature-text">
       <h3 class="feature-title"><a href="{{ featured_url }}">{{ featured.title }}</a></h3>
       <p class="meta">{{ featured.authors }}</p>
-      <p class="meta">{{ featured.venue }} · {{ featured.year }}{% if featured.origin == 'prior' %} · Prior member work{% endif %}</p>
+      <p class="meta">{{ featured.venue }} · {{ featured.year }}{% if featured.origin == 'prior' %} · Prior Member Work{% endif %}</p>
       <p class="feature-summary">{{ featured.summary }}</p>
       <p class="feature-links">
         <a class="more" href="{{ featured_url }}">Read the paper <span aria-hidden="true">→</span></a>
@@ -49,7 +49,7 @@ body_class: home
 <div class="wrap home-index">
   <section aria-labelledby="projects-title">
     <div class="section-head">
-      <h2 id="projects-title">Current projects</h2>
+      <h2 id="projects-title">Current Projects</h2>
       <a class="more" href="{{ '/research/' | relative_url }}#projects">All projects <span aria-hidden="true">→</span></a>
     </div>
     <ul class="record-list">
@@ -63,7 +63,7 @@ body_class: home
   </section>
   <section aria-labelledby="papers-title">
     <div class="section-head">
-      <h2 id="papers-title">Publications by members</h2>
+      <h2 id="papers-title">Publications by Members</h2>
       <a class="more" href="{{ '/outputs/' | relative_url }}">All outputs <span aria-hidden="true">→</span></a>
     </div>
     <ul class="record-list">
@@ -71,7 +71,7 @@ body_class: home
       {% for paper in papers limit: 3 %}
       <li>
         {% if paper.doi and paper.doi != '' %}<a href="https://doi.org/{{ paper.doi }}">{{ paper.title }}</a>{% elsif paper.url and paper.url != '' %}<a href="{{ paper.url }}">{{ paper.title }}</a>{% else %}{{ paper.title }}{% endif %}
-        <p class="meta">{{ paper.venue }} · {{ paper.year }}{% if paper.origin == 'prior' %} · Prior member work{% endif %}</p>
+        <p class="meta">{{ paper.venue }} · {{ paper.year }}{% if paper.origin == 'prior' %} · Prior Member Work{% endif %}</p>
       </li>
       {% endfor %}
     </ul>

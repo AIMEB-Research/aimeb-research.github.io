@@ -116,6 +116,16 @@ h2 { font-size: 1.25rem; line-height: 1.25; letter-spacing: -.015em; }
 h2:not([class]), .h2 { font-size: 1.5rem; line-height: 1.2; letter-spacing: -.006em; }
 h3, .h3 { font-size: 1rem; line-height: 1.35; letter-spacing: -.005em; }
 p { margin: 0 0 1em; text-wrap: pretty; }
+/* Longer passages are justified (main.js marks them .jt and tunes letter-spacing per passage to keep word gaps small). */
+.jt {
+  text-align: justify; text-justify: inter-word;
+  -webkit-hyphens: auto; hyphens: auto;
+  -webkit-hyphenate-limit-before: 3; -webkit-hyphenate-limit-after: 2;
+  hyphenate-limit-chars: 6 3 2;
+  word-spacing: -.06em;
+}
+.jt-measure { text-align: left !important; }
+.jt .credit { text-align: left; -webkit-hyphens: manual; hyphens: manual; word-spacing: normal; }
 a { color: var(--accent); text-decoration-thickness: .06em; text-underline-offset: .2em; }
 a:hover { text-decoration-thickness: .1em; }
 img, svg { max-width: 100%; }
@@ -201,6 +211,10 @@ time { font-variant-numeric: tabular-nums; }
 .site-nav a { display: block; padding: 1.1rem 0; color: var(--ink-2); font-size: .875rem; font-weight: 500; line-height: 1.3rem; text-decoration: none; }
 .site-nav a:hover { color: var(--ink); }
 .site-nav a[aria-current="page"] { color: var(--ink); box-shadow: inset 0 -2px 0 var(--ink); }
+.site-nav .a11y-toggle-nav { display: inline-flex; align-items: center; gap: .35rem; padding: 1.1rem 0; color: var(--ink-2); font-size: .875rem; font-weight: 500; line-height: 1.3rem; }
+.site-nav .a11y-toggle-nav svg { flex: none; }
+.site-nav .a11y-toggle-nav:hover, .site-nav .a11y-toggle-nav[aria-expanded="true"] { color: var(--ink); text-decoration: none; }
+.nav-a11y { padding-left: 1.75rem; border-left: 1px solid var(--line); }
 .nav-toggle { display: none; }
 
 @container header (max-width: 44rem) {
@@ -222,6 +236,8 @@ time { font-variant-numeric: tabular-nums; }
   .site-nav li + li { border-top: 1px solid var(--line); }
   .site-nav a { padding: .8rem 0; font-size: 1rem; }
   .site-nav a[aria-current="page"] { box-shadow: none; font-weight: 600; }
+  .nav-a11y { padding-left: 0; border-left: 0; }
+  .site-nav .a11y-toggle-nav { width: 100%; padding: .8rem 0; font-size: 1rem; }
   .no-js .header-inner { display: block; padding-block: .9rem; }
   .no-js .site-nav { position: static; display: block; border: 0; }
   .no-js .site-nav ul { flex-direction: row; flex-wrap: wrap; gap: 0 1.25rem; padding: .5rem 0 0; }
@@ -230,7 +246,7 @@ time { font-variant-numeric: tabular-nums; }
 }
 
 .no-js .site-header { position: static; }
-.no-js :is(.nav-toggle, .a11y-toggle, .filters, .catalogue-tools, .output-filter) { display: none; }
+.no-js :is(.nav-toggle, .a11y-toggle, .nav-a11y, .filters, .catalogue-tools, .output-filter) { display: none; }
 
 /* ---------- Footer ---------- */
 .site-footer { border-top: 1px solid var(--line); color: var(--ink-2); font-size: .8125rem; }
@@ -240,7 +256,7 @@ time { font-variant-numeric: tabular-nums; }
 .footer-base a:hover, .a11y-toggle:hover, .a11y-toggle[aria-expanded="true"] { color: var(--ink); text-decoration: underline; }
 .a11y-toggle { font: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 
-/* ---------- Accessibility panel (opened from the footer) ---------- */
+/* ---------- Accessibility panel (opened from the header or the footer) ---------- */
 .a11y-panel {
   position: fixed; z-index: 80; right: max(1rem, calc((100vw - var(--wrap)) / 2)); bottom: 1rem;
   width: min(22rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); overflow: auto;
@@ -260,8 +276,9 @@ time { font-variant-numeric: tabular-nums; }
 .a11y-note { margin: .5rem 0 0; font-size: .8125rem; color: var(--ink-2); }
 .a11y-actions { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: 1rem; font-size: .8125rem; }
 .a11y-saved { color: var(--ink-2); }
+.a11y-panel.a11y-panel-top { top: 4.25rem; bottom: auto; max-height: calc(100dvh - 5.25rem); }
 @media (max-width: 40rem) {
-  .a11y-panel { right: 0; bottom: 0; left: 0; width: 100%; max-height: 80dvh; border-width: 1px 0 0; border-radius: 8px 8px 0 0; }
+  .a11y-panel, .a11y-panel.a11y-panel-top { top: auto; right: 0; bottom: 0; left: 0; width: 100%; max-height: 80dvh; border-width: 1px 0 0; border-radius: 8px 8px 0 0; }
 }
 
 /* ---------- Home ---------- */

@@ -214,6 +214,7 @@
       render(data, saved);
       status.hidden = true;
       content.hidden = false;
+      if (typeof window.fitJustify === 'function') window.fitJustify();
       if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
     }).catch(function (err) {
       if (err.message !== 'rotated' && err.name !== 'OperationError' && err.name !== 'InvalidCharacterError' && err.name !== 'DataError') {
@@ -273,7 +274,7 @@
   }
   function renderPapers(box, list) {
     box.textContent = '';
-    var labels = { 'under-review': 'Under review', accepted: 'Accepted', published: 'Published' };
+    var labels = { 'under-review': 'Under Review', accepted: 'Accepted', published: 'Published' };
     if (!list.length) { box.appendChild(el('p', { class: 'empty-state', text: 'No papers listed yet.' })); return; }
     list.slice().sort(function (a, b) { return String(b.date || '').localeCompare(String(a.date || '')); }).forEach(function (pa) {
       var st = pa.status || 'under-review';

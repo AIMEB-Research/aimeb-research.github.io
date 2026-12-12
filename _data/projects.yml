@@ -5,7 +5,7 @@
 # journals or co-author names until the work is public and the co-authors agree.
 #
 # status: in-preparation | under-review | published   (keep it honest)
-# type:   Research article | Analysis | Review
+# type:   Research Article | Analysis | Review
 # pillars: ids from _data/pillars.yml
 # Add `url:` (preprint/DOI) and `code:` (public repository) once public.
 # programme: optional, a file name from _programmes/ (for example mcfd). A
@@ -23,7 +23,7 @@
 
 - id: claim-ready-mof
   title: "From Computation-Ready to Claim-Ready: Evidence-Aware Data for MOF Machine Learning"
-  type: Research article
+  type: Research Article
   status: under-review
   pillars: ["01", "06"]
   question: "What claims can the evidence held in public MOF databases actually support?"

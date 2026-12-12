@@ -1,9 +1,9 @@
 # Display labels used across the site.
 status:
   concept: Concept
-  in-preparation: In preparation
+  in-preparation: In Preparation
   active: Active
-  under-review: Under review
+  under-review: Under Review
   published: Published
   example: Example
   exploring: Exploring
@@ -13,11 +13,11 @@ output_type:
   software: Software
   dataset: Dataset
 news_kind:
-  story: Research story
-  note: Scientific note
+  story: Research Story
+  note: Scientific Note
   event: Event
   announcement: Announcement
 group:
   leadership: Leadership
-  member: Research member
-  external: External collaborator
+  member: Research Member
+  external: External Collaborator

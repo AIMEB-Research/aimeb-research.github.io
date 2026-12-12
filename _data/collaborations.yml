@@ -2,13 +2,13 @@
 # could travel, not confirmed partnerships (blueprint page 3). Keep `status`
 # honest: example | exploring | active
 themes:
-  - title: Digital humanities
+  - title: Digital Humanities
     status: example
     text: Tracing changes in word meaning in collections of historical texts.
-  - title: Climate and environment
+  - title: Climate and Environment
     status: example
     text: Using sensor records to estimate uncertainty in environmental forecasts.
-  - title: Biomedical analytics
+  - title: Biomedical Analytics
     status: example
     text: Testing whether a model fitted to one biological or clinical dataset gives reliable predictions in another.
 
@@ -18,7 +18,7 @@ steps:
     text: Identify the expertise the research question needs.
   - n: "02"
     title: Scope
-    text: Agree on the question, data and criteria for evaluating the result.
+    text: Agree on the question, data, and criteria for evaluating the result.
   - n: "03"
     title: Pilot
     text: Run a small joint study to test feasibility.
