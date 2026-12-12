@@ -226,6 +226,39 @@
       });
     }
 
+    /* People and News: one row of category chips. Items carry data-chip-item and a
+       space-separated list of categories in data-<attr>; the choice is kept in the URL. */
+    document.querySelectorAll('[data-chip-filter]').forEach(function (box) {
+      var attr = box.getAttribute('data-attr');
+      var chips = box.querySelectorAll('.filter-chips button');
+      var items = box.querySelectorAll('[data-chip-item]');
+      var countEl = box.querySelector('[data-count]');
+      var params = new URLSearchParams(location.search);
+      var current = 'all';
+      chips.forEach(function (b) { if (b.dataset.value === params.get('category')) current = b.dataset.value; });
+      function apply(push) {
+        var shown = 0;
+        items.forEach(function (it) {
+          var cats = (it.getAttribute('data-' + attr) || '').split(/\s+/);
+          it.hidden = !(current === 'all' || cats.indexOf(current) !== -1);
+          if (!it.hidden) shown++;
+        });
+        chips.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.value === current)); });
+        if (countEl) countEl.textContent = shown;
+        if (push) {
+          var q = new URLSearchParams(location.search);
+          if (current === 'all') q.delete('category'); else q.set('category', current);
+          var qs = q.toString();
+          history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
+        }
+        fitJustify(box);
+      }
+      chips.forEach(function (b) {
+        b.addEventListener('click', function () { current = b.dataset.value; apply(true); });
+      });
+      apply(false);
+    });
+
     /* Research explorer: multi-facet filter (AND across facets, OR within a facet) */
     var explorer = document.querySelector('[data-explorer]');
     if (explorer) {

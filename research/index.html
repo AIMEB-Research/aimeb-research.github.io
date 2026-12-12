@@ -13,32 +13,32 @@ body_class: research
         <summary>Filter by Topic, Method, or Scale</summary>
         <div class="filter-row">
           <span class="filter-label" id="f-problem">Topic</span>
-          <div class="filter-chips" data-facet="problems" aria-labelledby="f-problem">
-            <button type="button" data-value="materials" aria-pressed="false">Materials</button>
-            <button type="button" data-value="energy" aria-pressed="false">Energy</button>
-            <button type="button" data-value="climate" aria-pressed="false">Climate</button>
-            <button type="button" data-value="health" aria-pressed="false">Health</button>
-            <button type="button" data-value="industry" aria-pressed="false">Industry</button>
+          <div class="filter-chips cat-teal" data-facet="problems" aria-labelledby="f-problem">
+            <button type="button" class="cat shade-1" data-value="materials" aria-pressed="false">Materials</button>
+            <button type="button" class="cat shade-2" data-value="energy" aria-pressed="false">Energy</button>
+            <button type="button" class="cat shade-3" data-value="climate" aria-pressed="false">Climate</button>
+            <button type="button" class="cat shade-4" data-value="health" aria-pressed="false">Health</button>
+            <button type="button" class="cat shade-5" data-value="industry" aria-pressed="false">Industry</button>
           </div>
         </div>
         <div class="filter-row">
           <span class="filter-label" id="f-method">Method</span>
-          <div class="filter-chips" data-facet="methods" aria-labelledby="f-method">
-            <button type="button" data-value="ml" aria-pressed="false">Machine Learning</button>
-            <button type="button" data-value="simulation" aria-pressed="false">Simulation</button>
-            <button type="button" data-value="maths" aria-pressed="false">Mathematics</button>
-            <button type="button" data-value="process-modelling" aria-pressed="false">Process Modelling</button>
-            <button type="button" data-value="data" aria-pressed="false">Data</button>
+          <div class="filter-chips cat-periwinkle" data-facet="methods" aria-labelledby="f-method">
+            <button type="button" class="cat shade-1" data-value="ml" aria-pressed="false">Machine Learning</button>
+            <button type="button" class="cat shade-2" data-value="simulation" aria-pressed="false">Simulation</button>
+            <button type="button" class="cat shade-3" data-value="maths" aria-pressed="false">Mathematics</button>
+            <button type="button" class="cat shade-4" data-value="process-modelling" aria-pressed="false">Process Modelling</button>
+            <button type="button" class="cat shade-5" data-value="data" aria-pressed="false">Data</button>
           </div>
         </div>
         <div class="filter-row">
           <span class="filter-label" id="f-scale">Scale</span>
-          <div class="filter-chips" data-facet="scales" aria-labelledby="f-scale">
-            <button type="button" data-value="molecule" aria-pressed="false">Molecule</button>
-            <button type="button" data-value="material" aria-pressed="false">Material</button>
-            <button type="button" data-value="device" aria-pressed="false">Device</button>
-            <button type="button" data-value="process" aria-pressed="false">Process</button>
-            <button type="button" data-value="system" aria-pressed="false">System</button>
+          <div class="filter-chips cat-copper" data-facet="scales" aria-labelledby="f-scale">
+            <button type="button" class="cat shade-1" data-value="molecule" aria-pressed="false">Molecule</button>
+            <button type="button" class="cat shade-2" data-value="material" aria-pressed="false">Material</button>
+            <button type="button" class="cat shade-3" data-value="device" aria-pressed="false">Device</button>
+            <button type="button" class="cat shade-4" data-value="process" aria-pressed="false">Process</button>
+            <button type="button" class="cat shade-5" data-value="system" aria-pressed="false">System</button>
           </div>
         </div>
         <p class="filter-status" aria-live="polite"><span data-count>{{ site.data.pillars.size }}</span> of {{ site.data.pillars.size }} areas shown <button type="button" class="link-btn" data-reset hidden>Clear filters</button></p>

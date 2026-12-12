@@ -27,7 +27,7 @@ body_class: outputs
       {% assign type_ids = "publication,preprint,software,dataset" | split: "," %}
       {% assign type_names = "Publications,Preprints,Software,Datasets" | split: "," %}
       {% for t in type_ids %}{% assign of_type = outs | where: "type", t %}{% if of_type.size > 0 %}
-      <button type="button" data-type="{{ t }}" aria-pressed="false">{{ type_names[forloop.index0] }}</button>
+      <button type="button" class="cat cat-{{ site.data.labels.colour.output_type[t] }}" data-type="{{ t }}" aria-pressed="false">{{ type_names[forloop.index0] }}</button>
       {% endif %}{% endfor %}
     </div>
 
@@ -37,9 +37,9 @@ body_class: outputs
     <ul class="rows output-catalogue" data-list>
       {% for o in outs %}
       {% capture search_text %}{{ o.title }} {{ o.authors }} {{ o.venue }} {{ o.themes | join: ' ' }} {{ o.note }} {{ o.year }} {{ site.data.labels.output_type[o.type] }}{% endcapture %}
-      <li class="row output" data-type="{{ o.type }}" data-date="{{ o.date }}" data-search="{{ search_text | strip_newlines | downcase | escape }}">
+      <li class="row output cat-{{ site.data.labels.colour.output_type[o.type] | default: 'teal' }}" data-type="{{ o.type }}" data-date="{{ o.date }}" data-search="{{ search_text | strip_newlines | downcase | escape }}">
         <div class="row-meta">
-          <span class="badge">{{ site.data.labels.output_type[o.type] }}</span>
+          <span class="badge cat">{{ site.data.labels.output_type[o.type] }}</span>
           <time datetime="{{ o.date }}">{% if o.date.size == 10 %}{{ o.date | date: '%-d %b %Y' }}{% elsif o.date.size == 7 %}{{ o.date | append: '-01' | date: '%b %Y' }}{% else %}{{ o.date }}{% endif %}</time>
           {% if o.origin == 'prior' %}<span>Prior Member Work</span>{% elsif o.origin == 'aimeb' %}<span>AIMEB</span>{% endif %}
         </div>
@@ -48,7 +48,7 @@ body_class: outputs
           <p class="small">{% if o.authors %}{{ o.authors }}{% endif %}{% if o.authors and o.venue %} · {% endif %}{% if o.venue %}{{ o.venue }}{% endif %}{% if o.licence and o.licence != "" %} · {{ o.licence }}{% endif %}{% if o.note and o.note != "" %} · {{ o.note }}{% endif %}</p>
           {% if o.themes.size > 0 %}
           <ul class="theme-tags" aria-label="Themes">
-            {% for t in o.themes %}<li><a href="?q={{ t | url_encode }}" data-output-theme="{{ t | escape }}">{{ t }}</a></li>{% endfor %}
+            {% for t in o.themes %}{% assign shade = t.size | modulo: 5 | plus: 1 %}<li><a class="tag shade-{{ shade }}" href="?q={{ t | url_encode }}" data-output-theme="{{ t | escape }}">{{ t }}</a></li>{% endfor %}
           </ul>
           {% endif %}
           <p class="output-links">

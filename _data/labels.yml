@@ -13,6 +13,8 @@ output_type:
   software: Software
   dataset: Dataset
 news_kind:
+  internal: Internal
+  publication: Publication
   story: Research Story
   note: Scientific Note
   event: Event
@@ -21,3 +23,32 @@ group:
   leadership: Leadership
   member: Research Member
   external: External Collaborator
+
+# Colour family of each label (teal, periwinkle, or copper; see "Category
+# colours" at /style/). The same family means the same thing on every page:
+# teal settled, periwinkle under review, copper early or internal.
+colour:
+  status:
+    concept: copper
+    example: copper
+    exploring: copper
+    in-preparation: copper
+    under-review: periwinkle
+    active: teal
+    published: teal
+  output_type:
+    publication: teal
+    preprint: periwinkle
+    software: copper
+    dataset: copper
+  group:
+    member: teal
+    leadership: periwinkle
+    external: copper
+  news_kind:
+    internal: copper
+    publication: teal
+    story: periwinkle
+    note: periwinkle
+    event: copper
+    announcement: copper

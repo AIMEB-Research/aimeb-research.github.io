@@ -1,9 +1,9 @@
 <ul class="rows">
   {% for pr in site.data.projects %}
-  <li class="row project" id="project-{{ pr.id }}">
+  <li class="row project cat-{{ site.data.labels.colour.status[pr.status] | default: 'teal' }}" id="project-{{ pr.id }}">
     <div class="row-meta">
       <span>{{ pr.type }}</span>
-      <span class="badge badge-{{ pr.status }}">{{ site.data.labels.status[pr.status] }}</span>
+      <span class="badge cat badge-{{ pr.status }}">{{ site.data.labels.status[pr.status] }}</span>
     </div>
     <div class="row-body">
       <h3>{{ pr.title }}</h3>
@@ -11,7 +11,7 @@
       <p>{{ pr.summary }}</p>
       <ul class="row-links" aria-label="Related research areas">
         {% for pl in site.data.pillars %}{% if pr.pillars contains pl.id %}
-        <li><a href="#pillar-{{ pl.id }}">{{ pl.title }}</a></li>
+        {% assign shade = pl.id | plus: 0 | minus: 1 | modulo: 5 | plus: 1 %}<li><a class="tag shade-{{ shade }}" href="#pillar-{{ pl.id }}">{{ pl.title }}</a></li>
         {% endif %}{% endfor %}
         {% if pr.url and pr.url != "" %}<li><a href="{{ pr.url }}">Paper</a></li>{% endif %}
         {% if pr.code and pr.code != "" %}<li><a href="{{ pr.code }}">Code</a></li>{% endif %}
