@@ -10,7 +10,8 @@
 #          saved without metadata: phone photos carry the place they were
 #          taken); profiles without one show the person's initials
 # bio:     optional; shown in the profile that opens from the person's card
-# email:   the person's AIMEB address (firstname@aimeb.org); shown in their profile
+# email:   the person's AIMEB address (firstnamelastname@aimeb.org, as set up in
+#          the mail account); shown in their profile
 # Fields left empty are simply not shown. ORCID iDs below are as given on the
 # members' published papers; each person should confirm theirs. Cambridge
 # members are listed under their college (changed on 2026-12-12; before that
@@ -28,7 +29,7 @@
 #     - College, University
 #   location: City, Country
 #   expertise: [Topic One, Topic Two]   # title case: Materials Discovery, MOF Machine Learning
-#   email: firstname@aimeb.org
+#   email: firstnamelastname@aimeb.org
 #   orcid: 0000-0000-0000-0000
 #   website: https://...
 #   programmes: [mcfd]        # file names from _programmes/
@@ -45,7 +46,7 @@
     - Lucy Cavendish College, University of Cambridge
   location: Cambridge, UK
   expertise: [Materials Discovery, Molecular Simulation, Scientific Machine Learning, Process Modelling]
-  email: mehrdad@aimeb.org
+  email: mehrdadasgari@aimeb.org
   orcid: 0000-0002-5427-1610
   website: ""
   programmes: [mcfd, carbon-intel, qmat]
@@ -60,7 +61,7 @@
   location: Tehran, Iran
   # TODO: confirm – drafted from Shayan's published papers
   expertise: [MOF Machine Learning, Descriptor Benchmarking, Adsorption, Materials Stability]
-  email: shayan@aimeb.org
+  email: shayanabaei@aimeb.org
   orcid: 0009-0001-5794-0314
   website: ""
   programmes: []
@@ -75,10 +76,26 @@
     - Lucy Cavendish College, University of Cambridge
   location: Cambridge, UK
   expertise: [Nuclear Fusion, Computational Fluid Dynamics, Plasma Physics, Scientific Computing, Artificial Intelligence]
-  email: uzair@aimeb.org
+  email: uzairabdullah@aimeb.org
   orcid: 0009-0000-1417-6638
   website: ""
   programmes: []
+
+- name: Hosein Alimardani
+  cited_as: H. Alimardani
+  initials: HA
+  groups: [member]
+  role: ""
+  affiliations:
+    - Faculty of Engineering, University of Tehran
+  location: Tehran, Iran
+  # TODO: confirm – affiliation, ORCID, and interests drafted from Hosein's published papers
+  expertise: [MOF Machine Learning, Anomaly Detection, Adsorption Screening, Descriptor Benchmarking]
+  email: hoseinalimardani@aimeb.org
+  orcid: 0009-0008-2850-2236
+  website: ""
+  programmes: []
+  photo: /assets/img/people/hosein-alimardani.webp
 
 - name: Angelo Di Bella
   cited_as: A. Di Bella
@@ -90,7 +107,7 @@
     - Lucy Cavendish College, University of Cambridge
   location: Cambridge, UK
   expertise: [Quantum Many-Body Theory, Quantum Computing, Statistical Physics, Condensed Matter Theory, Scientific Computing]
-  email: angelo@aimeb.org
+  email: angelodibella@aimeb.org
   orcid: 0009-0005-5593-2993
   website: ""
   programmes: []
@@ -105,7 +122,7 @@
     - Lucy Cavendish College, University of Cambridge
   location: Cambridge, UK
   expertise: [Artificial Intelligence, Materials, Engineering, Energy Technologies]
-  email: zeynep@aimeb.org
+  email: zeynepsezen@aimeb.org
   orcid: 0009-0003-3724-2775
   website: ""
   programmes: []
