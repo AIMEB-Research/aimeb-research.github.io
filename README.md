@@ -24,15 +24,15 @@ GitHub Actions runs the same check on pushes to `main` and on pull requests. Pag
 
 | Content | Location |
 | --- | --- |
-| Research areas: focus, expertise, figure, and filters | `_data/pillars.yml` |
+| Research areas: focus, expertise, and figure | `_data/pillars.yml` |
 | Figures for the research areas (the group's own or openly licensed, credited in `_data/pillars.yml`) | `assets/img/research/` |
 | Programme pages | `_programmes/*.md` (one file per programme) |
 | Public project descriptions | `_data/projects.yml` |
 | Consented profiles: affiliations, email, interests, photo, and bio | `_data/people.yml` |
 | Fonts, colours, layout, and components (shown at `/style/`) | `assets/css/main.css`, `_data/style.yml`, `style/index.html` |
 | Papers, software, and datasets, each with its preprint, code, and archive links; `featured: true` puts one on the landing page | `_data/outputs.yml` |
-| News and events, newest first (peer-reviewed papers published since the launch are added automatically as Publication news; `news_publications_since` in `_config.yml`) | `_data/news.yml` |
-| Labels for statuses, output types, people categories, and news categories, and the colour family of each | `_data/labels.yml` |
+| News and events, newest first (peer-reviewed papers published since the launch are added automatically; `news_publications_since` in `_config.yml`) | `_data/news.yml` |
+| Labels for statuses, output types, groups of people, and kinds of news | `_data/labels.yml` |
 | Collaboration themes and their status | `_data/collaborations.yml` |
 | Structures drawn in the homepage banner | `_data/structures.yml` |
 | Navigation, contact details, and site settings | `_config.yml` |

@@ -1,0 +1,6 @@
+{%- comment -%}
+  The date of an output, which is a day ("2026-11-03"), a month ("2026-11") or a year.
+  Usage: {% include output-date.html date=o.date %}
+{%- endcomment -%}
+{%- assign d = include.date | append: "" -%}
+<time datetime="{{ d }}">{% if d.size == 10 %}{{ d | date: '%-d %b %Y' }}{% elsif d.size == 7 %}{{ d | append: '-01' | date: '%b %Y' }}{% else %}{{ d }}{% endif %}</time>

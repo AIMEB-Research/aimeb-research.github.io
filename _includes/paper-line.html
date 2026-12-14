@@ -1,0 +1,6 @@
+{%- comment -%}
+  One paper in a list: its title, linked to the DOI or the URL, then the journal and year.
+  Usage: {% include paper-line.html paper=o %}
+{%- endcomment -%}
+{%- assign o = include.paper -%}
+{% if o.doi and o.doi != "" %}<a href="https://doi.org/{{ o.doi }}">{{ o.title }}</a>{% elsif o.url and o.url != "" %}<a href="{{ o.url }}">{{ o.title }}</a>{% else %}{{ o.title }}{% endif %} <span class="meta">{{ o.venue | split: "," | first }}, {{ o.year }}</span>

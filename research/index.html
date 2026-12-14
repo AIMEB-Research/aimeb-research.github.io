@@ -7,122 +7,81 @@ body_class: research
 {% include public-programmes.html %}
 <section class="section" id="areas">
   <div class="wrap">
-    <h2>Research Areas</h2>
-    <div class="explorer" data-explorer>
-      <details class="filters">
-        <summary>Filter by Topic, Method, or Scale</summary>
-        <div class="filter-row">
-          <span class="filter-label" id="f-problem">Topic</span>
-          <div class="filter-chips cat-teal" data-facet="problems" aria-labelledby="f-problem">
-            <button type="button" class="cat shade-1" data-value="materials" aria-pressed="false">Materials</button>
-            <button type="button" class="cat shade-2" data-value="energy" aria-pressed="false">Energy</button>
-            <button type="button" class="cat shade-3" data-value="climate" aria-pressed="false">Climate</button>
-            <button type="button" class="cat shade-4" data-value="health" aria-pressed="false">Health</button>
-            <button type="button" class="cat shade-5" data-value="industry" aria-pressed="false">Industry</button>
-          </div>
-        </div>
-        <div class="filter-row">
-          <span class="filter-label" id="f-method">Method</span>
-          <div class="filter-chips cat-periwinkle" data-facet="methods" aria-labelledby="f-method">
-            <button type="button" class="cat shade-1" data-value="ml" aria-pressed="false">Machine Learning</button>
-            <button type="button" class="cat shade-2" data-value="simulation" aria-pressed="false">Simulation</button>
-            <button type="button" class="cat shade-3" data-value="maths" aria-pressed="false">Mathematics</button>
-            <button type="button" class="cat shade-4" data-value="process-modelling" aria-pressed="false">Process Modelling</button>
-            <button type="button" class="cat shade-5" data-value="data" aria-pressed="false">Data</button>
-          </div>
-        </div>
-        <div class="filter-row">
-          <span class="filter-label" id="f-scale">Scale</span>
-          <div class="filter-chips cat-copper" data-facet="scales" aria-labelledby="f-scale">
-            <button type="button" class="cat shade-1" data-value="molecule" aria-pressed="false">Molecule</button>
-            <button type="button" class="cat shade-2" data-value="material" aria-pressed="false">Material</button>
-            <button type="button" class="cat shade-3" data-value="device" aria-pressed="false">Device</button>
-            <button type="button" class="cat shade-4" data-value="process" aria-pressed="false">Process</button>
-            <button type="button" class="cat shade-5" data-value="system" aria-pressed="false">System</button>
-          </div>
-        </div>
-        <p class="filter-status" aria-live="polite"><span data-count>{{ site.data.pillars.size }}</span> of {{ site.data.pillars.size }} areas shown <button type="button" class="link-btn" data-reset hidden>Clear filters</button></p>
-      </details>
-
-      <ol class="area-list">
-        {% for pl in site.data.pillars %}
-        {% assign area_outputs = site.data.outputs | where_exp: "o", "o.pillars contains pl.id" | sort: "date" | reverse %}
-        {% assign area_projects = site.data.projects | where_exp: "pr", "pr.pillars contains pl.id" %}
-        <li class="area pillar" id="pillar-{{ pl.id }}"
-            data-problems="{{ pl.problems | join: ' ' }}"
-            data-methods="{{ pl.methods | join: ' ' }}"
-            data-scales="{{ pl.scales | join: ' ' }}">
-          <span class="num" aria-hidden="true">{{ pl.id }}</span>
-          <div class="area-text">
-            <h3>{{ pl.title }}</h3>
-            <p class="area-focus">{{ pl.focus | default: pl.summary }}</p>
-            {% if pl.expertise.size > 0 %}
-            <ul class="marked area-expertise">
-              {% for item in pl.expertise %}<li>{{ item }}</li>
-              {% endfor %}
-            </ul>
-            {% endif %}
-            {% assign area_authors = area_outputs | map: "authors" | join: ", " | prepend: ", " | append: "," %}
-            {% assign area_people = "" | split: "" %}
-            {% for person in site.data.people %}{% if person.cited_as and person.cited_as != "" %}{% assign needle = person.cited_as | prepend: ", " | append: "," %}{% if area_authors contains needle %}{% assign area_people = area_people | push: person %}{% endif %}{% endif %}{% endfor %}
-            {% assign area_programmes = "" | split: "" %}
-            {% for p in public_programmes %}{% if p.pillars contains pl.id %}{% assign area_programmes = area_programmes | push: p %}{% endif %}{% endfor %}
-            {% assign area_links = area_outputs.size | plus: area_projects.size | plus: area_people.size | plus: area_programmes.size %}
-            {% if area_links > 0 %}
-            <dl class="area-meta">
-              {% if area_outputs.size > 0 %}
-              <div>
-                <dt>Papers</dt>
-                <dd>
-                  <details class="area-papers">
-                    <summary>{{ area_outputs.size }} by Members</summary>
-                    <ul class="plain">
-                      {% for o in area_outputs %}
-                      <li>{% if o.doi and o.doi != "" %}<a href="https://doi.org/{{ o.doi }}">{{ o.title }}</a>{% elsif o.url and o.url != "" %}<a href="{{ o.url }}">{{ o.title }}</a>{% else %}{{ o.title }}{% endif %} <span class="meta">{{ o.venue | split: "," | first }}, {{ o.year }}</span></li>
-                      {% endfor %}
-                    </ul>
-                  </details>
-                </dd>
-              </div>
-              {% endif %}
-              {% if area_projects.size > 0 %}
-              <div>
-                <dt>Projects</dt>
-                <dd><ul class="plain">{% for pr in area_projects %}<li><a href="#project-{{ pr.id }}">{{ pr.title }}</a></li>{% endfor %}</ul></dd>
-              </div>
-              {% endif %}
-              {% if area_people.size > 0 %}
-              <div>
-                <dt>Members</dt>
-                <dd><ul class="inline">{% for person in area_people %}<li><a href="{{ '/people/' | relative_url }}#{{ person.initials | downcase }}">{{ person.name }}</a></li>{% endfor %}</ul></dd>
-              </div>
-              {% endif %}
-              {% if area_programmes.size > 0 %}
-              <div>
-                <dt>Programmes</dt>
-                <dd><ul class="inline">{% for p in area_programmes %}<li><a href="{{ p.url | relative_url }}">{{ p.acronym }}</a></li>{% endfor %}</ul></dd>
-              </div>
-              {% endif %}
-            </dl>
-            {% endif %}
-          </div>
-          {% if pl.figure %}
-          <figure class="area-figure">
-            <a href="{{ pl.figure.src | relative_url }}"><img src="{{ pl.figure.src | relative_url }}" width="{{ pl.figure.width }}" height="{{ pl.figure.height }}" alt="{{ pl.figure.alt | escape }}" loading="lazy"></a>
-            <figcaption>{{ pl.figure.caption }} <span class="credit"><a href="{{ pl.figure.url }}">{{ pl.figure.source }}</a>. <a href="{{ pl.figure.licence_url }}">{{ pl.figure.licence }}</a>.</span></figcaption>
-          </figure>
+    <h2>Research areas</h2>
+    <ol class="area-list">
+      {% for pl in site.data.pillars %}
+      {% assign area_outputs = site.data.outputs | where_exp: "o", "o.pillars contains pl.id" | sort: "date" | reverse %}
+      {% assign area_projects = site.data.projects | where_exp: "pr", "pr.pillars contains pl.id" %}
+      <li class="area" id="pillar-{{ pl.id }}">
+        <span class="num" aria-hidden="true">{{ pl.id }}</span>
+        <div class="area-text">
+          <h3>{{ pl.title }}</h3>
+          <p class="area-focus">{{ pl.focus | default: pl.summary }}</p>
+          {% if pl.expertise.size > 0 %}
+          <ul class="marked area-expertise">
+            {% for item in pl.expertise %}<li>{{ item }}</li>
+            {% endfor %}
+          </ul>
           {% endif %}
-        </li>
-        {% endfor %}
-      </ol>
-      <p class="empty-state" data-empty hidden>No research areas match those filters. Try removing one.</p>
-    </div>
+          {% assign area_authors = area_outputs | map: "authors" | join: ", " | prepend: ", " | append: "," %}
+          {% assign area_people = "" | split: "" %}
+          {% for person in site.data.people %}{% if person.cited_as and person.cited_as != "" %}{% assign needle = person.cited_as | prepend: ", " | append: "," %}{% if area_authors contains needle %}{% assign area_people = area_people | push: person %}{% endif %}{% endif %}{% endfor %}
+          {% assign area_programmes = "" | split: "" %}
+          {% for p in public_programmes %}{% if p.pillars contains pl.id %}{% assign area_programmes = area_programmes | push: p %}{% endif %}{% endfor %}
+          {% assign area_links = area_outputs.size | plus: area_projects.size | plus: area_people.size | plus: area_programmes.size %}
+          {% if area_links > 0 %}
+          <dl class="area-meta">
+            {% if area_outputs.size > 0 %}
+            <div>
+              <dt>Papers</dt>
+              <dd>
+                <details class="disclosure">
+                  <summary>{{ area_outputs.size }} by members</summary>
+                  <ul class="plain">
+                    {% for o in area_outputs %}
+                    <li>{% include paper-line.html paper=o %}</li>
+                    {% endfor %}
+                  </ul>
+                </details>
+              </dd>
+            </div>
+            {% endif %}
+            {% if area_projects.size > 0 %}
+            <div>
+              <dt>Projects</dt>
+              <dd><ul class="plain">{% for pr in area_projects %}<li><a href="#project-{{ pr.id }}">{{ pr.title }}</a></li>{% endfor %}</ul></dd>
+            </div>
+            {% endif %}
+            {% if area_people.size > 0 %}
+            <div>
+              <dt>Members</dt>
+              <dd><ul class="inline">{% for person in area_people %}<li><a href="{{ '/people/' | relative_url }}#{{ person.initials | downcase }}">{{ person.name }}</a></li>{% endfor %}</ul></dd>
+            </div>
+            {% endif %}
+            {% if area_programmes.size > 0 %}
+            <div>
+              <dt>Programmes</dt>
+              <dd><ul class="inline">{% for p in area_programmes %}<li><a href="{{ p.url | relative_url }}">{{ p.acronym }}</a></li>{% endfor %}</ul></dd>
+            </div>
+            {% endif %}
+          </dl>
+          {% endif %}
+        </div>
+        {% if pl.figure %}
+        <figure class="area-figure">
+          <a href="{{ pl.figure.src | relative_url }}"><img src="{{ pl.figure.src | relative_url }}" width="{{ pl.figure.width }}" height="{{ pl.figure.height }}" alt="{{ pl.figure.alt | escape }}" loading="lazy"></a>
+          <figcaption>{{ pl.figure.caption }} <span class="credit"><a href="{{ pl.figure.url }}">{{ pl.figure.source }}</a>. <a href="{{ pl.figure.licence_url }}">{{ pl.figure.licence }}</a>.</span></figcaption>
+        </figure>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ol>
   </div>
 </section>
 
 <section class="section{% if public_programmes.size == 0 %} page-end{% endif %}" id="projects">
   <div class="wrap">
-    <h2>Current Projects</h2>
+    <h2>Current projects</h2>
     {% include project-list.html %}
   </div>
 </section>
@@ -130,13 +89,13 @@ body_class: research
 {% if public_programmes.size > 0 %}
 <section class="section page-end" id="programmes">
   <div class="wrap">
-    <h2>Research Programmes</h2>
+    <h2>Research programmes</h2>
     <ul class="rows">
       {% for p in public_programmes %}
       <li class="row">
         <div class="row-meta">
           {% if p.acronym != p.title %}<span>{{ p.acronym }}</span>{% endif %}
-          <span class="badge badge-{{ p.status }}">{{ site.data.labels.status[p.status] }}</span>
+          <span>{{ site.data.labels.status[p.status] }}</span>
         </div>
         <div class="row-body">
           <h3><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h3>

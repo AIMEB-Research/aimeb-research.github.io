@@ -1,7 +1,5 @@
 # Research outputs shown on /outputs/ (and on programme pages via `programme`).
-# Add only verified, public items, in any order: the page sorts them by date and
-# visitors can re-sort (newest/oldest first) and search titles, authors, venues
-# and themes.
+# Add only verified, public items, in any order: the page lists them newest first.
 #
 # type:   publication | preprint | software | dataset
 # origin: aimeb       = produced as AIMEB work
@@ -9,7 +7,7 @@
 # date:   ALWAYS in quotes: "YYYY-MM-DD" (first published / posted), "YYYY-MM" if
 #         only the month is known, or "YYYY" if only the year is known. Partial
 #         dates sort at the start of their month or year.
-# themes: short lowercase key terms; each becomes a clickable tag and is searchable.
+# themes: short lowercase key terms, shown in a line under the authors.
 # pillars: ids from _data/pillars.yml; the paper is then listed under those
 #         research areas on /research/.
 # featured: true on one entry shows it on the landing page, with its `summary`

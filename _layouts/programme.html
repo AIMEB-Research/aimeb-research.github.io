@@ -22,7 +22,7 @@ layout: default
     <a class="crumb" href="{{ '/research/' | relative_url }}#programmes">← Research programmes</a>
     <h1>{{ p.title }}</h1>
     {% if p.summary and p.summary != '' %}<p class="lede">{{ p.summary }}</p>{% endif %}
-    <p class="status-line">{% if p.acronym != p.title %}<span>{{ p.acronym }}</span>{% endif %}<span class="badge badge-{{ p.status }}">{{ site.data.labels.status[p.status] }}</span> {{ p.status_note }}</p>
+    <p class="status-line">{% if p.acronym != p.title %}{{ p.acronym }} · {% endif %}{{ site.data.labels.status[p.status] }}{% if p.status_note and p.status_note != '' %} · {{ p.status_note }}{% endif %}</p>
   </div>
 </header>
 <div class="wrap page-end">
@@ -87,7 +87,7 @@ layout: default
       </div>
     </section>
     <section class="row" id="areas">
-      <h2 class="row-label">Research Areas</h2>
+      <h2 class="row-label">Research areas</h2>
       <div class="row-body">
         <ul class="plain">
           {% for pl in site.data.pillars %}{% if p.pillars contains pl.id %}

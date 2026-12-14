@@ -214,7 +214,7 @@
       render(data, saved);
       status.hidden = true;
       content.hidden = false;
-      if (typeof window.fitJustify === 'function') window.fitJustify();
+      if (typeof window.justifyText === 'function') window.justifyText();
       if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
     }).catch(function (err) {
       if (err.message !== 'rotated' && err.name !== 'OperationError' && err.name !== 'InvalidCharacterError' && err.name !== 'DataError') {
@@ -251,18 +251,12 @@
     if (!o) p.appendChild(el('span', { class: 'small muted', text: 'No Overleaf link yet' }));
     return p;
   }
-  function statusBadge(text) {
-    var t = String(text || '');
-    var cls = /review/i.test(t) ? 'badge-under-review' : /prep|draft|progress/i.test(t) ? 'badge-in-preparation'
-      : /accept|publish/i.test(t) ? 'badge-active' : 'badge-concept';
-    return el('span', { class: 'badge ' + cls, text: t || 'In progress' });
-  }
   function renderProjects(box, list, compact) {
     box.textContent = '';
     if (!list.length) { box.appendChild(el('p', { class: 'empty-state', text: 'No projects listed yet.' })); return; }
     list.forEach(function (pr) {
       var card = el(compact ? 'div' : 'article', { class: compact ? 'card' : 'project' }, [
-        statusBadge(pr.status),
+        el('span', { class: 'small muted', text: pr.status || 'In progress' }),
         el('h3', { text: pr.title || 'Untitled project' }),
         pr.stage ? el('p', { class: 'small muted', text: pr.stage }) : null,
         !compact && pr.summary ? el('p', { text: pr.summary }) : null,
@@ -274,14 +268,14 @@
   }
   function renderPapers(box, list) {
     box.textContent = '';
-    var labels = { 'under-review': 'Under Review', accepted: 'Accepted', published: 'Published' };
+    var labels = { 'under-review': 'Under review', accepted: 'Accepted', published: 'Published' };
     if (!list.length) { box.appendChild(el('p', { class: 'empty-state', text: 'No papers listed yet.' })); return; }
     list.slice().sort(function (a, b) { return String(b.date || '').localeCompare(String(a.date || '')); }).forEach(function (pa) {
       var st = pa.status || 'under-review';
       var doi = pa.doi ? el('a', { href: 'https://doi.org/' + pa.doi, target: '_blank', rel: 'noopener', text: 'DOI: ' + pa.doi }) : null;
       box.appendChild(el('article', { class: 'output paper', 'data-status': st }, [
         el('div', { class: 'output-meta' }, [
-          el('span', { class: 'badge ' + (st === 'under-review' ? 'badge-under-review' : 'badge-active'), text: labels[st] || st }),
+          el('span', { text: labels[st] || st }),
           pa.date ? el('time', { datetime: pa.date, text: fmtDate(pa.date) }) : null
         ]),
         el('h3', { text: pa.title || '' }),

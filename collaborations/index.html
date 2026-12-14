@@ -7,7 +7,7 @@ body_class: collaborations
 <div class="wrap page-end">
   <div class="rows">
     <section class="row" id="propose">
-      <h2 class="row-label">Propose a Project</h2>
+      <h2 class="row-label">Propose a project</h2>
       <div class="row-body">
         <p>Send a short note about your research question, the data available, where current methods fall short, and how you would validate the result. A description of the data is enough for a first enquiry. Keep confidential material with your team.</p>
         {% capture body %}Name and affiliation:%0D%0A%0D%0AResearch question:%0D%0A%0D%0AAvailable data:%0D%0A%0D%0ACurrent methods:%0D%0A%0D%0AProposed validation:%0D%0A{% endcapture %}
@@ -21,7 +21,7 @@ body_class: collaborations
           {% for theme in site.data.collaborations.themes %}
           <li>
             <h3>{{ theme.title }}</h3>
-            <span class="badge badge-{{ theme.status }}">{{ site.data.labels.status[theme.status] }}</span>
+            <span class="meta">{{ site.data.labels.status[theme.status] }}</span>
             <p>{{ theme.text }}</p>
           </li>
           {% endfor %}

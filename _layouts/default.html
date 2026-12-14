@@ -12,11 +12,12 @@
   <meta name="robots" content="noindex, nofollow">
   <meta http-equiv="refresh" content="0; url={{ '/research/' | relative_url }}">
   {% else %}
-  {% seo %}
+  {% comment %} Browser titles lead with the name: "AIMEB | Home", "AIMEB | Research". {% endcomment %}
+  <title>{{ site.title }} | {% if page.url == '/' %}Home{% else %}{{ page.title | default: site.long_title | escape }}{% endif %}</title>
+  {% seo title=false %}
   {% endif %}
   {% if page.noindex %}<meta name="robots" content="noindex, nofollow">{% endif %}
   <meta name="theme-color" content="#0f2b35">
-  <meta name="color-scheme" content="light dark">
   <link rel="icon" href="{{ '/assets/img/favicon.svg' | relative_url }}" type="image/svg+xml">
   {% capture build_stamp %}{{ site.time | date: '%Y%m%d%H%M%S' }}{% endcapture %}
   <link rel="preload" href="{{ '/assets/fonts/inter-var.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>

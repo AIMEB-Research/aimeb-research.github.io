@@ -2,13 +2,13 @@
 # could travel, not confirmed partnerships (blueprint page 3). Keep `status`
 # honest: example | exploring | active
 themes:
-  - title: Digital Humanities
+  - title: Digital humanities
     status: example
     text: Tracing changes in word meaning in collections of historical texts.
-  - title: Climate and Environment
+  - title: Climate and environment
     status: example
     text: Using sensor records to estimate uncertainty in environmental forecasts.
-  - title: Biomedical Analytics
+  - title: Biomedical analytics
     status: example
     text: Testing whether a model fitted to one biological or clinical dataset gives reliable predictions in another.
 

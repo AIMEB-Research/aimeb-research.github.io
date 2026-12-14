@@ -1,6 +1,4 @@
-# The eight research pillars (blueprint page 2).
-# `problems`, `methods` and `scales` drive the filters on /research/.
-# The tags below are a first proposal by the web team – please check them.
+# The eight research pillars (blueprint page 2), shown as the research areas on /research/.
 #
 # focus:     one or two sentences on what the group does in this area. Be specific.
 # expertise: the methods and topics the group has used in its own work, one per line.
@@ -9,17 +7,11 @@
 # focus and expertise were drafted from the abstracts of the listed papers – please
 # check them. Papers and projects appear under an area when their own `pillars`
 # names it. An area without focus, expertise, or figure shows only its summary.
-#   problems: materials | energy | climate | health | industry
-#   methods:  simulation | ml | maths | data | process-modelling
-#   scales:   molecule | material | device | process | system
 
 - id: "01"
-  title: Materials Discovery
+  title: Materials discovery
   keywords: [MOFs, Stability, Design]
   summary: Design and screening of porous materials, including metal–organic frameworks, for stability and ease of synthesis.
-  problems: [materials, energy, climate]
-  methods: [ml, simulation, data]
-  scales: [molecule, material]
   focus: Machine-learning screening of metal–organic frameworks for gas adsorption and stability, on databases of up to 278,000 structures.
   expertise:
     - Geometric, chemical, and topological descriptors of pore structure
@@ -38,32 +30,23 @@
     licence_url: https://creativecommons.org/licenses/by/3.0/
 
 - id: "02"
-  title: Molecular and Quantum Simulation
+  title: Molecular and quantum simulation
   keywords: [Simulation, Charges, DFT]
   summary: Density functional theory and molecular simulations provide estimates of charges, energies, and other molecular properties.
-  problems: [materials, energy]
-  methods: [simulation, ml]
-  scales: [molecule]
   focus: Molecular simulation of gas adsorption in frameworks, used to check data-driven findings under one common protocol.
   expertise:
     - Adsorption simulations in RASPA run under a common protocol
     - Analysis of the ARC–MOF simulation database across gases, temperatures, and pressures
 
 - id: "03"
-  title: Biosciences and Biotechnology
+  title: Biosciences and biotechnology
   keywords: [Biomolecules, Bioprocesses]
   summary: Models of biomolecules and biological processes for bioprocess design.
-  problems: [health, industry]
-  methods: [ml, simulation, data]
-  scales: [molecule, process, system]
 
 - id: "04"
-  title: Energy and Environment
+  title: Energy and environment
   keywords: [CO₂ Capture, Hydrogen]
   summary: Gas separation processes for carbon capture and hydrogen applications under realistic operating conditions.
-  problems: [energy, climate]
-  methods: [simulation, process-modelling, ml]
-  scales: [material, process, system]
   focus: Carbon dioxide capture, biogas and natural-gas upgrading, methane storage, and hydrogen-rich syngas, each assessed under the operating conditions of the process.
   expertise:
     - CO₂/N₂ separation by vacuum swing adsorption with CALF-20
@@ -72,12 +55,9 @@
     - Operating windows for methane tri-reforming with low carbon formation
 
 - id: "05"
-  title: Chemical and Process Engineering
+  title: Chemical and process engineering
   keywords: [PSA, CFD, Membranes]
   summary: Adsorption cycles, fluid flow, and membrane separations in chemical processes.
-  problems: [energy, industry, climate]
-  methods: [process-modelling, simulation, maths]
-  scales: [device, process]
   focus: Process models that test whether a material still performs once the cycle, the feed, and the economics are included.
   expertise:
     - Reduced-order models of vacuum swing adsorption cycles
@@ -97,12 +77,9 @@
     licence_url: https://creativecommons.org/licenses/by/3.0/
 
 - id: "06"
-  title: Scientific Machine Learning
+  title: Scientific machine learning
   keywords: [Reliable, Interpretable Learning]
   summary: Interpretable models that incorporate physical constraints and quantify uncertainty in their predictions.
-  problems: [materials, energy, health]
-  methods: [ml, data, maths]
-  scales: [molecule, material, process, system]
   focus: Reliability of machine-learning predictions for materials. Which individual predictions can be trusted, and which conclusions survive a change of data, target, or split?
   expertise:
     - Benchmarks of ridge regression, random forests, gradient boosting, and neural networks under repeated and topology-held-out splits
@@ -122,12 +99,9 @@
     licence_url: https://github.com/Asgari-research/interpretable-mof-failure-maps/blob/main/LICENSE
 
 - id: "07"
-  title: Applied Mathematics
+  title: Applied mathematics
   keywords: [Inverse Problems, Uncertainty]
   summary: Inverse problems, optimisation, and uncertainty quantification in physical and biological models.
-  problems: [materials, energy, health, industry]
-  methods: [maths]
-  scales: [material, process, system]
   focus: The optimisation, calibration, and statistical comparison methods behind the screening and process studies.
   expertise:
     - Multi-objective optimisation with genetic algorithms and Pareto selection
@@ -146,12 +120,9 @@
     licence_url: https://github.com/Asgari-research/interpretable-mof-failure-maps/blob/main/LICENSE
 
 - id: "08"
-  title: Multiscale Engineering
+  title: Multiscale engineering
   keywords: [Molecule to Process]
   summary: Models that relate molecular properties to the behaviour of materials, devices, and processes.
-  problems: [materials, energy, climate, industry]
-  methods: [simulation, process-modelling, ml]
-  scales: [molecule, material, device, process, system]
   focus: Connecting material rankings to process decisions. Operating conditions, flowsheet, and scale change which material is best.
   expertise:
     - Design rules for five gas-separation and storage applications, and where they conflict
